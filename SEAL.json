@@ -1,0 +1,27 @@
+{
+ "v": "konomi-colony-seal/1",
+ "note": "every file that can change a result, frozen before the sealed run; CLAIMS.md holds the predictions and is one of them",
+ "sealed": "2026-12-27T22:58:48.238Z",
+ "files": {
+  "kernel/body.mjs": "1316bed35d0d661a942ad97351e46905be55bccbe94c7ac20b0e8402bd2e988d",
+  "kernel/brain.mjs": "69bab898423c718cbdec665afd9e105496ccea50223859dadacf8d04f5d9e3ce",
+  "kernel/colony.mjs": "22cd23d8acfd2a51dc796d8f9f369f9032d7f32d3fa565c568467e25e53c841e",
+  "kernel/dice.mjs": "2e319e9a8861fc0c60135856309ef6588d5f7e7dc53261587f7f03cb03bd6e43",
+  "kernel/gate.mjs": "a395c47fb5a7f8352a49e94b447c3c6e4247e2abc772695aec4209e36989a635",
+  "kernel/genome.mjs": "4f35821cb5021316e47de4ca5d02cc37a1831796076de41d9f6a0c10d50d236b",
+  "kernel/homevec.mjs": "0290998d31bf81bcb81645e887d892c051538d89af06499ab45ffaa781d9ddb0",
+  "kernel/learn.mjs": "cada38a3e94755aeaae9a6644e903b13263b332e0cd4b5ca6040554345389051",
+  "kernel/measure.mjs": "d66c1c9431dd887711eedf0d15f0b082551e5176ff045f1fe586513d15052ba1",
+  "kernel/mushroom.mjs": "f730f4307f7fdd5d907bb84bd807249e38f59409ae8d4209f7f61faea18ecab6",
+  "kernel/params.mjs": "16bc37454eca896af5bb6ca19b4d9637891fad324cb645dff313e00d2dc6e455",
+  "kernel/ring.mjs": "8b4ced64554075247e0a32e595328f0f90f27f0d072009d4dbb2aef7169b1dc7",
+  "kernel/verdict.mjs": "e8a892d6dfee8239d7534992071527c6ed9b774b487061df80e872bd0f5044b4",
+  "kernel/world.mjs": "a42e853130fca9d33649dc29b2b381d6801016cce9e02da0279f87b55fe3110b",
+  "src/assays.mjs": "a30a5474840c1561e685cd0cd3c0385602ef84dd6ce650294aa54e68dab8c2b1",
+  "src/run.mjs": "39296df50fd83b2c9b4b784addfcd355e59256b379e03c6bb1c965e0e9406659",
+  "vendor/femto-cube/coordinator-core.mjs": "aa1052fb016f9f255fe6c3e5e367eae0afe7e50de01b8f12149f9cee43db0244",
+  "vendor/house-standard/sha256.mjs": "cf60afffd36df071b277da214ed61a7b3f4923e443bfadb06656bb7da4756bc1",
+  "vendor/world-engine/dice-core.mjs": "19113671a2b8dc1f672d024e11a75de546e097b54d927a531e5436facafed101",
+  "CLAIMS.md": "5a7fc209dc3eca90aa8ad07667e9260b02191a332ee4a0d645a6cc8aa3e62632"
+ }
+}
