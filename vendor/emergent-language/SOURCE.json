@@ -1,0 +1,22 @@
+{
+ "repo": "sjgant80-hub/emergent-language",
+ "commit": "914a34b966823cdca9e2547aff6d7540cbe0949d",
+ "why": "the Konomi dot-cell: six lit points in a 2x3 cell, the written form of a pattern of lit points in a solid",
+ "files": {
+  "dotcell.mjs": {
+   "from": "src/dotcell.mjs",
+   "sha256": "e0352eb6cf34185c4afe4d7d63abe9482ee83dcd668df4ebc2cf7671cc1247ff"
+  }
+ },
+ "core": {
+  "file": "dotcell-core.mjs",
+  "cutFrom": "dotcell.mjs",
+  "names": [
+   "bits",
+   "dotRows",
+   "popcount",
+   "renderText"
+  ],
+  "sha256": "919858ccae62ec3ba5fc0e2253b6321d812a26cccc0428273015cd60312a3d0b"
+ }
+}

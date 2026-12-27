@@ -1,0 +1,18 @@
+{
+ "name": "konomi-colony",
+ "version": "1.0.0",
+ "private": true,
+ "type": "module",
+ "description": "A glass ant farm you play. Every ant steers with two insect brain circuits: a ring-attractor compass and a mushroom body that learns smells.",
+ "license": "MIT",
+ "scripts": {
+  "test": "node --test test/*.test.mjs",
+  "run": "node src/run.mjs",
+  "page": "node scripts/make-page.mjs",
+  "seal": "node scripts/seal.mjs",
+  "seal:check": "node scripts/seal.mjs --check",
+  "gates": "node scripts/gates.mjs",
+  "science": "node scripts/science.mjs",
+  "serve": "node scripts/serve.mjs"
+ }
+}

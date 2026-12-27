@@ -1,0 +1,5 @@
+node_modules/
+*.witnessbak
+*.witnessbak.tmp
+*.tmp.mjs
+*.log

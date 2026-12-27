@@ -1,0 +1,94 @@
+// science.mjs — EVERY SCIENTIFIC FIGURE, RE-READ FROM ITS SOURCE. Each entry below names a paper by DOI, says where in
+// it the figure is (abstract, full text, a table), and gives the few words to find there. This script fetches the source
+// from a public index (Europe PMC, NCBI, Crossref: no key, nothing sent but the identifier) and looks. A figure that is
+// not found in its source is NOT written to data/science.json as verified, and the script exits 1.
+//   node scripts/science.mjs            fetch every source, check every figure, write data/science.json
+//   node scripts/science.mjs --offline  (CI) the committed record lists every entry here as found, and nothing else
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+
+export const FIGURES = [
+  // the fly connectome, and what was done with it
+  { id: 'fly-neurons', group: 'connectome', species: 'fruit fly', figure: '139,255 neurons', says: 'the complete adult fly brain, one female', doi: '10.1038/s41586-024-07558-y', cite: 'Dorkenwald et al. 2024, Nature 634:124-138', where: 'abstract', find: '139,255 neurons' },
+  { id: 'fly-synapses', group: 'connectome', species: 'fruit fly', figure: '5 x 10^7 chemical synapses', says: 'between those neurons', doi: '10.1038/s41586-024-07558-y', cite: 'Dorkenwald et al. 2024, Nature 634:124-138', where: 'abstract', find: '5 . 10 ?7 chemical synapses' },
+  { id: 'fly-types', group: 'connectome', species: 'fruit fly', figure: '8,453 cell types', says: 'annotated in that connectome', doi: '10.1038/s41586-024-07686-5', cite: 'Schlegel et al. 2024, Nature 634:139-152', where: 'abstract', find: '8,453 annotated cell types' },
+  { id: 'fly-simulated', group: 'connectome', species: 'fruit fly', figure: 'the whole brain run as a model', says: 'a leaky integrate-and-fire model built from wiring and transmitter identity predicted the feeding and grooming circuits', doi: '10.1038/s41586-024-07763-9', cite: 'Shiu et al. 2024, Nature 634:210-219', where: 'abstract', find: 'leaky integrate-and-fire computational model of the entire Drosophila brain' },
+  { id: 'fly-simulated-size', group: 'connectome', species: 'fruit fly', figure: 'more than 125,000 neurons, 50 million connections', says: 'the size of that model', doi: '10.1038/s41586-024-07763-9', cite: 'Shiu et al. 2024, Nature 634:210-219', where: 'abstract', find: 'more than 125,000 neurons and 50 million synaptic connections' },
+  { id: 'fly-vision', group: 'connectome', species: 'fruit fly', figure: '64 cell types, 26 studies', says: 'a network with the measured wiring of 64 visual cell types predicted activity recorded across 26 studies', doi: '10.1038/s41586-024-07939-3', cite: 'Lappalainen et al. 2024, Nature 634:1132-1140', where: 'abstract', find: 'across 26 studies' },
+  // the central complex
+  { id: 'cx-bump', group: 'compass', species: 'fruit fly', figure: 'a bump of activity is the heading', says: 'neurons tiling the ellipsoid body carry the heading, by landmark when there is one and by self-motion in the dark', doi: '10.1038/nature14446', cite: 'Seelig & Jayaraman 2015, Nature 521:186-191', where: 'abstract', find: 'neurons whose dendrites tile the ellipsoid body' },
+  { id: 'cx-wedges', group: 'compass', species: 'fruit fly', figure: '16 wedges', says: 'the ellipsoid body is cut into sixteen wedges', doi: '10.1002/cne.23705', cite: 'Wolff, Iyer & Rubin 2015, J Comp Neurol 523:997-1037', where: 'full text', pmc: 'PMC4407839', find: 'There are 16 wedges' },
+  { id: 'cx-bridge', group: 'compass', species: 'fruit fly', figure: '18 glomeruli', says: 'in the protocerebral bridge, not 16 as had been believed', doi: '10.1002/cne.23705', cite: 'Wolff, Iyer & Rubin 2015, J Comp Neurol 523:997-1037', where: 'abstract', find: 'contains 18 glomeruli' },
+  { id: 'cx-attractor', group: 'compass', species: 'fruit fly', figure: 'local excitation, global inhibition', says: 'that is what holds one bump on the ring', doi: '10.1126/science.aal4835', cite: 'Kim et al. 2017, Science 356:849-853', where: 'abstract', pmid: '28473639', find: 'local excitation and global inhibition' },
+  { id: 'cx-shift', group: 'compass', species: 'fruit fly', figure: 'heading x turning', says: 'a second population codes heading and angular velocity together, driven by turns one way or the other, and shifts the bump', doi: '10.7554/elife.23496', cite: 'Turner-Evans et al. 2017, eLife 6:e23496', where: 'abstract', find: 'conjunctively encodes heading and angular velocity' },
+  { id: 'cx-shift-2', group: 'compass', species: 'fruit fly', figure: 'clockwise and anticlockwise shifters', says: 'their wiring rotates the heading estimate by the angular velocity', doi: '10.1038/nature22343', cite: 'Green et al. 2017, Nature 546:101-106', where: 'abstract', find: 'clockwise- and anticlockwise-shifting neurons' },
+  { id: 'cx-counts', group: 'compass', species: 'fruit fly', figure: '46 E-PG, 42 P-EN, 42 Delta7, 24 PFL3, 40 PFNd', says: 'cells of each type in the central-complex connectome', doi: '10.7554/elife.66039', cite: 'Hulse et al. 2021, eLife 10:e66039, Table 4', where: 'full text', pmc: 'PMC9477501', find: 'EPG 46 PFL3 24' },
+  { id: 'cx-counts-pen', group: 'compass', species: 'fruit fly', figure: '20 + 22 P-EN', says: 'the two P-EN subtypes', doi: '10.7554/elife.66039', cite: 'Hulse et al. 2021, eLife 10:e66039, Table 4', where: 'full text', pmc: 'PMC9477501', find: 'PEN_a\\(PEN1\\) 20 PFNm_a 26 ER3p_b 6 PEN_b\\(PEN2\\) 22' },
+  { id: 'cx-counts-d7', group: 'compass', species: 'fruit fly', figure: '42 Delta7', says: 'the inhibitory cells of the bridge', doi: '10.7554/elife.66039', cite: 'Hulse et al. 2021, eLife 10:e66039, Table 4', where: 'full text', pmc: 'PMC9477501', find: 'Delta7 42' },
+  { id: 'cx-vector', group: 'compass', species: 'fruit fly', figure: 'a vector is a sinusoid', says: 'a 2-D vector is carried as a sinusoid of activity across a population: amplitude is length, phase is angle', doi: '10.1038/s41586-021-04067-0', cite: 'Lyu, Abbott & Maimon 2022, Nature 601:92-97', where: 'abstract', find: 'amplitude of the sinusoid representing the length of the vector' },
+  { id: 'cx-velocity', group: 'compass', species: 'fruit fly', figure: 'velocity x heading', says: 'PFN cells multiply how fast the fly moves by which way it faces: the input a path integrator needs', doi: '10.1038/s41586-021-04191-x', cite: 'Lu et al. 2022, Nature 601:98-104', where: 'abstract', find: 'conjunctively encode translational velocity and heading' },
+  { id: 'cx-steer', group: 'compass', species: 'fruit fly', figure: 'heading vs goal gives the turn', says: 'PFL3 cells compare the heading with a goal angle and the difference is the steering signal', doi: '10.1038/s41586-023-07006-3', cite: 'Mussells Pires et al. 2024, Nature 626:808-818', where: 'abstract', find: 'egocentric\\) steering signal' },
+  { id: 'cx-bee', group: 'compass', species: 'bee', figure: 'a path-integration circuit, cell by cell', says: 'compass and speed neurons converge in the central complex; a full circuit for path integration and steering is laid out from the anatomy', doi: '10.1016/j.cub.2017.08.052', cite: 'Stone et al. 2017, Curr Biol 27:3069-3085', where: 'abstract', find: 'complete circuit for path integration and steering in the central complex' },
+  { id: 'cx-drift', group: 'compass', species: 'insects', figure: 'turns alone drift', says: 'path integration from self-motion alone accumulates error; an outside compass stops it', doi: '10.1016/j.cub.2018.04.058', cite: 'Heinze, Narendra & Cheung 2018, Curr Biol 28:R1043-R1058', where: 'abstract', find: 'results in accumulating errors' },
+  // the mushroom body
+  { id: 'mb-cells', group: 'smell', species: 'fruit fly', figure: '~2,000 Kenyon cells, 21 output types, 20 dopamine types, 15 compartments', says: 'the mushroom body of one hemisphere', doi: '10.7554/elife.04577', cite: 'Aso et al. 2014, eLife 3:e04577', where: 'abstract', find: '2000 Kenyon cells, forming 15 compartments' },
+  { id: 'mb-count', group: 'smell', species: 'fruit fly', figure: '1,927 Kenyon cells', says: 'counted in one hemisphere of the connectome', doi: '10.7554/elife.62576', cite: 'Li et al. 2020, eLife 9:e62576', where: 'full text', pmc: 'PMC7909955', find: 'identified 1927 KCs in the right brain hemisphere' },
+  { id: 'mb-glomeruli', group: 'smell', species: 'fruit fly', figure: '51 olfactory glomeruli', says: 'feed the mushroom body', doi: '10.7554/elife.62576', cite: 'Li et al. 2020, eLife 9:e62576', where: 'full text', pmc: 'PMC7909955', find: 'each of the 51 olfactory glomeruli' },
+  { id: 'mb-claws', group: 'smell', species: 'fruit fly', figure: '7 claws, 2 to 11', says: 'a Kenyon cell reads on average seven glomeruli, and which seven looks random', doi: '10.1038/nature12063', cite: 'Caron et al. 2013, Nature 497:113-117', where: 'full text', pmc: 'PMC4148081', find: 'between 2 and 11 dendritic claws \\(average = 7, n = 200\\)' },
+  { id: 'mb-sparse', group: 'smell', species: 'fruit fly, locust', figure: '5-10 % of Kenyon cells', says: 'answer any one odour', doi: '10.1038/nn.3660', cite: 'Lin et al. 2014, Nat Neurosci 17:559-568', where: 'full text', ncbi: '4000970', find: 'only ~5.10% of Kenyon cells respond to any given odor' },
+  { id: 'mb-apl', group: 'smell', species: 'fruit fly', figure: 'one inhibitory neuron sets the sparseness', says: 'break the Kenyon cell - APL loop and the code is denser, odours blur, and similar odours cannot be told apart', doi: '10.1038/nn.3660', cite: 'Lin et al. 2014, Nat Neurosci 17:559-568', where: 'abstract', find: 'feedback loop decreased the sparseness of Kenyon cell odor responses' },
+  { id: 'mb-local', group: 'smell', species: 'fruit fly', figure: 'inhibition is local', says: "APL's activity and its inhibition stay near where they start", doi: '10.7554/elife.56954', cite: 'Amin et al. 2020, eLife 9:e56954', where: 'abstract', find: 'spatially localized' },
+  { id: 'mb-invariant', group: 'smell', species: 'fruit fly', figure: 'sparseness does not move with odour strength', says: 'and neighbouring cells are not tuned alike', doi: '10.1523/jneurosci.1099-11.2011', cite: 'Honegger, Campbell & Turner 2011, J Neurosci 31:11772-11785', where: 'abstract', find: 'Sparseness was mainly invariant across concentrations' },
+  { id: 'mb-depression', group: 'smell', species: 'fruit fly', figure: 'dopamine depresses the synapse', says: 'odour paired with dopamine depresses that odour\'s output synapse, and only in that order', doi: '10.1016/j.neuron.2015.11.003', cite: 'Hige et al. 2015, Neuron 88:985-998', where: 'abstract', find: 'odor-specific synaptic depression' },
+  { id: 'mb-extinction', group: 'smell', species: 'fruit fly', figure: 'a broken promise is a second memory', says: 'an expectation that is not met is learned as its opposite, by the opposing dopamine neurons', doi: '10.1016/j.cell.2018.08.021', cite: 'Felsenberg et al. 2018, Cell 175:709-722', where: 'abstract', find: 'track the accuracy of learned expectations' },
+  // ants
+  { id: 'ant-glomeruli', group: 'ants', species: 'clonal raider ant', figure: '~500 glomeruli', says: 'in the antennal lobe; ants without odorant-receptor function lose most of them', doi: '10.1016/j.cell.2017.07.001', cite: 'Trible et al. 2017, Cell 170:727-735', where: 'abstract', find: '500 antennal lobe glomeruli' },
+  { id: 'ant-sparse', group: 'ants', species: 'clonal raider ant', figure: '6 glomeruli at most', says: 'an alarm pheromone lights no more than six of those ~500', doi: '10.1016/j.cell.2023.05.025', cite: 'Hart et al. 2023, Cell 186:3079-3094', where: 'abstract', pmid: '37321218', find: 'robustly activated .6 glomeruli' },
+  { id: 'ant-glomeruli-2', group: 'ants', species: 'carpenter ant', figure: 'up to ~460 glomeruli', says: 'in seven clusters', doi: '10.1002/cne.21548', cite: 'Zube et al. 2008, J Comp Neurol 506:425-441', where: 'abstract', find: 'up to approximately 460 olfactory glomeruli' },
+  { id: 'ant-pi', group: 'ants', species: 'desert ant', figure: 'out winding, home straight', says: 'a desert ant integrates a tortuous outbound path and returns in a straight line, with small systematic errors', doi: '10.1073/pnas.85.14.5287', cite: 'Mueller & Wehner 1988, PNAS 85:5287-5290', where: 'abstract', pmid: '16593958', find: 'return home along straight \\(inbound\\) routes' },
+  { id: 'ant-odometer', group: 'ants', species: 'desert ant', figure: 'it counts steps', says: 'on stilts it overshoots home, on stumps it stops short', doi: '10.1126/science.1126912', cite: 'Wittlinger, Wehner & Wolf 2006, Science 312:1965-1967', where: 'abstract', find: 'step integrator' },
+  { id: 'ant-reset', group: 'ants', species: 'desert ant', figure: 'the vector resets inside the nest', says: 'and nowhere else; then the ant reloads the vector to the food it last found', doi: '10.1242/jeb.01976', cite: 'Knaden & Wehner 2006, J Exp Biol 209:26-31', where: 'abstract', find: 'reload their learned feeder vector' },
+  { id: 'ant-no-trail', group: 'ants', species: 'desert ant', figure: 'lays no trail', says: 'the path-integrating desert ant forages alone and lays no pheromone trail: no one species does everything this colony does', doi: '10.1016/j.cub.2014.02.056', cite: 'Buehlmann et al. 2014, Curr Biol 24:960-964', where: 'abstract', find: 'forage individually and do not lay pheromone trails' },
+  { id: 'ant-trail', group: 'ants', species: "Pharaoh's ant", figure: '9 min on plastic, 3 min on paper', says: 'the half-life of a trail', doi: '10.1046/j.1365-3032.2003.00332.x', cite: 'Jeanson, Ratnieks & Deneubourg 2003, Physiol Entomol 28:192-198', where: 'abstract', crossref: true, find: 'approximately 9.min and 3.min on plastic and paper' },
+  { id: 'ant-brain', group: 'ants', species: 'desert ant', figure: '33 neuropils, 30 tracts', says: 'the mapped brain of a desert ant', doi: '10.1002/cne.24934', cite: 'Habenstein et al. 2020, J Comp Neurol 528:3479-3506', where: 'abstract', find: '33 brain neuropils and 30 neuronal fiber tracts' },
+  { id: 'ant-small', group: 'ants', species: '32 Hymenoptera', figure: 'ants have small brains', says: 'by mass and by cell number, against bees and wasps', doi: '10.1098/rspb.2021.0199', cite: 'Godfrey, Swartzlander & Gronenberg 2021, Proc R Soc B 288:20210199', where: 'abstract', find: 'ants stand out from bees and wasps as having particularly small brains' },
+  { id: 'ant-ymaze', group: 'ants', species: 'carpenter ant', figure: 'one rewarded odour, then a choice of two', says: 'an ant given a scented reward once then chooses that scent over a new one: the test the mushroom body is held to here', doi: '10.1242/jeb.033506', cite: 'Provecho & Josens 2009, J Exp Biol 212:3221-3227', where: 'abstract', find: 'Ants consistently chose the arm with the solution scent' },
+];
+export const NO_ANT_CONNECTOME = { id: 'ant-connectome', group: 'ants', species: 'any ant', figure: 'no ant connectome', says: 'no paper indexed by Europe PMC has an ant connectome in its title', query: 'TITLE:(connectome AND (ant OR ants OR Ooceraea OR Camponotus OR Harpegnathos OR formicid*))' };
+
+const clean = (s) => String(s || '').replace(/<xref[^>]*>[\s\S]*?<\/xref>/g, '').replace(/<[^>]+>/g, ' ').replace(/&#x[0-9a-f]+;/gi, ' ').replace(/&[a-z]+;/gi, ' ').replace(/\s+/g, ' ');
+const cache = new Map();
+async function get(url) { if (!cache.has(url)) { const r = await fetch(url); cache.set(url, r.ok ? await r.text() : ''); await new Promise((ok) => setTimeout(ok, 350)); } return cache.get(url); }
+async function sourceText(f) {
+  if (f.crossref) { const j = JSON.parse((await get(`https://api.crossref.org/works/${f.doi}`)) || '{}'); return clean(j.message && j.message.abstract); }
+  if (f.ncbi) return clean(await get(`https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=${f.ncbi}&rettype=xml`));
+  if (f.pmc) return clean(await get(`https://www.ebi.ac.uk/europepmc/webservices/rest/${f.pmc}/fullTextXML`));
+  if (f.pmid) return clean(await get(`https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=${f.pmid}&rettype=abstract&retmode=text`));
+  const j = JSON.parse((await get(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent('DOI:"' + f.doi + '"')}&format=json&resultType=core&pageSize=5`)) || '{}');
+  return clean(((j.resultList && j.resultList.result) || []).map((r) => r.abstractText || '').join(' '));
+}
+
+const args = process.argv.slice(2);
+if (process.argv[1] && process.argv[1].replace(/\\/g, '/').endsWith('scripts/science.mjs')) {
+  if (args.includes('--offline')) {
+    const rec = existsSync('data/science.json') ? JSON.parse(readFileSync('data/science.json', 'utf8')) : null;
+    const want = [...FIGURES.map((f) => f.id), NO_ANT_CONNECTOME.id].sort(), have = rec ? rec.figures.map((f) => f.id).sort() : [];
+    const ok = !!rec && JSON.stringify(want) === JSON.stringify(have) && rec.figures.every((f) => f.found === true);
+    console.log(ok ? `the science record lists all ${have.length} figures, each found in its source on ${rec.checked}` : 'the science record is missing, incomplete, or holds a figure that was not found in its source');
+    process.exit(ok ? 0 : 1);
+  }
+  const out = []; let bad = 0;
+  for (const f of FIGURES) {
+    let text = ''; try { text = await sourceText(f); } catch (e) { text = ''; }
+    const found = new RegExp(f.find, 'i').test(text);
+    if (!found) bad++;
+    console.log(`${found ? 'FOUND    ' : 'NOT FOUND'} ${f.id.padEnd(20)} ${f.figure}  — ${f.cite} (${f.where})`);
+    out.push({ id: f.id, group: f.group, species: f.species, figure: f.figure, says: f.says, cite: f.cite, doi: f.doi, where: f.where, looked_for: f.find, found });
+  }
+  let hits = -1; try { hits = JSON.parse(await get(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(NO_ANT_CONNECTOME.query)}&format=json&resultType=lite&pageSize=1`)).hitCount; } catch { hits = -1; }
+  const none = hits === 0; if (!none) bad++;
+  console.log(`${none ? 'FOUND    ' : 'NOT FOUND'} ${NO_ANT_CONNECTOME.id.padEnd(20)} title search returned ${hits}`);
+  out.push({ id: NO_ANT_CONNECTOME.id, group: NO_ANT_CONNECTOME.group, species: NO_ANT_CONNECTOME.species, figure: NO_ANT_CONNECTOME.figure, says: NO_ANT_CONNECTOME.says, cite: 'Europe PMC title search', doi: null, where: 'search', looked_for: NO_ANT_CONNECTOME.query, found: none, hits });
+  if (bad === 0) writeFileSync('data/science.json', JSON.stringify({ v: 'konomi-colony-science/1', checked: new Date().toISOString().slice(0, 10), how: 'node scripts/science.mjs: each source fetched from Europe PMC, NCBI or Crossref and searched for the words in looked_for', figures: out }, null, 1) + '\n');
+  console.log(bad ? `\n${bad} figure(s) NOT found in their source: data/science.json was not written` : `\nall ${out.length} figures found in their sources: data/science.json written`);
+  process.exit(bad ? 1 : 0);
+}

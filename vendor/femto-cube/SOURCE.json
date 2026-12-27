@@ -1,0 +1,22 @@
+{
+ "repo": "sjgant80-hub/femto-cube",
+ "commit": "ede4a60e00041d8b5526b6067e74b96d7591aa45",
+ "why": "the cube coordinator: an entropy baseline that decides, with no fixed threshold, when a decision is handed on",
+ "files": {
+  "coordinator.mjs": {
+   "from": "src/coordinator.mjs",
+   "sha256": "6ee4fdf3a353405e791c9f5ee4a8c48a191d652f88859dd100799c6bbdfa2d85"
+  }
+ },
+ "core": {
+  "file": "coordinator-core.mjs",
+  "cutFrom": "coordinator.mjs",
+  "names": [
+   "entropy",
+   "baseline",
+   "observe",
+   "threshold"
+  ],
+  "sha256": "aa1052fb016f9f255fe6c3e5e367eae0afe7e50de01b8f12149f9cee43db0244"
+ }
+}
