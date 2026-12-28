@@ -61,9 +61,10 @@ Win: raise 10 brood. Lose: 6 missed meals in a row, or the nest overrun. A rival
 ## What did not hold
 
 - **`home-vector` VOID** (predicted MEASURED). ×9.0, 8 of 8 seeds over NO COMPASS. RANDOM grasped nothing in 3 of 8 seeds, so the rule had no pair to rule on. Cause: the plan gave a control that never grasps no score. **Next:** Round 2 seals this rule first: a control that never grasps scores 1.0 (no vector at all), so every seed pairs.
-- **`food-without-coordinator` VOID** (predicted VOID). 50.5 against 49.5 without it: ×1.02, 4 of 8 seeds. The coordinator adds nothing to foraging here. **Next:** The coordinator adds nothing to foraging in a tank with honest smells. Round 2 tests it where it should matter, a tank with decoy odours, or it is cut.
-- **`first-trail` VOID** (predicted VOID). 219 frames against the scripted rule's 225: ×1.03, 1 of 8 seeds. A rule that follows smell lays a first trail as fast. **Next:** A rule that follows smell lays a first trail as fast as a brain. Round 2 measures the trail to food that has MOVED, where only a vector helps.
+- **`food-without-coordinator` VOID** (predicted VOID). 50.5 against 49.5 without it: ×1.02, 4 of 8 seeds. The coordinator adds nothing to foraging here. **Next:** Round 2 tests it where it should matter, a tank with decoy odours, or it is cut.
+- **`first-trail` VOID** (predicted VOID). 219 frames against the scripted rule's 225: ×1.03, 1 of 8 seeds. A rule that follows smell lays a first trail as fast. **Next:** Round 2 measures the trail to food that has MOVED, where only a vector helps.
 - **`no-mushroom-body` UNSPARING** (predicted HELD). Cutting it broke odour choice ×1.87. Its home vector (0.12) could not be ruled spared: the same missing RANDOM pair. **Next:** The same fix: with RANDOM scored 1.0 where it never grasps, the spared ability can be ruled on.
+- **`shader-gate` RED**. 1,065 of 1,120 shader mutants caught, 46 more change not one bit; 9 are not caught: each differs only at an exact equality no scene produces. **Next:** Round 2 plants a state at each of those equalities, as this round did for the six thresholds that are powers of two or whole numbers.
 
 ## Frames per second
 

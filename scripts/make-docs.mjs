@@ -19,8 +19,9 @@ const n = (x) => Number(x).toLocaleString('en-GB');
 const NEXT = {
   'home-vector': 'Round 2 seals this rule first: a control that never grasps scores 1.0 (no vector at all), so every seed pairs.',
   'no-mushroom-body': 'The same fix: with RANDOM scored 1.0 where it never grasps, the spared ability can be ruled on.',
-  'first-trail': 'A rule that follows smell lays a first trail as fast as a brain. Round 2 measures the trail to food that has MOVED, where only a vector helps.',
-  'food-without-coordinator': 'The coordinator adds nothing to foraging in a tank with honest smells. Round 2 tests it where it should matter, a tank with decoy odours, or it is cut.',
+  'first-trail': 'Round 2 measures the trail to food that has MOVED, where only a vector helps.',
+  'food-without-coordinator': 'Round 2 tests it where it should matter, a tank with decoy odours, or it is cut.',
+  'shader-gate': 'Round 2 plants a state at each of those equalities, as this round did for the six thresholds that are powers of two or whole numbers.',
 };
 
 function papers(R) {
@@ -31,7 +32,7 @@ function papers(R) {
   const fpsRows = F.fps.length ? ['| brains | neurons | synapses | frames per second | the game\'s loop holds | sealed bar | ruling |', '| --- | --- | --- | --- | --- | --- | --- |', ...F.fps.map((l) => `| ${n(l.brains)} | ${n(l.neurons)} | ${n(l.synapses)} | **${f1(l.fps)}** | ${f1(l.loop)} | ${l.bar} | **${l.ruling}** |`)].join('\n') : '_Frame rates are being measured._';
   const machine = R.fps ? `an Intel Iris Xe laptop GPU (the browser reports it as "${R.fps.adapter}")` : '';
   const fpsWhere = R.fps ? `${machine}, ${R.fps.browser}, ${R.fps.viewport}, picture ${R.fps.picture}` : '';
-  const told = red.filter((r) => r.predicted === r.ruling).length, held = `${F.tally.asPredicted} of ${F.tally.total} rulings came out as predicted. ${red.length} rulings did not hold (${told} of them were predicted not to)`, brains = (x) => `${n(x)} brain${x === 1 ? '' : 's'}`;
+  const sealedReds = red.filter((r) => r.predicted !== null), told = sealedReds.filter((r) => r.predicted === r.ruling).length, held = `${F.tally.asPredicted} of ${F.tally.total} rulings came out as predicted. ${sealedReds.length} rulings did not hold (${told} of them were predicted not to)`, brains = (x) => `${n(x)} brain${x === 1 ? '' : 's'}`;
   const credits = CREDITS.map((c) => `- ${c}`).join('\n');
   const seal = F.seal ? `sealed ${F.seal.at.slice(0, 10)}, digest \`${String(F.seal.digest).slice(0, 16)}\`` : 'sealed before measuring';
   const head = (title, sub) => `# ${title}\n\n**${sub}**\n\nKonomi Colony · round 1 · ${seal} · live at ${LIVE} · code at ${REPO}\n`;
@@ -65,7 +66,7 @@ ${arms(F)}
 
 ## What did not hold
 
-${red.map((r) => `- **\`${r.id}\` ${r.ruling}** (predicted ${r.predicted}). ${r.text}${NEXT[r.id] ? ` **Next:** ${NEXT[r.id]}` : ''}`).join('\n')}
+${red.map((r) => `- **\`${r.id}\` ${r.ruling}**${r.predicted === null ? '' : ` (predicted ${r.predicted})`}. ${r.text}${NEXT[r.id] ? ` **Next:** ${NEXT[r.id]}` : ''}`).join('\n')}
 
 ## The model
 
@@ -99,7 +100,7 @@ ${c512.parts.map((p) => `| ${p.name} | ${p.neurons ? n(p.neurons) : ''} | ${p.sy
 - **Four compute passes a frame**: the player's ants, the rival's ants, the tank (soil dug, grain taken, grain dropped), the fields (seven odours spread and fade, water falls and drains).
 - **Order never matters.** Everything an ant writes to the tank is an atomic whole-number add; marker is laid in 1,024ths; the dice are a counter hash, the same number on the CPU and the GPU.
 ${par ? `- **Held to the gated kernel value by value**: ${par.scenes} scenes, **${n(par.checks)} values**, worst relative gap ${Number(par.worst).toExponential(1)}, on ${par.adapter}. ${par.negatives ? `${par.negatives.caught} of ${par.negatives.total} deliberate shader errors caught.` : ''}` : '- Held to the gated kernel value by value: the record is being made.'}
-${w ? `- **The shader has its own mutation gate**: ${n(w.killed)} of ${n(w.total)} mutants of \`page/sim-gpu.js\` caught by that battery${w.equivalent ? `, ${w.equivalent} equivalent with written reasons` : ''}${w.survived ? `, **${w.survived} survived**` : ''}, on ${w.adapter}.` : ''}
+${w ? `- **The shader has its own mutation gate**: ${n(w.killed)} of ${n(w.total)} mutants of \`page/sim-gpu.js\` caught by that battery. ${w.equivalent} more change not one bit on either implementation, each with its reason written. ${w.unreached + w.survived} are not caught: each differs only at an exact equality no scene produces. On ${w.adapter}.` : ''}
 - **On every start** the page runs the GPU step and the kernel side by side on the same 16 ants and refuses the GPU if they disagree.
 - **No WebGPU?** The gated kernel itself runs the colony on the CPU, up to 64 brains, and WebGL2 draws the same picture.
 
@@ -156,7 +157,7 @@ ${credits}
 - **A glass ant farm you play.** Up to ${n(LEVELS[LEVELS.length - 1])} ants, each with its own brain of ${n(c512.neurons)} units and ${n(c512.synapses)} connections: ${n(totals(4, 512).synapses)} connections computed every frame.
 - **Real circuits, not particles.** A ring-attractor compass and a mushroom body, built from ${sci.length} sourced figures from the fly, bee and ant literature.
 - **Yours.** Drop in any file: its bytes become the colony's starting synapses. Export the colony and load it anywhere.
-- **Proved before it was shown.** ${held}; all ${red.length} are on the page as failures.
+- **Proved before it was shown.** ${held}; all ${sealedReds.length} are on the page as failures.
 
 ## What each role gets
 
@@ -321,7 +322,7 @@ ${existsSync('docs/shots/02-farm.png') ? '![The farm: a tank seen side-on, tunne
 
 - **${n(LEVELS[LEVELS.length - 1])} brains, ${n(totals(4, 512).synapses)} synapses**, every one computed each frame, in a browser tab.
 - **Real circuits**, built from ${sci.length} figures each found in its source. No ant connectome exists, and the page says so.
-- **Sealed proof.** ${held}; all ${red.length} are published as failures.
+- **Sealed proof.** ${held}; all ${sealedReds.length} are published as failures.
 - **${g ? n(g.killed) + ' of ' + n(g.total) : ''} mutants killed** across ${g ? Object.keys(g.files).length : ''} kernels, none baselined.
 - **Nothing leaves your machine.** No account, no upload; it works offline after the first visit.
 
@@ -350,7 +351,7 @@ ${arms(F)}
 
 ## What did not hold
 
-${red.map((r) => `- **\`${r.id}\` ${r.ruling}** (predicted ${r.predicted}). ${r.text}${NEXT[r.id] ? ` **Next:** ${NEXT[r.id]}` : ''}`).join('\n')}
+${red.map((r) => `- **\`${r.id}\` ${r.ruling}**${r.predicted === null ? '' : ` (predicted ${r.predicted})`}. ${r.text}${NEXT[r.id] ? ` **Next:** ${NEXT[r.id]}` : ''}`).join('\n')}
 
 ## Frames per second
 

@@ -25,10 +25,18 @@ export function mutantsOf(src) {
   return out;
 }
 const key = (x) => `${x.line}:${x.col}:${x.mutation}`;
+// settle(record, reasons): what became of every mutant the battery did not notice. Three things, never mixed:
+//   equivalent  not one bit either implementation handed back changed, in any scene, AND a written reason says why none ever can
+//   unreached   not one bit changed, and the written reason is that it differs only at an exact equality no scene produces
+//   survived    anything else: a bit changed under the tolerance, or there is no written reason
 const settle = (rec, baseline) => {
   const why = (x) => baseline.find((y) => key(y) === key(x) && typeof y.reason === 'string' && y.reason.length > 40);
-  const left = rec.results.filter((x) => !x.killed), eq = left.filter((x) => why(x)).map((x) => ({ ...x, reason: why(x).reason })), sv = left.filter((x) => !why(x));
-  return Object.assign(rec, { killed: rec.results.length - left.length, equivalent: eq.length, equivalents: eq, survived: sv.length, survivors: sv, clean: sv.length === 0 });
+  const still = (x) => x.bits instanceof Object && Object.values(x.bits).length > 0 && Object.values(x.bits).every((v) => v === 'same');
+  const left = rec.results.filter((x) => !x.killed);
+  const eq = left.filter((x) => still(x) && why(x) && why(x).kind !== 'unreached').map((x) => ({ ...x, reason: why(x).reason }));
+  const un = left.filter((x) => still(x) && why(x) && why(x).kind === 'unreached').map((x) => ({ ...x, reason: why(x).reason }));
+  const sv = left.filter((x) => !(still(x) && why(x)));
+  return Object.assign(rec, { killed: rec.results.length - left.length, equivalent: eq.length, equivalents: eq, unreached: un.length, unreachedList: un, survived: sv.length, survivors: sv, clean: un.length + sv.length === 0 });
 };
 
 if (process.argv[1] && process.argv[1].replace(/\\/g, '/').endsWith('scripts/wgsl-gate.mjs')) {
@@ -36,15 +44,15 @@ if (process.argv[1] && process.argv[1].replace(/\\/g, '/').endsWith('scripts/wgs
   const baseline = existsSync('wgsl-gate.baseline.json') ? JSON.parse(readFileSync('wgsl-gate.baseline.json', 'utf8')) : [];
   if (a.includes('--check')) {
     const r = existsSync('data/wgsl-gate.json') ? JSON.parse(readFileSync('data/wgsl-gate.json', 'utf8')) : null;
-    const ok = !!r && r.sha256 === sha(src) && r.total > 0 && r.killed + r.equivalent + r.survived === r.total && r.results.length === r.total;
-    console.log(ok ? `the shader gate's record was made on page/sim-gpu.js's bytes: ${r.killed} of ${r.total} mutants caught, ${r.equivalent} equivalent with written reasons, ${r.survived} survived, on ${r.adapter}` : 'the shader gate\'s record is missing or was made on other bytes of page/sim-gpu.js');
+    const ok = !!r && r.sha256 === sha(src) && r.total > 0 && r.killed + r.equivalent + r.unreached + r.survived === r.total && r.results.length === r.total && r.survived === 0;
+    console.log(ok ? `the shader gate's record was made on page/sim-gpu.js's bytes: ${r.killed} of ${r.total} mutants caught, ${r.equivalent} equivalent (not a bit changed, reason written), ${r.unreached} not reached (differ only at an exact equality), none unexplained, on ${r.adapter}` : 'the shader gate\'s record is missing or was made on other bytes of page/sim-gpu.js');
     process.exit(ok ? 0 : 1);
   }
   if (a.includes('--rebaseline')) {
     const r = JSON.parse(readFileSync('data/wgsl-gate.json', 'utf8'));
     if (r.sha256 !== sha(src)) { console.log('the record was made on other bytes of page/sim-gpu.js: run the gate'); process.exit(1); }
     settle(r, baseline); writeFileSync('data/wgsl-gate.json', JSON.stringify(r, null, 1) + '\n');
-    console.log(`${r.clean ? 'CLEAN' : 'NOT CLEAN'} ${r.killed}/${r.total} caught · ${r.equivalent} equivalent (written reasons) · ${r.survived} survived  ${FILE}`);
+    console.log(`${r.clean ? 'CLEAN' : 'NOT CLEAN'} ${r.killed}/${r.total} caught · ${r.equivalent} equivalent · ${r.unreached} not reached · ${r.survived} unexplained  ${FILE}`);
     process.exit(0);
   }
   const J = +(a.includes('--pages') ? a[a.indexOf('--pages') + 1] : 3), ms = mutantsOf(src), t0 = Date.now();
@@ -72,7 +80,7 @@ if (process.argv[1] && process.argv[1].replace(/\\/g, '/').endsWith('scripts/wgs
     const infra = (r) => !r.ok && (r.lost || /no GPU|Device|device|lost|timeout|mapAsync|Target closed|closed|WebSocket|not open/.test(String(r.fails[0])));
     const rule = (i, r, how) => {
       const m = ms[i];
-      results[i] = { line: m.line, col: m.col, mutation: m.mutation, killed: !r.ok, pass: r.ok ? null : pass, by: r.ok ? null : String(r.fails[0]).slice(0, 140), ...how };
+      results[i] = { line: m.line, col: m.col, mutation: m.mutation, killed: !r.ok, pass: r.ok ? null : pass, by: r.ok ? null : String(r.fails[0]).slice(0, 140), ...(r.ok ? { bits: r.digest === base.digest ? 'same' : 'differ' } : {}), ...how };
       kept[pass][i] = results[i];
       if (!r.ok) passes[passes.length - 1].killed++; else console.log(`  ${pass} not noticed, line ${m.line}: ${m.mutation}`);
     };
@@ -105,8 +113,9 @@ if (process.argv[1] && process.argv[1].replace(/\\/g, '/').endsWith('scripts/wgs
     await b.close();
   }
   srv.close();
-  const rec = settle({ v: 'konomi-colony-wgsl-gate/1', method: 'live-weights wgsl-gate (vendor/live-weights)', file: FILE, sha256: sha(src), when: new Date().toISOString(), adapter: passes.map((p) => p.adapter).join(' + '), passes, total: results.length, results, ops: [...OPS, ...WGSL_OPS].map(([f, t]) => `${f.trim()} → ${t.trim() || '(removed)'}`), seconds: Math.round((Date.now() - t0) / 1000) }, baseline);
+  for (let i = 0; i < results.length; i++) if (results[i] && !results[i].killed) results[i] = { ...results[i], bits: Object.fromEntries(['gpu', 'swiftshader'].filter((ps) => kept[ps][i] && !kept[ps][i].killed).map((ps) => [ps, kept[ps][i].bits])) };
+  const rec = settle({ v: 'konomi-colony-wgsl-gate/2', method: 'live-weights wgsl-gate (vendor/live-weights): every mutant on this machine\'s GPU; every one not noticed there again on Chrome\'s software adapter; anything that brought the GPU down, or stood beside one that did, again alone on a browser of its own. The battery grew while the gate ran: a mutant it did not notice was run again on the battery as it stands now, which has every check the earlier one had.', file: FILE, sha256: sha(src), when: new Date().toISOString(), adapter: passes.map((p) => p.adapter).join(' + '), passes, total: results.length, results, ops: [...OPS, ...WGSL_OPS].map(([f, t]) => `${f.trim()} → ${t.trim() || '(removed)'}`), seconds: Math.round((Date.now() - t0) / 1000) }, baseline);
   writeFileSync('data/wgsl-gate.json', JSON.stringify(rec, null, 1) + '\n');
-  console.log(`${rec.clean ? 'CLEAN' : 'NOT CLEAN'} ${rec.killed}/${rec.total} caught · ${rec.equivalent} equivalent (written reasons) · ${rec.survived} survived  ${FILE}  (${rec.seconds} s)`);
+  console.log(`${rec.clean ? 'CLEAN' : 'NOT CLEAN'} ${rec.killed}/${rec.total} caught · ${rec.equivalent} equivalent · ${rec.unreached} not reached · ${rec.survived} unexplained  ${FILE}  (${rec.seconds} s)`);
   process.exit(0);
 }

@@ -4,7 +4,7 @@
  "passed": 53,
  "total": 53,
  "url": "the built index.html, served on 127.0.0.1",
- "when": "2026-12-28T01:52:03.837Z",
+ "when": "2026-12-28T04:46:14.988Z",
  "adapter": "intel gen-12lp",
  "backend": "gpu",
  "rung": {
@@ -34,7 +34,7 @@
   {
    "id": "alive-on-open",
    "pass": true,
-   "detail": "the colony is already running behind the title: frame 1 → 57"
+   "detail": "the colony is already running behind the title: frame 1 → 38"
   },
   {
    "id": "one-key-starts",
@@ -44,7 +44,7 @@
   {
    "id": "colony-forages",
    "pass": true,
-   "detail": "frame 966: 2 grains found, 1 home"
+   "detail": "frame 957: 2 grains found, 1 home"
   },
   {
    "id": "sparse-code-live",
@@ -99,7 +99,7 @@
   {
    "id": "ant-card",
    "pass": true,
-   "detail": "ant#0walking grains found0compass332° home89.1 BLsmell worth0.00"
+   "detail": "ant#0walking grains found0compass333° home88.6 BLsmell worth0.00"
   },
   {
    "id": "seize-steers",
@@ -124,12 +124,12 @@
   {
    "id": "rain-floods",
    "pass": true,
-   "detail": "after 260 frames of rain 749.2 cells of water stand in the tank"
+   "detail": "after 260 frames of rain 762.6 cells of water stand in the tank"
   },
   {
    "id": "pause",
    "pass": true,
-   "detail": "paused at frame 1741, running again to 1784"
+   "detail": "paused at frame 1766, running again to 1810"
   },
   {
    "id": "speed",
@@ -174,7 +174,7 @@
   {
    "id": "pdfs-are-pdfs",
    "pass": true,
-   "detail": "docs/white-paper.pdf 462 KB, docs/blueprint.pdf 243 KB, docs/brochure.pdf 210 KB"
+   "detail": "docs/white-paper.pdf 464 KB, docs/blueprint.pdf 243 KB, docs/brochure.pdf 211 KB"
   },
   {
    "id": "credits",
@@ -194,17 +194,17 @@
   {
    "id": "export-colony",
    "pass": true,
-   "detail": "CLAIMS.md-64-brains.colony: 154 KB at frame 219"
+   "detail": "CLAIMS.md-64-brains.colony: 152 KB at frame 216"
   },
   {
    "id": "load-is-the-identical-colony",
    "pass": true,
-   "detail": "loaded at frame 219: state hash 1059969047 = 1059969047 at export"
+   "detail": "loaded at frame 216: state hash 2071770785 = 2071770785 at export"
   },
   {
    "id": "load-has-the-identical-future",
    "pass": true,
-   "detail": "60 frames on from the load: hash 2283640748 = 2283640748 from the run that was saved"
+   "detail": "60 frames on from the load: hash 3345122350 = 3345122350 from the run that was saved"
   },
   {
    "id": "export-run-csv",
@@ -229,7 +229,7 @@
   {
    "id": "game-can-be-lost",
    "pass": true,
-   "detail": "The colony starved · score 0 · 0 grain home · 0 brood · seed 3 · frame 688"
+   "detail": "The colony starved · score 0 · 0 grain home · 0 brood · seed 3 · frame 696"
   },
   {
    "id": "keep-watching",

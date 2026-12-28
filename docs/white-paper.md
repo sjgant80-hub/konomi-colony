@@ -55,9 +55,10 @@ Konomi Colony · round 1 · sealed 2026-12-27, digest `55cabc79bde48d26` · live
 ## What did not hold
 
 - **`home-vector` VOID** (predicted MEASURED). ×9.0, 8 of 8 seeds over NO COMPASS. RANDOM grasped nothing in 3 of 8 seeds, so the rule had no pair to rule on. Cause: the plan gave a control that never grasps no score. **Next:** Round 2 seals this rule first: a control that never grasps scores 1.0 (no vector at all), so every seed pairs.
-- **`food-without-coordinator` VOID** (predicted VOID). 50.5 against 49.5 without it: ×1.02, 4 of 8 seeds. The coordinator adds nothing to foraging here. **Next:** The coordinator adds nothing to foraging in a tank with honest smells. Round 2 tests it where it should matter, a tank with decoy odours, or it is cut.
-- **`first-trail` VOID** (predicted VOID). 219 frames against the scripted rule's 225: ×1.03, 1 of 8 seeds. A rule that follows smell lays a first trail as fast. **Next:** A rule that follows smell lays a first trail as fast as a brain. Round 2 measures the trail to food that has MOVED, where only a vector helps.
+- **`food-without-coordinator` VOID** (predicted VOID). 50.5 against 49.5 without it: ×1.02, 4 of 8 seeds. The coordinator adds nothing to foraging here. **Next:** Round 2 tests it where it should matter, a tank with decoy odours, or it is cut.
+- **`first-trail` VOID** (predicted VOID). 219 frames against the scripted rule's 225: ×1.03, 1 of 8 seeds. A rule that follows smell lays a first trail as fast. **Next:** Round 2 measures the trail to food that has MOVED, where only a vector helps.
 - **`no-mushroom-body` UNSPARING** (predicted HELD). Cutting it broke odour choice ×1.87. Its home vector (0.12) could not be ruled spared: the same missing RANDOM pair. **Next:** The same fix: with RANDOM scored 1.0 where it never grasps, the spared ability can be ruled on.
+- **`shader-gate` RED**. 1,065 of 1,120 shader mutants caught, 46 more change not one bit; 9 are not caught: each differs only at an exact equality no scene produces. **Next:** Round 2 plants a state at each of those equalities, as this round did for the six thresholds that are powers of two or whole numbers.
 
 ## The model
 
@@ -114,8 +115,8 @@ One brain, part by part (1,189 units, 20,832 connections; every one is computed 
 
 - **Four compute passes a frame**: the player's ants, the rival's ants, the tank (soil dug, grain taken, grain dropped), the fields (seven odours spread and fade, water falls and drains).
 - **Order never matters.** Everything an ant writes to the tank is an atomic whole-number add; marker is laid in 1,024ths; the dice are a counter hash, the same number on the CPU and the GPU.
-- **Held to the gated kernel value by value**: 17 scenes, **2,638,604 values**, worst relative gap 7.8e-6, on intel gen-12lp. 6 of 6 deliberate shader errors caught.
-
+- **Held to the gated kernel value by value**: 19 scenes, **2,955,694 values**, worst relative gap 7.8e-6, on intel gen-12lp. 6 of 6 deliberate shader errors caught.
+- **The shader has its own mutation gate**: 1,065 of 1,120 mutants of `page/sim-gpu.js` caught by that battery. 46 more change not one bit on either implementation, each with its reason written. 9 are not caught: each differs only at an exact equality no scene produces. On intel gen-12lp + google swiftshader (software).
 - **On every start** the page runs the GPU step and the kernel side by side on the same 16 ants and refuses the GPU if they disagree.
 - **No WebGPU?** The gated kernel itself runs the colony on the CPU, up to 64 brains, and WebGL2 draws the same picture.
 

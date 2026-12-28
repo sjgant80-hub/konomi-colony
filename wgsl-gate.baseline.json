@@ -1,0 +1,387 @@
+[
+ {
+  "line": 22,
+  "col": 44,
+  "mutation": "+ → -",
+  "kind": "equivalent",
+  "reason": "x - '.0' is x - 0: a whole model number is then written without its '.0', and WGSL reads the bare integer as the same value in every float expression it appears in."
+ },
+ {
+  "line": 83,
+  "col": 21,
+  "mutation": "< → <=",
+  "kind": "equivalent",
+  "reason": "A sixth pass over five odours writes glomeruli 30 to 35: 30 and 31 are the two state lines, which are assigned after the loop, and 32 on do not exist."
+ },
+ {
+  "line": 85,
+  "col": 27,
+  "mutation": "+= → -=",
+  "kind": "equivalent",
+  "reason": "The count of odours smelled is only ever compared with zero: counting down from zero wraps to a very large number, which is also not zero."
+ },
+ {
+  "line": 87,
+  "col": 23,
+  "mutation": "< → <=",
+  "kind": "equivalent",
+  "reason": "A seventh glomerulus lands on the next odour's first glomerulus, which that odour then writes itself; for the last odour it lands on a state line, assigned after the loop."
+ },
+ {
+  "line": 107,
+  "col": 23,
+  "mutation": "< → <=",
+  "kind": "unreached",
+  "reason": "A seventh pass differs only if the set of cells over the threshold is still changing at the sixth; in every scene it has stopped, and the threshold then repeats to the bit."
+ },
+ {
+  "line": 113,
+  "col": 64,
+  "mutation": "> → >=",
+  "kind": "unreached",
+  "reason": "Differs only when a cell's drive equals the threshold to the last bit: the cell would then be counted as firing with a rate of zero."
+ },
+ {
+  "line": 126,
+  "col": 8,
+  "mutation": "> → >=",
+  "kind": "equivalent",
+  "reason": "p is never zero: its argument is held at or above -30, where p is 9 x 10^-14, a number f32 holds."
+ },
+ {
+  "line": 127,
+  "col": 8,
+  "mutation": "> → >=",
+  "kind": "unreached",
+  "reason": "Differs only when one antenna's smell is worth so much more than the other's (0.85 or more) that the smaller probability rounds to exactly zero; no scene reaches it."
+ },
+ {
+  "line": 133,
+  "col": 28,
+  "mutation": "<= → <",
+  "kind": "unreached",
+  "reason": "Differs only when the entropy of a verdict equals its threshold to the last bit."
+ },
+ {
+  "line": 138,
+  "col": 21,
+  "mutation": "< → <=",
+  "kind": "equivalent",
+  "reason": "The one more zero lands on the first wedge of the ring, and all sixteen wedges are seeded on the next line but one."
+ },
+ {
+  "line": 152,
+  "col": 10,
+  "mutation": "> → >=",
+  "kind": "unreached",
+  "reason": "Differs only when the two antennae smell exactly 0.002 between them, a number f32 does not hold exactly."
+ },
+ {
+  "line": 175,
+  "col": 80,
+  "mutation": "- → +",
+  "kind": "equivalent",
+  "reason": "The rest level is the same in all sixteen columns and the sixteen cosines, and the sixteen sines, each sum to zero: it cancels out of the decoded vector."
+ },
+ {
+  "line": 188,
+  "col": 59,
+  "mutation": "+ → -",
+  "kind": "equivalent",
+  "reason": "The delivered count is slot 0 of the tally: TB + 0 and TB - 0 are the same slot."
+ },
+ {
+  "line": 195,
+  "col": 21,
+  "mutation": "> → >=",
+  "kind": "equivalent",
+  "reason": "With no other nest its radius is zero, and no ant is nearer than zero to anything: the branch is entered and does nothing."
+ },
+ {
+  "line": 250,
+  "col": 12,
+  "mutation": "> → >=",
+  "kind": "equivalent",
+  "reason": "With no dopamine the depression multiplies every weight by one, and no weight is ever below its floor, so nothing moves."
+ },
+ {
+  "line": 250,
+  "col": 68,
+  "mutation": "> → >=",
+  "kind": "equivalent",
+  "reason": "A synapse with no trace is multiplied by one: it stays as it is."
+ },
+ {
+  "line": 251,
+  "col": 12,
+  "mutation": "> → >=",
+  "kind": "equivalent",
+  "reason": "With no dopamine the depression multiplies every weight by one, and no weight is ever below its floor, so nothing moves."
+ },
+ {
+  "line": 251,
+  "col": 68,
+  "mutation": "> → >=",
+  "kind": "equivalent",
+  "reason": "A synapse with no trace is multiplied by one: it stays as it is."
+ },
+ {
+  "line": 259,
+  "col": 113,
+  "mutation": "> → >=",
+  "kind": "unreached",
+  "reason": "Differs only when two 24-bit dice come up equal, one draw in sixteen million."
+ },
+ {
+  "line": 263,
+  "col": 9,
+  "mutation": "> → >=",
+  "kind": "unreached",
+  "reason": "Differs only when a heading is exactly pi; and then the two headings it gives, pi and -pi, are the same direction."
+ },
+ {
+  "line": 263,
+  "col": 47,
+  "mutation": "< → <=",
+  "kind": "unreached",
+  "reason": "Differs only when a heading is exactly -pi; and then the two headings it gives, -pi and pi, are the same direction."
+ },
+ {
+  "line": 274,
+  "col": 37,
+  "mutation": "* → /",
+  "kind": "equivalent",
+  "reason": "MODEL.DEP is 1: the deposit unit times one and the deposit unit divided by one are the same number."
+ },
+ {
+  "line": 295,
+  "col": 23,
+  "mutation": ">= → >",
+  "kind": "equivalent",
+  "reason": "Every tank this page makes, and every tank in the battery, has a multiple of 64 cells (the workgroup size), so no invocation is ever numbered exactly the number of cells."
+ },
+ {
+  "line": 315,
+  "col": 91,
+  "mutation": ">= → >",
+  "kind": "unreached",
+  "reason": "Differs only when a cell holds exactly half its soil, to the last bit."
+ },
+ {
+  "line": 320,
+  "col": 42,
+  "mutation": ">= → >",
+  "kind": "equivalent",
+  "reason": "Every tank this page makes, and every tank in the battery, has a multiple of 64 cells (the workgroup size), so no invocation is ever numbered exactly the number of cells."
+ },
+ {
+  "line": 324,
+  "col": 8,
+  "mutation": "< → <=",
+  "kind": "equivalent",
+  "reason": "The one more cell it zeroes and leaves is the first cell of the second row, a cell of the frame. The frame of the tank is rock: rock passes nothing and holds nothing, and no pass ever writes a number other than zero to a frame cell."
+ },
+ {
+  "line": 324,
+  "col": 19,
+  "mutation": ">= → >",
+  "kind": "equivalent",
+  "reason": "The one cell no longer skipped is a corner of the frame: computed like any cell, it comes to zero. The frame of the tank is rock: rock passes nothing and holds nothing, and no pass ever writes a number other than zero to a frame cell."
+ },
+ {
+  "line": 324,
+  "col": 52,
+  "mutation": "< → <=",
+  "kind": "equivalent",
+  "reason": "The ninth write is past the last of the eight planes: it is out of range."
+ },
+ {
+  "line": 324,
+  "col": 71,
+  "mutation": "* → /",
+  "kind": "equivalent",
+  "reason": "k / n is zero for every plane, so plane 0's frame cell is zeroed eight times and the other planes' are left alone. The frame of the tank is rock: rock passes nothing and holds nothing, and no pass ever writes a number other than zero to a frame cell."
+ },
+ {
+  "line": 324,
+  "col": 75,
+  "mutation": "+ → -",
+  "kind": "equivalent",
+  "reason": "It zeroes the mirror cell in the plane before (the top row of one plane mirrors the bottom row of the one before), which is another frame cell. The frame of the tank is rock: rock passes nothing and holds nothing, and no pass ever writes a number other than zero to a frame cell."
+ },
+ {
+  "line": 332,
+  "col": 21,
+  "mutation": "< → <=",
+  "kind": "equivalent",
+  "reason": "An eighth pass treats the water plane as an odour and writes it; the water update that follows writes the same cell again, from the same inputs."
+ },
+ {
+  "line": 339,
+  "col": 26,
+  "mutation": "> → >=",
+  "kind": "equivalent",
+  "reason": "With no such nest its centre and radius are zero, so only the corner cell at (0, 0) could be near it, and the frame is left before this line is reached."
+ },
+ {
+  "line": 339,
+  "col": 144,
+  "mutation": "* → /",
+  "kind": "equivalent",
+  "reason": "No cell inside a nest is ever rock (founding a nest clears it, and rock is refused within a cell of a nest), so the factor is one either way."
+ },
+ {
+  "line": 339,
+  "col": 151,
+  "mutation": "- → +",
+  "kind": "equivalent",
+  "reason": "No cell inside a nest is ever rock (founding a nest clears it, and rock is refused within a cell of a nest), so the factor is one either way."
+ },
+ {
+  "line": 340,
+  "col": 26,
+  "mutation": "> → >=",
+  "kind": "equivalent",
+  "reason": "With no such nest its centre and radius are zero, so only the corner cell at (0, 0) could be near it, and the frame is left before this line is reached."
+ },
+ {
+  "line": 340,
+  "col": 146,
+  "mutation": "* → /",
+  "kind": "equivalent",
+  "reason": "No cell inside a nest is ever rock (founding a nest clears it, and rock is refused within a cell of a nest), so the factor is one either way."
+ },
+ {
+  "line": 340,
+  "col": 153,
+  "mutation": "- → +",
+  "kind": "equivalent",
+  "reason": "No cell inside a nest is ever rock (founding a nest clears it, and rock is refused within a cell of a nest), so the factor is one either way."
+ },
+ {
+  "line": 358,
+  "col": 42,
+  "mutation": ">= → >",
+  "kind": "equivalent",
+  "reason": "Every tank this page makes, and every tank in the battery, has a multiple of 64 cells (the workgroup size), so no invocation is ever numbered exactly the number of cells."
+ },
+ {
+  "line": 360,
+  "col": 40,
+  "mutation": "- → +",
+  "kind": "equivalent",
+  "reason": "No edit the page can make changes a frame cell even when the frame is not skipped: it is rock with no soil, grain is not laid on rock, rock stays rock, and the clearing round a nest stops one cell short of the frame."
+ },
+ {
+  "line": 360,
+  "col": 40,
+  "mutation": "- 1 → + 1",
+  "kind": "equivalent",
+  "reason": "No edit the page can make changes a frame cell even when the frame is not skipped: it is rock with no soil, grain is not laid on rock, rock stays rock, and the clearing round a nest stops one cell short of the frame."
+ },
+ {
+  "line": 360,
+  "col": 58,
+  "mutation": "- → +",
+  "kind": "equivalent",
+  "reason": "No edit the page can make changes a frame cell even when the frame is not skipped: it is rock with no soil, grain is not laid on rock, rock stays rock, and the clearing round a nest stops one cell short of the frame."
+ },
+ {
+  "line": 360,
+  "col": 58,
+  "mutation": "- 1 → + 1",
+  "kind": "equivalent",
+  "reason": "No edit the page can make changes a frame cell even when the frame is not skipped: it is rock with no soil, grain is not laid on rock, rock stays rock, and the clearing round a nest stops one cell short of the frame."
+ },
+ {
+  "line": 362,
+  "col": 21,
+  "mutation": "< → <=",
+  "kind": "equivalent",
+  "reason": "The page sends its edits one at a time, so the slot after the last holds an edit of no kind, which does nothing."
+ },
+ {
+  "line": 364,
+  "col": 109,
+  "mutation": "> → >=",
+  "kind": "equivalent",
+  "reason": "Carving sets a cell that holds soil to none; with the mutant a cell that already holds none is set to none as well, which changes nothing."
+ },
+ {
+  "line": 369,
+  "col": 22,
+  "mutation": "> → >=",
+  "kind": "equivalent",
+  "reason": "With no such nest its centre and radius are zero, so only the corner cell at (0, 0) could be near it, and the frame is left before this line is reached."
+ },
+ {
+  "line": 370,
+  "col": 22,
+  "mutation": "> → >=",
+  "kind": "equivalent",
+  "reason": "With no such nest its centre and radius are zero, so only the corner cell at (0, 0) could be near it, and the frame is left before this line is reached."
+ },
+ {
+  "line": 371,
+  "col": 97,
+  "mutation": "< → <=",
+  "kind": "equivalent",
+  "reason": "The ninth plane does not exist: the write is out of range."
+ },
+ {
+  "line": 393,
+  "col": 53,
+  "mutation": "=== → !==",
+  "kind": "equivalent",
+  "reason": "The four shaders compile with no message of any kind, so there is nothing for either filter to keep."
+ },
+ {
+  "line": 411,
+  "col": 79,
+  "mutation": "< → <=",
+  "kind": "equivalent",
+  "reason": "The loop takes one step past the end of a typed array, and a write past the end of a typed array is ignored."
+ },
+ {
+  "line": 413,
+  "col": 70,
+  "mutation": "< → <=",
+  "kind": "equivalent",
+  "reason": "The loop takes one step past the end of a typed array, and a write past the end of a typed array is ignored."
+ },
+ {
+  "line": 414,
+  "col": 75,
+  "mutation": "< → <=",
+  "kind": "equivalent",
+  "reason": "The loop takes one step past the end of a typed array, and a write past the end of a typed array is ignored."
+ },
+ {
+  "line": 414,
+  "col": 105,
+  "mutation": "< → <=",
+  "kind": "equivalent",
+  "reason": "There is no fifth deposit plane: what is read is not a number, it is stored as zero in the wake slot, and the wake slot is assigned on the next statement."
+ },
+ {
+  "line": 417,
+  "col": 114,
+  "mutation": "< → <=",
+  "kind": "equivalent",
+  "reason": "The loop takes one step past the end of a typed array, and a write past the end of a typed array is ignored."
+ },
+ {
+  "line": 462,
+  "col": 167,
+  "mutation": "/ → *",
+  "kind": "equivalent",
+  "reason": "It dispatches thousands of workgroups more than there are ants, and every invocation past the last ant returns at once: a cost in time, which scripts/fps.mjs measures, and no change in any number."
+ },
+ {
+  "line": 491,
+  "col": 52,
+  "mutation": "< → <=",
+  "kind": "equivalent",
+  "reason": "The loop takes one step past the end of a typed array, and a write past the end of a typed array is ignored."
+ }
+]

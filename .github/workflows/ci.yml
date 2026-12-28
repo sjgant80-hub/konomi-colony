@@ -19,8 +19,8 @@ jobs:
         run: node --test test/*.test.mjs
       - name: the gate record is clean and on these bytes
         run: node scripts/gates.mjs --record
-      - name: the GPU record is on these bytes
-        run: node scripts/gpu-parity.mjs --check
+      - name: the GPU records are on these bytes, and no shader mutant is unexplained
+        run: node scripts/gpu-parity.mjs --check && node scripts/wgsl-gate.mjs --check
       - name: the page and the papers are what the records produce
         run: node scripts/make-page.mjs --check && node scripts/make-docs.mjs --check
       - name: one kernel under the mutation gate, on this runner

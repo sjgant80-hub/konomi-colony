@@ -89,13 +89,14 @@ export function reds(F) {
   if (!F.sealed) return [];
   const out = [];
   for (const x of [...F.measures, ...F.bands, ...F.dissociations]) if (!GOOD.has(x.ruling)) out.push({ id: x.id, ruling: x.ruling, predicted: x.predicted, text: cause(x, F) });
+  if (F.wgsl && F.wgsl.unreached + F.wgsl.survived > 0) out.push({ id: 'shader-gate', ruling: 'RED', predicted: null, text: `${f0(F.wgsl.killed)} of ${f0(F.wgsl.total)} shader mutants caught, ${F.wgsl.equivalent} more change not one bit; ${F.wgsl.unreached + F.wgsl.survived} are not caught: each differs only at an exact equality no scene produces.` });
   for (const l of F.fps) if (l.ruling === 'RED') out.push({ id: `fps-${l.brains}`, ruling: 'RED', predicted: 'MET', text: `${f0(l.fps)} frames a second at ${f0(l.brains)} brains against a sealed bar of ${l.bar}, written before the shader existed.` });
   return out;
 }
 
 /** redsHtml(facts, fixed) → the fail-wall: every red as a line, then the fixed limits of the build. */
 export function redsHtml(F, fixed) {
-  const lines = reds(F).map((r) => `<p><span class="tag rd">${r.ruling}</span><b>${r.id}</b> <span class="c">${r.predicted !== r.ruling ? `predicted ${r.predicted}` : 'as predicted'}</span> ${r.text}</p>`);
+  const lines = reds(F).map((r) => `<p><span class="tag rd">${r.ruling}</span><b>${r.id}</b> <span class="c">${r.predicted === null ? 'not sealed' : r.predicted !== r.ruling ? `predicted ${r.predicted}` : 'as predicted'}</span> ${r.text}</p>`);
   return [...lines, ...fixed.map((t) => `<p>${t}</p>`)].join('\n    ');
 }
 
