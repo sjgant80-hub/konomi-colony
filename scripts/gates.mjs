@@ -11,8 +11,8 @@ import { createHash } from 'node:crypto';
 export const GATED = readdirSync('kernel').filter((f) => f.endsWith('.mjs')).sort().map((f) => [`kernel/${f}`, [f === 'params.mjs' ? 'test/sky.test.mjs' : `test/${f.replace('.mjs', '.test.mjs')}`]]);
 export const NOT_GATED = {
   'src/assays.mjs, src/run.mjs': 'the harness that builds a tank, calls the gated kernels frame by frame and hands their counts to kernel/measure.mjs. It decides nothing a kernel does not. Gated by reproduction: test/identity.test.mjs re-runs it from a seed and the numbers come back exactly.',
-  'page/**, index.html': 'the I/O shell: canvas, WebGPU, WebGL, pointer, keyboard, sound, files. It holds no rule of the simulation. On start it runs the GPU step and the gated kernel side by side on the same ants and refuses the GPU if they disagree; test/page.test.mjs drives the built page in Chrome.',
-  'page/sim.wgsl.js': 'the kernels restated in WGSL for the GPU. Held to the gated kernels value by value by scripts/wgsl-gate.mjs (the live-weights gate), on this machine\'s GPU and on Chrome\'s software adapter.',
+  'page/**, index.html': 'the I/O shell: canvas, WebGPU, WebGL, pointer, keyboard, sound, files. It holds no rule of the simulation. On start it runs the GPU step and the gated kernel side by side on the same ants and refuses the GPU if they disagree; test/page.test.mjs and scripts/walk.mjs drive the built page in Chrome.',
+  'page/sim-gpu.js': 'the kernels restated in WGSL for the GPU. Held to the gated kernels value by value by scripts/gpu-parity.mjs (data/gpu-parity.json), and put through its own mutation gate by scripts/wgsl-gate.mjs (live-weights\' method; data/wgsl-gate.json), on this machine\'s GPU and on Chrome\'s software adapter.',
   'scripts/**': 'build, seal, gate and science scripts: they produce files, they are not shipped, and each has a --check that CI runs.',
   'vendor/**': 'other estate organs, byte for byte, each pinned by SHA-256 in its SOURCE.json and gated in its own repository; test/vendor.test.mjs fails on any drift.',
 };

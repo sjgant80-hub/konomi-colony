@@ -3,3 +3,6 @@ node_modules/
 *.witnessbak.tmp
 *.tmp.mjs
 *.log
+docs/*.print.html
+docs/.view.html
+data/wgsl-gate.partial.json

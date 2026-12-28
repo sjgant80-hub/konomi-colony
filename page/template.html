@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#02070c">
+<meta name="description" content="A glass ant farm you play. Every ant steers with two insect brain circuits, running on your own graphics card: a ring-attractor compass and a mushroom body that learns smells. Drop in your own file and it becomes the colony's brains.">
+<title>Konomi Colony — a glass ant farm where every ant thinks</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+/*PAGE_CSS*/
+</style>
+</head>
+<body>
+
+<!-- THE GLASS: the living farm. The first screen and the only screen. Everything else opens over it and never stops it. -->
+<main class="glass" id="glass">
+  <canvas id="crystal" aria-label="The ant farm: a tank seen side-on, the colony alive inside it"></canvas>
+
+  <div class="hud tl" id="hudTL">
+    <div class="brand">KONOMI <em>COLONY</em></div>
+    <div class="sig" id="sig" title="This colony's signature: twelve six-dot cells of the SHA-256 of the data it was grown from"></div>
+    <div class="row"><span class="k">grown from</span><b id="grown">konomi-colony</b></div>
+    <div class="row"><span class="k">day</span><b id="dayNo">1</b><span class="k">sky</span><b id="skyNow">dawn</b></div>
+    <div class="dial" role="group" aria-label="EXPAND: how many brains">
+      <button id="shrink" class="b" title="Fold the cube: one brain of every eight is kept" aria-label="Fewer brains">&minus;</button>
+      <div class="pips" id="pips"></div>
+      <button id="expand" class="b" title="EXPAND the cube: every brain becomes eight" aria-label="More brains">+</button>
+      <span class="k">EXPAND</span>
+    </div>
+  </div>
+
+  <div class="hud tr" id="hudTR">
+    <div class="row big"><b id="nBrains">64</b><span class="k">brains</span></div>
+    <div class="row"><b id="nNeurons">76,096</b><span class="k">neurons</span></div>
+    <div class="row"><b id="nSynapses">1,333,248</b><span class="k">synapses</span></div>
+    <div class="row"><b id="nSparse">0.0</b><span class="k">% Kenyon cells firing</span></div>
+    <div class="row"><b id="nFps">0</b><span class="k">frames / s</span><b id="nBackend">WebGPU</b></div>
+  </div>
+
+  <div class="hud bl" id="hudBL">
+    <div class="row big"><b id="sGrain">0</b><span class="k">grain home</span></div>
+    <div class="row"><b id="sStraight">0</b><span class="k">% straight</span><b id="sVector">0.0</b><span class="k">BL home-vector error</span></div>
+    <div class="row"><b id="sBrood">0 / 10</b><span class="k">brood</span><b id="sLarder">12</b><span class="k">in the larder</span></div>
+    <div class="row"><b id="sScore">0</b><span class="k">score</span><b id="sSeed">1</b><span class="k">seed</span></div>
+    <canvas id="curve" width="300" height="56" aria-label="The learning curve: grain brought home per thousand frames, since the start"></canvas>
+  </div>
+
+  <div class="hud br" id="hudBR">
+    <div class="tools" role="group" aria-label="What a click on the tank does">
+      <button class="b on" data-tool="look" title="Click an ant to follow it">1 LOOK</button>
+      <button class="b" data-tool="food" data-label="2 FOOD" title="Click to drop a handful of grain: three in hand, one back every 1,500 frames">2 FOOD 3</button>
+      <button class="b" data-tool="rock" data-label="3 ROCK" title="Click to place a rock: four in hand, one back every 900 frames">3 ROCK 4</button>
+      <button class="b" data-tool="dig" title="Drag to dig">4 DIG</button>
+      <button class="b" data-tool="queen" data-label="5 QUEEN" title="Click where the queen digs her chamber: one move, back every 3,000 frames">5 QUEEN 1</button>
+    </div>
+    <div class="tools" role="group" aria-label="The world">
+      <button class="b" id="rainBtn" title="Make it rain">RAIN</button>
+      <button class="b" id="seizeBtn" title="Take the followed ant's legs: A and D steer">SEIZE</button>
+      <button class="b" id="brainBtn" title="Dive into the followed ant's brain">BRAIN</button>
+      <button class="b" id="pauseBtn" title="Pause">PAUSE</button>
+      <button class="b" id="fullBtn" title="Full screen">FULL</button>
+    </div>
+    <div class="tools" role="group" aria-label="Panels">
+      <button class="b" data-panel="keys">KEYS</button>
+      <button class="b" data-panel="science">SCIENCE</button>
+      <button class="b" data-panel="proof">PROOF</button>
+      <button class="b" data-panel="blueprint">BLUEPRINT</button>
+      <button class="b" data-panel="team">TEAM</button>
+      <button class="b" data-panel="data">YOUR DATA</button>
+      <button class="b" data-panel="set">SET</button>
+    </div>
+  </div>
+
+  <div class="labels" id="labels" aria-hidden="true"><span>RIGHT ANTENNA</span><span>LEFT ANTENNA</span><span>COMPASS · 16 WEDGES</span><span>WAY HOME · 16 COLUMNS</span></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="ant" id="antCard">
+    <div class="row"><span class="k">ant</span><b id="aId">0</b><b id="aState">searching</b></div>
+    <div class="row"><span class="k">grains found</span><b id="aWins">0</b><span class="k">compass</span><b id="aBump">0&deg;</b></div>
+    <div class="row"><span class="k">home</span><b id="aHome">0.0 BL</b><span class="k">smell worth</span><b id="aVal">0.00</b></div>
+  </div>
+  <div class="end" id="end"><div class="endT" id="endT"></div><div class="endS" id="endS"></div><div class="tools"><button class="b" id="replayBtn">REPLAY THIS SEED</button><button class="b" id="newBtn">NEW SEED</button><button class="b" id="watchBtn">KEEP WATCHING</button></div></div>
+  <input type="file" id="file" class="off" aria-label="Choose a file to grow the colony from">
+  <input type="file" id="load" class="off" accept=".colony" aria-label="Load a saved colony">
+</main>
+
+<!-- TITLE: the brain cube turning in the dark, and one key to press -->
+<section class="title" id="title">
+  <h1>KONOMI <em>COLONY</em></h1>
+  <ul class="pitch">
+    <li>A glass ant farm. Every ant steers with two insect brain circuits.</li>
+    <li>It runs on your graphics card. Nothing leaves your machine.</li>
+    <li>Drop in a file of your own: its bytes become the colony's brains.</li>
+  </ul>
+  <button class="b go" id="go">PRESS ANY KEY</button>
+</section>
+
+<!-- PANELS: bullets only, never more than eight, never a scroll. The farm runs on behind every one of them. -->
+<aside class="panel" id="p-keys" aria-label="Keys">
+  <h2>Keys</h2>
+  <ul>
+    <li><kbd>drag</kbd> pan &middot; <kbd>wheel</kbd> zoom &middot; <kbd>W A S D</kbd> move</li>
+    <li><kbd>click</kbd> an ant to follow it &middot; <kbd>B</kbd> dive into its brain &middot; <kbd>Esc</kbd> back out</li>
+    <li><kbd>E</kbd> seize the followed ant: <kbd>A</kbd> <kbd>D</kbd> steer it, it learns from what you find</li>
+    <li><kbd>1</kbd>&ndash;<kbd>5</kbd> look, food, rock, dig, queen &middot; <kbd>R</kbd> rain</li>
+    <li><kbd>[</kbd> <kbd>]</kbd> fold and EXPAND the cube: 1, 8, 64, 512, 4,096 brains</li>
+    <li><kbd>P</kbd> pause &middot; <kbd>F</kbd> full screen &middot; <kbd>.</kbd> faster &middot; <kbd>,</kbd> slower</li>
+    <li>Win: raise 10 brood. Lose: six missed meals in a row, or the nest overrun.</li>
+    <li>A rival colony arrives at frame 3,000. It runs the ordinary scripted rule.</li>
+  </ul>
+</aside>
+
+<aside class="panel" id="p-science" aria-label="The science">
+  <h2>The science</h2>
+  <ul id="scienceList">
+    <li><b>139,255 neurons, 5 &times; 10&#8311; synapses</b>: the whole fly brain, mapped <span class="c">Dorkenwald 2024</span></li>
+    <li><b>Then run from wiring alone</b>: it predicted the feeding and grooming circuits <span class="c">Shiu 2024</span></li>
+    <li><b>16 wedges</b>: a bump of activity on a ring is the heading <span class="c">fly &middot; Wolff 2015, Seelig 2015</span></li>
+    <li><b>Turns move the bump</b>: cells that code heading and turning together <span class="c">fly &middot; Turner-Evans 2017</span></li>
+    <li><b>The way home is a sinusoid</b> across columns; the desert ant reloads the way to food <span class="c">Lyu 2022, Knaden 2006</span></li>
+    <li><b>7 claws a cell, 5&ndash;10 % firing</b>: the mushroom body's sparse code <span class="c">fly &middot; Caron 2013, Lin 2014</span></li>
+    <li><b>~500 glomeruli, 6 lit by one pheromone</b>; a trail halves in 9 minutes <span class="c">ants &middot; Hart 2023, Jeanson 2003</span></li>
+    <li><b>No ant connectome exists.</b> The circuits here are the fly's and the bee's, built for an ant.</li>
+  </ul>
+  <div class="dl"><a class="b" href="docs/white-paper.pdf" download>WHITE PAPER (PDF)</a><a class="b" href="docs/white-paper.md" download>MARKDOWN</a><a class="b" href="data/science.json" download>42 FIGURES, SOURCED</a></div>
+</aside>
+
+<aside class="panel wide" id="p-proof" aria-label="The proof">
+  <h2>The proof <span class="c" id="sealLine"><!--SEAL_LINE--></span></h2>
+  <div class="stats" id="receipts">
+    <!--RECEIPTS-->
+  </div>
+  <details class="honest" id="reds">
+    <summary>What did not hold</summary>
+    <!--REDS-->
+  </details>
+  <div class="dl"><a class="b" href="data/run.json" download>THE RECORD</a><a class="b" href="CLAIMS.md" download>THE PREDICTIONS</a><a class="b" href="data/gates.json" download>THE GATE</a></div>
+</aside>
+
+<aside class="panel wide" id="p-blueprint" aria-label="The blueprint">
+  <h2>The blueprint</h2>
+  <div class="stack">
+    <div class="srow"><b>Compass</b><span>16 wedges, local excitation, one inhibitory unit, two shift populations</span></div>
+    <div class="srow"><b>Way home</b><span>16 memory columns; steering reads the bump a quarter turn each side</span></div>
+    <div class="srow"><b>Smell</b><span>glomeruli &rarr; Kenyon cells on a cube lattice &rarr; two outputs; dopamine only depresses</span></div>
+    <div class="srow"><b>Cube of cubes</b><span>8 cells a block, 512 a brain, 8 brains a cube, 4,096 the colony</span></div>
+    <div class="srow"><b>On the GPU</b><span>four compute passes a frame; held to the gated kernel value by value</span></div>
+    <div class="srow"><b>The gate</b><span id="gateLine"><!--GATE_LINE--></span></div>
+    <div class="srow"><b>Built on</b><span>world-engine dice &middot; femto-cube coordinator &middot; live-weights GPU plumbing &middot; witness</span></div>
+    <div class="srow"><b>Credits</b><span>Powered by the Konomi architecture, created by Thomas Frumkin. DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</span></div>
+  </div>
+  <div class="dl"><a class="b" href="docs/blueprint.pdf" download>BLUEPRINT (PDF)</a><a class="b" href="docs/blueprint.md" download>MARKDOWN</a></div>
+</aside>
+
+<aside class="panel" id="p-team" aria-label="For your team">
+  <h2>For your team</h2>
+  <ul>
+    <li><b>CEO</b>: a learning system your people can watch think, on a laptop they already own</li>
+    <li><b>CFO</b>: no cloud bill and no seat licence: it runs in a browser tab, offline</li>
+    <li><b>CTO</b>: 85 million simulated synapses on an integrated GPU; one HTML file to deploy</li>
+    <li><b>CISO</b>: no account, no upload, no key; the page asks no server for anything after it loads</li>
+    <li><b>Research</b>: every figure sourced, every claim sealed first, every control named</li>
+    <li><b>Teaching</b>: cut the compass out and the way home fails while the smell memory stays</li>
+    <li><b>Yours</b>: your own data grows the colony; export it and it is yours to keep</li>
+    <li><b>Roll-out</b>: send the link. That is the whole installation.</li>
+  </ul>
+  <div class="dl"><a class="b" href="docs/brochure.pdf" download>BROCHURE (PDF)</a><a class="b" href="docs/brochure.md" download>MARKDOWN</a></div>
+</aside>
+
+<aside class="panel" id="p-data" aria-label="Your data">
+  <h2>Your data</h2>
+  <ul>
+    <li>Drop any file on the tank: text, a spreadsheet, a photograph. Its bytes become the starting synapses.</li>
+    <li>Or type a word: <input id="word" type="text" maxlength="64" placeholder="type and press Enter" aria-label="A word to grow the colony from"></li>
+    <li><button class="b" id="pick">CHOOSE A FILE</button> <button class="b" id="loadBtn">LOAD A COLONY</button></li>
+    <li><button class="b" id="saveBtn">EXPORT THE COLONY</button> every brain, the tank, the frame: load it anywhere</li>
+    <li><button class="b" id="csvBtn">EXPORT THE RUN (CSV)</button> the learning curve, sample by sample</li>
+    <li><button class="b" id="receiptBtn">EXPORT THE RECEIPT</button> seal, gate, this run's numbers</li>
+    <li>Signature <b id="sigText"></b> &middot; <b id="bytesText">13 bytes</b></li>
+    <li>Nothing you drop here is sent anywhere. It is read by this page and by nothing else.</li>
+  </ul>
+</aside>
+
+<aside class="panel" id="p-set" aria-label="Settings">
+  <h2>Settings</h2>
+  <ul>
+    <li>Picture <button class="b" data-q="0">FAST</button><button class="b" data-q="1">FINE</button><button class="b" data-q="2">FULL</button></li>
+    <li>Sound <button class="b" id="soundBtn">ON</button> every tone is a number from the colony</li>
+    <li>Trail surface <button class="b" data-sub="plastic">PLASTIC 9 MIN</button><button class="b" data-sub="paper">PAPER 3 MIN</button></li>
+    <li>Reward for finding grain <input id="rPick" type="range" min="0" max="3" step="0.1" value="1" aria-label="Dopamine dose for finding grain"> <b id="rPickV">1.0</b></li>
+    <li>Reward for bringing it home <input id="rDel" type="range" min="0" max="3" step="0.1" value="1" aria-label="Dopamine dose for delivering grain"> <b id="rDelV">1.0</b></li>
+    <li>Punishment for losing a fight <input id="rPun" type="range" min="0" max="3" step="0.1" value="1" aria-label="Dopamine dose for losing a fight"> <b id="rPunV">1.0</b></li>
+    <li>Odours <button class="b" id="odourBtn">SHOWN</button> &middot; speed <b id="speedV">1&times;</b></li>
+    <li>Running on <b id="rungV">laptop</b> &middot; <b id="parityV">checking the GPU against the kernel</b></li>
+  </ul>
+</aside>
+
+<footer id="credits">
+  <span>Powered by the Konomi architecture, created by Thomas Frumkin.</span>
+  <span>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</span>
+</footer>
+
+<script type="application/json" id="record">/*DATA*/</script>
+<script type="module">
+/*KERNELS*/
+
+/*APP*/
+</script>
+</body>
+</html>

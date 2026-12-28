@@ -11,7 +11,7 @@ import { makeColony, place } from '../kernel/colony.mjs';
 import { ringWeights, seedBump } from '../kernel/ring.mjs';
 import { clawTable } from '../kernel/mushroom.mjs';
 import { uni } from '../kernel/dice.mjs';
-import { newGame } from '../kernel/score.mjs';
+import { newGame, newHand } from '../kernel/score.mjs';
 import { pack } from '../kernel/save.mjs';
 
 const f32 = (n, v = 0) => new Float32Array(n).fill(v);
@@ -37,6 +37,7 @@ const GOOD = {
   expand: { census: () => [512], totals: () => [2, 512], levelOf: () => [64], parent: () => [9] },
   gate: { prior: () => [f32(3)], verdictEntropy: () => [0.1, 0.3], decide: () => [Float32Array.from([20, 0.9, 0.01]), 0.1, 0.3] },
   genome: { genomeOf: () => [new Uint8Array([1, 2, 3])], wiring: () => [new Uint8Array([1, 2, 3]), 8], scramble: () => [8, 5, uni] },
+  ladder: { rungOf: () => [{ webgpu: true, touch: false, cores: 8, storageMB: 128 }] },
   homevec: {
     accumulate: () => [f32(16, 0.5), ant().e, 2.7, 0.5], steer: () => [ant().e, f32(16, 0.4), f32(16, 0.5)], gap: () => [f32(16, 0.4), f32(16, 0.5)],
     reset: () => [f32(16)], decode: () => [f32(16, 0.4), 1.4], harmonicOf: () => [ant().e],
@@ -53,7 +54,7 @@ const GOOD = {
   params: { decayPerFrame: () => [540] },
   ring: { ringWeights: () => [f32(256, 0.2)], ringStep: () => [ant().e, f32(16), ringWeights(null), 0.05, f32(16, 0.01)], skyInput: () => [f32(16), 0.3, 1], bumpAngle: () => [ant().e], seedBump: () => [f32(16), 0.4, ringWeights(null)] },
   save: { pack: () => [{ a: 1 }, { w: f32(4, 1) }], unpack: () => [pack({ a: 1 }, { w: f32(4, 1) })] },
-  score: { rations: () => [64], target: () => [64], newGame: () => [64], tick: () => [newGame(64), 64, { delivered: 2 }], efficiency: () => [newGame(64)], score: () => [newGame(64)], hunger: () => [newGame(64)] },
+  score: { rations: () => [64], broodCost: () => [64], newGame: () => [64], tick: () => [newGame(64), 64, { delivered: 2 }], efficiency: () => [newGame(64)], score: () => [newGame(64)], hunger: () => [newGame(64)], supply: () => [64], rescale: () => [newGame(64), 64, 512], newHand: () => [], refill: () => [newHand(), 600], spend: () => [newHand(), 'grain'] },
   sky: { daylight: () => [100], rain: () => [5, 100], trailDecay: () => ['paper'] },
   verdict: { versus: () => [[3, 4], [1, 2], true], rule: () => [[{ beats: true }]], band: () => [7, 5, 10], dissociation: () => [true, true], judge: () => [{ circuit: { ratePerK: [3, 4] }, random: { ratePerK: [1, 2] } }] },
   world: {

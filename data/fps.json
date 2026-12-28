@@ -1,0 +1,104 @@
+{
+ "v": "konomi-colony-fps/1",
+ "when": "2026-12-28T01:20:03.973Z",
+ "adapter": "intel gen-12lp",
+ "browser": "Chrome/159.0.0.0 headless",
+ "viewport": "1600 x 900",
+ "picture": "FULL",
+ "tank": "320 x 180",
+ "kenyonCellsPerCalyx": 512,
+ "method": "fps: 120 frames, each one step of the simulation + one picture, handed to the GPU back to back and waited for until the last is finished; the middle of three timings, after 300 frames of warm-up, the rival in the tank. loop: what the game's own loop holds, one step and one picture per display refresh. serial: every frame waited for before the next is sent.",
+ "levels": [
+  {
+   "level": 0,
+   "brains": 1,
+   "rival": 4,
+   "neurons": 1189,
+   "synapses": 20832,
+   "fps": 90.06980410139973,
+   "runs": [
+    87.36803785948307,
+    90.06980410139973,
+    93.64026531408506
+   ],
+   "loop": 59.944850737036084,
+   "serial": 39.851222103513464,
+   "frame": 4311,
+   "bar": 60,
+   "met": true
+  },
+  {
+   "level": 1,
+   "brains": 8,
+   "rival": 4,
+   "neurons": 9512,
+   "synapses": 166656,
+   "fps": 75.68590350047303,
+   "runs": [
+    74.850299404537,
+    75.68590350047303,
+    77.46933505487411
+   ],
+   "loop": 60.16510423839417,
+   "serial": 36.83919690442891,
+   "frame": 5427,
+   "bar": 60,
+   "met": true
+  },
+  {
+   "level": 2,
+   "brains": 64,
+   "rival": 32,
+   "neurons": 76096,
+   "synapses": 1333248,
+   "fps": 73.89162561576354,
+   "runs": [
+    72.4375226356833,
+    73.89162561576354,
+    80.02133902246742
+   ],
+   "loop": 59.9928008636103,
+   "serial": 38.28483920251049,
+   "frame": 6535,
+   "bar": 60,
+   "met": true
+  },
+  {
+   "level": 3,
+   "brains": 512,
+   "rival": 256,
+   "neurons": 608768,
+   "synapses": 10665984,
+   "fps": 66.83002896322867,
+   "runs": [
+    65.97394029444881,
+    66.83002896322867,
+    67.45362563237774
+   ],
+   "loop": 52.94599508476108,
+   "serial": 32.70467676835292,
+   "frame": 7598,
+   "bar": 30,
+   "met": true
+  },
+  {
+   "level": 4,
+   "brains": 4096,
+   "rival": 512,
+   "neurons": 4870144,
+   "synapses": 85327872,
+   "fps": 31.449013287797627,
+   "runs": [
+    29.22552362396493,
+    31.449013287797627,
+    31.666446760786382
+   ],
+   "loop": 27.538863723060068,
+   "serial": 10.460433410450394,
+   "frame": 8497,
+   "bar": 10,
+   "met": true
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,226 @@
+{
+ "v": "konomi-colony-gates/1",
+ "witness": "v0.6 (vendor/witness)",
+ "total": 431,
+ "killed": 431,
+ "baselined": 0,
+ "clean": true,
+ "files": {
+  "kernel/body.mjs": {
+   "total": 7,
+   "killed": 7,
+   "ignored": 0,
+   "clean": true,
+   "sha256": "1316bed35d0d661a942ad97351e46905be55bccbe94c7ac20b0e8402bd2e988d",
+   "tests": [
+    "test/body.test.mjs"
+   ],
+   "seconds": 8
+  },
+  "kernel/brain.mjs": {
+   "total": 6,
+   "killed": 6,
+   "ignored": 0,
+   "clean": true,
+   "sha256": "69bab898423c718cbdec665afd9e105496ccea50223859dadacf8d04f5d9e3ce",
+   "tests": [
+    "test/brain.test.mjs"
+   ],
+   "seconds": 7
+  },
+  "kernel/colony.mjs": {
+   "total": 66,
+   "killed": 66,
+   "ignored": 0,
+   "clean": true,
+   "sha256": "22cd23d8acfd2a51dc796d8f9f369f9032d7f32d3fa565c568467e25e53c841e",
+   "tests": [
+    "test/colony.test.mjs"
+   ],
+   "seconds": 103
+  },
+  "kernel/dice.mjs": {
+   "total": 1,
+   "killed": 1,
+   "ignored": 0,
+   "clean": true,
+   "sha256": "2e319e9a8861fc0c60135856309ef6588d5f7e7dc53261587f7f03cb03bd6e43",
+   "tests": [
+    "test/dice.test.mjs"
+   ],
+   "seconds": 6
+  },
+  "kernel/expand.mjs": {
+   "total": 8,
+   "killed": 8,
+   "ignored": 0,
+   "clean": true,
+   "sha256": "a4fa74c8827f2e8d2dc79196d47c3ee6b5d9f497d9a1dd2499e34b7ea555052b",
+   "tests": [
+    "test/expand.test.mjs"
+   ],
+   "seconds": 10
+  },
+  "kernel/gate.mjs": {
+   "total": 8,
+   "killed": 8,
+   "ignored": 0,
+   "clean": true,
+   "sha256": "a395c47fb5a7f8352a49e94b447c3c6e4247e2abc772695aec4209e36989a635",
+   "tests": [
+    "test/gate.test.mjs"
+   ],
+   "seconds": 10
+  },
+  "kernel/genome.mjs": {
+   "total": 11,
+   "killed": 11,
+   "ignored": 0,
+   "clean": true,
+   "sha256": "4f35821cb5021316e47de4ca5d02cc37a1831796076de41d9f6a0c10d50d236b",
+   "tests": [
+    "test/genome.test.mjs"
+   ],
+   "seconds": 14
+  },
+  "kernel/homevec.mjs": {
+   "total": 25,
+   "killed": 25,
+   "ignored": 0,
+   "clean": true,
+   "sha256": "0290998d31bf81bcb81645e887d892c051538d89af06499ab45ffaa781d9ddb0",
+   "tests": [
+    "test/homevec.test.mjs"
+   ],
+   "seconds": 27
+  },
+  "kernel/learn.mjs": {
+   "total": 22,
+   "killed": 22,
+   "ignored": 0,
+   "clean": true,
+   "sha256": "cada38a3e94755aeaae9a6644e903b13263b332e0cd4b5ca6040554345389051",
+   "tests": [
+    "test/learn.test.mjs"
+   ],
+   "seconds": 23
+  },
+  "kernel/measure.mjs": {
+   "total": 42,
+   "killed": 42,
+   "ignored": 0,
+   "clean": true,
+   "sha256": "d66c1c9431dd887711eedf0d15f0b082551e5176ff045f1fe586513d15052ba1",
+   "tests": [
+    "test/measure.test.mjs"
+   ],
+   "seconds": 77
+  },
+  "kernel/mushroom.mjs": {
+   "total": 43,
+   "killed": 43,
+   "ignored": 0,
+   "clean": true,
+   "sha256": "f730f4307f7fdd5d907bb84bd807249e38f59409ae8d4209f7f61faea18ecab6",
+   "tests": [
+    "test/mushroom.test.mjs"
+   ],
+   "seconds": 596
+  },
+  "kernel/params.mjs": {
+   "total": 4,
+   "killed": 4,
+   "ignored": 0,
+   "clean": true,
+   "sha256": "16bc37454eca896af5bb6ca19b4d9637891fad324cb645dff313e00d2dc6e455",
+   "tests": [
+    "test/sky.test.mjs"
+   ],
+   "seconds": 36
+  },
+  "kernel/ring.mjs": {
+   "total": 29,
+   "killed": 29,
+   "ignored": 0,
+   "clean": true,
+   "sha256": "8b4ced64554075247e0a32e595328f0f90f27f0d072009d4dbb2aef7169b1dc7",
+   "tests": [
+    "test/ring.test.mjs"
+   ],
+   "seconds": 87
+  },
+  "kernel/save.mjs": {
+   "total": 10,
+   "killed": 10,
+   "ignored": 0,
+   "clean": true,
+   "sha256": "cc5fff8bcc230401ff0da686e58379e538c0c8984df8bebf7474c8f98fc77305",
+   "tests": [
+    "test/save.test.mjs"
+   ],
+   "seconds": 33
+  },
+  "kernel/score.mjs": {
+   "total": 35,
+   "killed": 35,
+   "ignored": 0,
+   "clean": true,
+   "sha256": "62f64102d4baa40f3c265012938ce6dd703481d937fdba4dadc6e1ab65833fe5",
+   "tests": [
+    "test/score.test.mjs"
+   ],
+   "seconds": 40
+  },
+  "kernel/sky.mjs": {
+   "total": 1,
+   "killed": 1,
+   "ignored": 0,
+   "clean": true,
+   "sha256": "7eec50510995527b4378cacc09fc5a5f41cb1e83018cdce8ff789d68df82a307",
+   "tests": [
+    "test/sky.test.mjs"
+   ],
+   "seconds": 6
+  },
+  "kernel/verdict.mjs": {
+   "total": 27,
+   "killed": 27,
+   "ignored": 0,
+   "clean": true,
+   "sha256": "e8a892d6dfee8239d7534992071527c6ed9b774b487061df80e872bd0f5044b4",
+   "tests": [
+    "test/verdict.test.mjs"
+   ],
+   "seconds": 375
+  },
+  "kernel/world.mjs": {
+   "total": 81,
+   "killed": 81,
+   "ignored": 0,
+   "clean": true,
+   "sha256": "a42e853130fca9d33649dc29b2b381d6801016cce9e02da0279f87b55fe3110b",
+   "tests": [
+    "test/world.test.mjs"
+   ],
+   "seconds": 709
+  },
+  "kernel/ladder.mjs": {
+   "total": 5,
+   "killed": 5,
+   "ignored": 0,
+   "clean": true,
+   "sha256": "09963ab7f30647289a1a5d914bef59932b1532d52ed9861a7140916dcad82323",
+   "tests": [
+    "test/ladder.test.mjs"
+   ],
+   "seconds": 67
+  }
+ },
+ "notGated": {
+  "src/assays.mjs, src/run.mjs": "the harness that builds a tank, calls the gated kernels frame by frame and hands their counts to kernel/measure.mjs. It decides nothing a kernel does not. Gated by reproduction: test/identity.test.mjs re-runs it from a seed and the numbers come back exactly.",
+  "page/**, index.html": "the I/O shell: canvas, WebGPU, WebGL, pointer, keyboard, sound, files. It holds no rule of the simulation. On start it runs the GPU step and the gated kernel side by side on the same ants and refuses the GPU if they disagree; test/page.test.mjs and scripts/walk.mjs drive the built page in Chrome.",
+  "page/sim-gpu.js": "the kernels restated in WGSL for the GPU. Held to the gated kernels value by value by scripts/gpu-parity.mjs (data/gpu-parity.json), and put through its own mutation gate by scripts/wgsl-gate.mjs (live-weights' method; data/wgsl-gate.json), on this machine's GPU and on Chrome's software adapter.",
+  "scripts/**": "build, seal, gate and science scripts: they produce files, they are not shipped, and each has a --check that CI runs.",
+  "vendor/**": "other estate organs, byte for byte, each pinned by SHA-256 in its SOURCE.json and gated in its own repository; test/vendor.test.mjs fails on any drift."
+ }
+}

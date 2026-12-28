@@ -1,0 +1,24 @@
+Konomi Colony
+Copyright (c) 2026 Simon Gant. MIT licence (see LICENSE). Built by Kar for AI Native Solutions.
+
+Powered by the Konomi architecture, created by Thomas Frumkin.
+DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.
+
+Carried in vendor/, byte for byte, each pinned by SHA-256 in its SOURCE.json (test/vendor.test.mjs fails on any drift):
+
+  vendor/witness            sjgant80-hub/witness            the mutation gate (v0.6) and its hostile inputs
+  vendor/world-engine       sjgant80-hub/world-engine       the counter-hash dice, cut from its planner by name
+  vendor/femto-cube         sjgant80-hub/femto-cube         the cube coordinator: entropy, baseline, observe, threshold
+  vendor/emergent-language  sjgant80-hub/emergent-language  the six-dot cell
+  vendor/live-weights       sjgant80-hub/live-weights       the Chrome driver; the shader gate's method and operators
+  vendor/konomi-mesh        sjgant80-hub/konomi-mesh        the device ladder's rungs
+  vendor/house-standard     sjgant80-hub/house-standard     the token sheet, the ship gate, SHA-256, the three faces
+
+The three typefaces in vendor/house-standard/fonts are licensed under the SIL Open Font License 1.1:
+
+  Fraunces        Copyright 2020 The Fraunces Project Authors          licenses/OFL-fraunces.txt
+  Hanken Grotesk  Copyright 2021 The Hanken Grotesk Project Authors    licenses/OFL-hanken-grotesk.txt
+  JetBrains Mono  Copyright 2020 The JetBrains Mono Project Authors    licenses/OFL-jetbrains-mono.txt
+
+The scientific figures in data/science.json are facts reported in the papers cited beside them; each was found in its
+source by scripts/science.mjs. No text or figure image from any paper is reproduced here.

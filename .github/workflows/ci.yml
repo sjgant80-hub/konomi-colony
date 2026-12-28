@@ -1,0 +1,27 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: the seal holds
+        run: node scripts/seal.mjs --check
+      - name: the vendored organs are byte for byte
+        run: node scripts/vendor.mjs --check
+      - name: the tests
+        env:
+          KC_CHROME_ARGS: --no-sandbox --enable-unsafe-swiftshader
+        run: node --test test/*.test.mjs
+      - name: the gate record is clean and on these bytes
+        run: node scripts/gates.mjs --record
+      - name: the GPU record is on these bytes
+        run: node scripts/gpu-parity.mjs --check
+      - name: the page and the papers are what the records produce
+        run: node scripts/make-page.mjs --check && node scripts/make-docs.mjs --check
+      - name: one kernel under the mutation gate, on this runner
+        run: node vendor/witness/witness.mjs mutate kernel/verdict.mjs --cap 100000 --timeout 120000 --test node --test test/verdict.test.mjs
