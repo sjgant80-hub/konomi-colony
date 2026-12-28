@@ -114,7 +114,7 @@ One brain, part by part (1,189 units, 20,832 connections; every one is computed 
 
 - **Four compute passes a frame**: the player's ants, the rival's ants, the tank (soil dug, grain taken, grain dropped), the fields (seven odours spread and fade, water falls and drains).
 - **Order never matters.** Everything an ant writes to the tank is an atomic whole-number add; marker is laid in 1,024ths; the dice are a counter hash, the same number on the CPU and the GPU.
-- **Held to the gated kernel value by value**: 17 scenes, **1,270,532 values**, worst relative gap 3.1e-6, on intel gen-12lp. 6 of 6 deliberate shader errors caught.
+- **Held to the gated kernel value by value**: 17 scenes, **1,270,651 values**, worst relative gap 3.1e-6, on intel gen-12lp. 6 of 6 deliberate shader errors caught.
 
 - **On every start** the page runs the GPU step and the kernel side by side on the same 16 ants and refuses the GPU if they disagree.
 - **No WebGPU?** The gated kernel itself runs the colony on the CPU, up to 64 brains, and WebGL2 draws the same picture.

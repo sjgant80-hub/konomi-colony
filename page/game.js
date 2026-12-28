@@ -65,7 +65,7 @@ const G = {
   ready: null, backend: null, rung: null, parity: null, device: null,
   seed: 1, bytes: enc.encode('konomi-colony'), name: 'konomi-colony', level: 2, K: 512,
   world: null, own: null, rival: null, game: null, hand: null, rivalStore: 0, following: false, picked: false, startLevel: 2,
-  busy: false, paused: false, playing: false, pack: 1, speed: 1, quality: 2, odours: true, substrate: 'plastic',
+  busy: false, paused: false, playing: false, pack: 1, touchSteer: 0, speed: 1, quality: 2, odours: true, substrate: 'plastic',
   doses: { rPickup: 1, rDeliver: 1, rPunish: 1 }, rainUntil: -1,
   cam: { x: 0, y: 0, z: 4, tx: 0, ty: 0, tz: 4 }, brain: 1, brainTo: 1, orbit: { yaw: 0.6, pitch: -0.42, dist: 19, to: 19 },
   follow: 0, rec: null, seized: false, steer: 0, tool: 'look', keys: new Set(),
@@ -190,6 +190,18 @@ function view(now) {
     camX: -sy * cp * o.dist, camY: -sp * o.dist - 1.2, camZ: cy * cp * o.dist, K: G.K, yaw: o.yaw, pitch: o.pitch, N: G.own.N, edge: n, scripted: false, odours: G.odours, pack: G.pack,
   };
 }
+// the picture gives way before the frame rate does: three seconds under 48 frames a second and the picture steps down one
+// setting, once, unless the player has chosen a setting themselves. A colony of thousands is bound by its brains, not its
+// picture, so it is left alone.
+let slowFor = 0;
+function govern() {
+  if (!G.playing || G.paused || G.busy || G.chosePicture || G.quality === 0 || G.speed !== 1 || !G.own || G.own.N > 512 || document.hidden) { slowFor = 0; return; }
+  slowFor = G.fps < 48 ? slowFor + 1 : 0;
+  if (slowFor < 6) return;
+  slowFor = 0; G.quality -= 1; G.backend.quality(G.quality);
+  for (const o of document.querySelectorAll('[data-q]')) o.classList.toggle('on', +o.dataset.q === G.quality);
+  toast(`picture: ${['FAST', 'FINE', 'FULL'][G.quality]}, to hold the frame rate`);
+}
 // the names of the parts of the brain, each pinned to the part itself: the same camera the shader uses, worked in the open
 function labels() {
   const box = $('labels'), show = G.brain > 0.6 && G.playing;
@@ -236,10 +248,10 @@ function tick(now) {
   if (!G.playing || G.brainTo > 0.5) { if (!document.pointerLockElement) o.yaw += dt * 0.22; if (K.has('KeyA')) o.yaw -= dt * 1.4; if (K.has('KeyD')) o.yaw += dt * 1.4; if (K.has('KeyW')) o.to = Math.max(4, o.to - dt * 14); if (K.has('KeyS')) o.to = Math.min(80, o.to + dt * 14); }
   o.dist += (o.to - o.dist) * (1 - Math.exp(-dt * 2.4));
   labels();
-  if (G.seized) { const turn = ((K.has('KeyD') || K.has('ArrowRight') ? 1 : 0) - (K.has('KeyA') || K.has('ArrowLeft') ? 1 : 0)) * MODEL.OMEGA_MAX; if (turn !== G.steer) act({ kind: 'steer', on: true, turn, ant: G.follow }); }
+  if (G.seized) { const turn = Math.max(-1, Math.min(1, (K.has('KeyD') || K.has('ArrowRight') ? 1 : 0) - (K.has('KeyA') || K.has('ArrowLeft') ? 1 : 0) + G.touchSteer)) * MODEL.OMEGA_MAX; if (turn !== G.steer) act({ kind: 'steer', on: true, turn, ant: G.follow }); }
   if (G.backend && G.world) G.backend.draw(view(now));
   frames++;
-  if (now - fpsAt > 500) { G.fps = (frames * 1000) / (now - fpsAt); G.simFps = (simSteps * 1000) / (now - fpsAt); frames = 0; simSteps = 0; fpsAt = now; }
+  if (now - fpsAt > 500) { G.fps = (frames * 1000) / (now - fpsAt); G.simFps = (simSteps * 1000) / (now - fpsAt); frames = 0; simSteps = 0; fpsAt = now; govern(); }
   if (now - lastHud > 200) { lastHud = now; hud(); }
   requestAnimationFrame(tick);
 }
@@ -316,6 +328,7 @@ function begin() {
   G.playing = true; document.body.classList.add('playing'); G.brainTo = 0; G.following = false; audio.start();
   const el = document.documentElement; if (el.requestFullscreen && !document.fullscreenElement) el.requestFullscreen().catch(() => {});
   toast('you are the colony');
+  setTimeout(() => { if (G.playing && G.game.status === 'alive') toast(`raise ${KN.score.TARGET} brood · K shows the keys`); }, 3600);
 }
 function restart(o) { $('end').classList.remove('show'); G.busy = true; freshRun(o); signature(); return G.backend.build(G.world, G.own, G.rival, 0).then(() => { G.busy = false; }); }
 async function grow(bytes, name) { await restart({ seed: G.seed, bytes, name, level: G.level }); toast('the colony is grown from ' + name); panel('none'); }
@@ -362,7 +375,8 @@ function saveReceipt() {
 // ------------------------------------------------------------------------------------------------------------ wiring
 function wire(canvas) {
   const ptr = new Map(); let moved = 0, pinch = 0;
-  canvas.addEventListener('pointerdown', (e) => { if (!G.playing) return begin(); canvas.setPointerCapture(e.pointerId); ptr.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = 0; if (ptr.size === 2) { const [a, b] = [...ptr.values()]; pinch = Math.hypot(a.x - b.x, a.y - b.y); } if (G.brainTo > 0.5 && canvas.requestPointerLock) canvas.requestPointerLock(); });
+  // (a seized ant is steered by touch too: hold the left or the right half of the glass)
+  canvas.addEventListener('pointerdown', (e) => { if (!G.playing) return begin(); canvas.setPointerCapture(e.pointerId); ptr.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = 0; if (G.seized && e.pointerType !== 'mouse') G.touchSteer = e.clientX < window.innerWidth / 2 ? -1 : 1; if (ptr.size === 2) { const [a, b] = [...ptr.values()]; pinch = Math.hypot(a.x - b.x, a.y - b.y); } if (G.brainTo > 0.5 && canvas.requestPointerLock) canvas.requestPointerLock(); });
   canvas.addEventListener('pointermove', (e) => {
     if (G.brainTo > 0.5 && (document.pointerLockElement === canvas || ptr.has(e.pointerId))) { G.orbit.yaw += e.movementX * 0.004; G.orbit.pitch = Math.max(-1.3, Math.min(1.3, G.orbit.pitch + e.movementY * 0.004)); return; }
     const p = ptr.get(e.pointerId); if (!p) return;
@@ -371,8 +385,8 @@ function wire(canvas) {
     if (G.tool === 'dig') { if (moved > 3) use(toWorld(e.clientX, e.clientY), true); return; }
     G.cam.tx -= dx / G.cam.z; G.cam.ty -= dy / G.cam.z; G.cam.x = G.cam.tx; G.cam.y = G.cam.ty; if (moved > 6) G.following = false;
   });
-  const up = (e) => { if (!ptr.has(e.pointerId)) return; ptr.delete(e.pointerId); if (moved < 6 && G.brainTo < 0.5) use(toWorld(e.clientX, e.clientY), false); };
-  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', (e) => ptr.delete(e.pointerId));
+  const up = (e) => { G.touchSteer = 0; if (!ptr.has(e.pointerId)) return; ptr.delete(e.pointerId); if (G.seized && e.pointerType !== 'mouse') return; if (moved < 6 && G.brainTo < 0.5) use(toWorld(e.clientX, e.clientY), false); };
+  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', (e) => { G.touchSteer = 0; ptr.delete(e.pointerId); });
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault(); if (!G.playing) return;
     if (G.brainTo > 0.5) { G.orbit.to = Math.max(4, Math.min(80, G.orbit.to * Math.exp(e.deltaY * 0.0012))); if (G.orbit.to >= 79 && e.deltaY > 0) dive(false); return; }
@@ -412,7 +426,7 @@ function wire(canvas) {
   $('replayBtn').onclick = () => restart({ seed: G.seed, bytes: G.bytes, name: G.name, level: G.firstLevel, replay: G.log.slice() }).then(() => toast('replaying seed ' + G.seed));
   $('watchBtn').onclick = () => $('end').classList.remove('show');
   $('newBtn').onclick = () => restart({ seed: G.seed + 1, bytes: G.bytes, name: G.name, level: G.level }).then(() => toast('seed ' + G.seed));
-  for (const b of document.querySelectorAll('[data-q]')) b.onclick = () => { G.quality = +b.dataset.q; G.backend.quality(G.quality); for (const o of document.querySelectorAll('[data-q]')) o.classList.toggle('on', o === b); };
+  for (const b of document.querySelectorAll('[data-q]')) b.onclick = () => { G.chosePicture = true; G.quality = +b.dataset.q; G.backend.quality(G.quality); for (const o of document.querySelectorAll('[data-q]')) o.classList.toggle('on', o === b); };
   for (const b of document.querySelectorAll('[data-sub]')) b.onclick = () => { act({ kind: 'substrate', value: b.dataset.sub }); for (const o of document.querySelectorAll('[data-sub]')) o.classList.toggle('on', o === b); };
   $('soundBtn').onclick = () => { $('soundBtn').textContent = audio.toggle() ? 'ON' : 'OFF'; };
   $('odourBtn').onclick = () => { G.odours = !G.odours; $('odourBtn').textContent = G.odours ? 'SHOWN' : 'HIDDEN'; };

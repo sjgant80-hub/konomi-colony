@@ -52,7 +52,7 @@ window.__parity = async (opt = {}) => {
     const sim = await make(device, KERNELS, { world: g.w, own: g.own, rival: g.rival });
     if (!sim.ok) { fails.push(`${name}: ${sim.why}`); break; }
     sim.frame = k.t0;
-    const tk = {}, tr = {};
+    const tk = {}, tr = {}, ek = [], dug0 = k.w.dug, taken0 = k.w.taken;
     if (o.edits) {                                    // the player's hand: the same ops through the kernel's functions and through the GPU's edit pass
       for (const e of o.edits) {                      // one at a time, as a player makes them: each sees the tank and the nests as they then are
         if (e.kind === 'carve') carve(k.w, e.x, e.y, e.rx, e.ry); else if (e.kind === 'grain') addGrain(k.w, e.x, e.y, e.rx, e.amount); else if (e.kind === 'rock') addRock(k.w, e.x, e.y, e.rx);
@@ -61,7 +61,7 @@ window.__parity = async (opt = {}) => {
         sim.edit([{ kind: 'unrock', x: nest.x, y: nest.y, rx: nest.r + 1 }, { kind: 'carve', x: nest.x, y: nest.y, rx: nest.r, ry: nest.r }]);
       }
     }
-    for (let f = 0; f < frames; f++) { const t = k.t0 + f; stepAnts(k.own, k.w, t, k.env(t), tk, null); if (k.rival) stepAnts(k.rival, k.w, t, { ...k.env(t), foeStore: 2 }, tr, null); fieldPass(k.w, k.env(t)); sim.step(k.env(t)); }
+    for (let f = 0; f < frames; f++) { const t = k.t0 + f; stepAnts(k.own, k.w, t, k.env(t), tk, ek); if (k.rival) stepAnts(k.rival, k.w, t, { ...k.env(t), foeStore: 2 }, tr, null); fieldPass(k.w, k.env(t)); sim.step(k.env(t)); }
     await sim.download(); const tg = await sim.readTally();
     const a = snap(k), b = snap(g);
     near(`${name} soil`, a.soil, b.soil, 2e-5); same(`${name} grain`, a.grain, b.grain); near(`${name} fields`, a.f, b.f, 2e-4); near(`${name} water`, a.water, b.water, 2e-4);
@@ -70,6 +70,13 @@ window.__parity = async (opt = {}) => {
       near(`${name} ${who} body`, x.body, y.body, 2e-4); near(`${name} ${who} ring`, x.e, y.e, 2e-4); near(`${name} ${who} home`, x.h, y.h, 2e-4); near(`${name} ${who} goal`, x.goal, y.goal, 2e-4); near(`${name} ${who} coordinator`, x.co, y.co, 2e-3);
       if (c === 0) { near(`${name} trace`, x.el, y.el, 5e-4); near(`${name} weights`, x.w, y.w, 5e-4); near(`${name} kenyon`, x.act, y.act, 2e-3); near(`${name} value`, x.val, y.val, 2e-3); } }
     for (const [who, kt, gt] of [['own', tk, tg.own], ['rival', tr, tg.rival]]) for (const key of ['delivered', 'pickups', 'kcFired', 'kcCells', 'routed', 'steps', 'knocked', 'raids', 'home', 'away']) { checks++; if ((kt[key] || 0) !== gt[key]) fails.push(`${name} ${who} tally ${key}: kernel ${kt[key] || 0} gpu ${gt[key]}`); }
+    // the counts the HUD and the score are read from: the home vector at every grasp, how straight the foragers came home, what was dug and taken.
+    // The GPU keeps lengths in 256ths, rounded down once per event, so each may differ by one 256th per event and no more.
+    { const q = (list, key) => list.reduce((a, e) => a + Math.floor(e[key] * 256), 0) / 256, slack = (n, v) => (n + 1) / 256 + 1e-3 * Math.abs(v), dug = k.w.dug - dug0;
+      const pairs = [['home-vector count', ek.length, tg.own.hvN, 0], ['home-vector error', q(ek, 'err'), tg.own.hvErr, slack(ek.length, q(ek, 'err'))], ['home-vector distance', q(ek, 'dist'), tg.own.hvDist, slack(ek.length, q(ek, 'dist'))],
+        ['straight', tk.straight || 0, tg.own.straight, slack(tk.delivered || 0, tk.straight || 0)], ['walked', tk.walked || 0, tg.own.walked, slack(tk.delivered || 0, tk.walked || 0)],
+        ['taken', k.w.taken - taken0, tg.own.taken + tg.rival.taken, 0], ['dug', dug, tg.own.dug + tg.rival.dug, 0.02 * dug + 1]];
+      for (const [what, a, b, tol] of pairs) { checks++; if (!(Math.abs(a - b) <= tol)) fails.push(`${name} ${what}: kernel ${a} gpu ${b}`); } }
     same(`${name} rock`, k.w.rock, g.w.rock);
     sim.destroy();
     if (lost) { fails.push('the GPU device was lost'); break; }

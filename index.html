@@ -215,7 +215,7 @@ footer{position:fixed;left:0;right:0;bottom:0;display:flex;gap:18px;justify-cont
     </div>
     <div class="tools" role="group" aria-label="The world">
       <button class="b" id="rainBtn" title="Make it rain">RAIN</button>
-      <button class="b" id="seizeBtn" title="Take the followed ant's legs: A and D steer">SEIZE</button>
+      <button class="b" id="seizeBtn" title="Take the followed ant's legs: A and D steer; on a touch screen, hold the left or right half of the glass">SEIZE</button>
       <button class="b" id="brainBtn" title="Dive into the followed ant's brain">BRAIN</button>
       <button class="b" id="pauseBtn" title="Pause">PAUSE</button>
       <button class="b" id="fullBtn" title="Full screen">FULL</button>
@@ -318,7 +318,7 @@ footer{position:fixed;left:0;right:0;bottom:0;display:flex;gap:18px;justify-cont
     <div class="srow"><b>Smell</b><span>glomeruli &rarr; Kenyon cells on a cube lattice &rarr; two outputs; dopamine only depresses</span></div>
     <div class="srow"><b>Cube of cubes</b><span>8 cells a block, 512 a brain, 8 brains a cube, 4,096 the colony</span></div>
     <div class="srow"><b>On the GPU</b><span>four compute passes a frame; held to the gated kernel value by value</span></div>
-    <div class="srow"><b>The gate</b><span id="gateLine">431 of 431 mutants killed across 19 kernels, none baselined; GPU = kernel on 1,270,532 values</span></div>
+    <div class="srow"><b>The gate</b><span id="gateLine">431 of 431 mutants killed across 19 kernels, none baselined; GPU = kernel on 1,270,651 values</span></div>
     <div class="srow"><b>Built on</b><span>world-engine dice &middot; femto-cube coordinator &middot; live-weights GPU plumbing &middot; witness</span></div>
     <div class="srow"><b>Credits</b><span>Powered by the Konomi architecture, created by Thomas Frumkin. DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</span></div>
   </div>
@@ -373,7 +373,7 @@ footer{position:fixed;left:0;right:0;bottom:0;display:flex;gap:18px;justify-cont
   <span>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</span>
 </footer>
 
-<script type="application/json" id="record">{"seal":{"at":"2026-12-27T22:58:48.238Z","files":20,"digest":"55cabc79bde48d26d456ab9609f135b256ce65db0290391c7ac6e28a1ef921a6"},"sealedRun":{"seeds":[9001,9002,9003,9004,9005,9006,9007,9008],"ants":64,"kenyonCells":512,"frames":12000,"runs":64},"rulings":[{"id":"home-vector","ruling":"VOID","predicted":"MEASURED","circuit":0.11171945533272336,"against":[{"control":"ablate-cx","mean":1,"ratio":8.950992439247003,"wins":1,"seeds":8},{"control":"random","mean":7.983652451615145,"ratio":null,"wins":null,"seeds":0}]},{"id":"food","ruling":"MEASURED","predicted":"MEASURED","circuit":50.51041666666667,"against":[{"control":"random","mean":1.75,"ratio":28.86309523809524,"wins":1,"seeds":8},{"control":"scripted","mean":5.958333333333333,"ratio":8.477272727272728,"wins":1,"seeds":8}]},{"id":"food-without-compass","ruling":"MEASURED","predicted":"MEASURED","circuit":50.51041666666667,"against":[{"control":"ablate-cx","mean":10.458333333333334,"ratio":4.829681274900398,"wins":1,"seeds":8}]},{"id":"food-without-mushroom-body","ruling":"MEASURED","predicted":"MEASURED","circuit":50.51041666666667,"against":[{"control":"ablate-mb","mean":33.98958333333333,"ratio":1.4860557768924307,"wins":1,"seeds":8}]},{"id":"food-without-learning","ruling":"MEASURED","predicted":"MEASURED","circuit":50.51041666666667,"against":[{"control":"frozen","mean":30.489583333333336,"ratio":1.6566450290399728,"wins":1,"seeds":8}]},{"id":"food-without-coordinator","ruling":"VOID","predicted":"VOID","circuit":50.51041666666667,"against":[{"control":"coord-off","mean":49.5,"ratio":1.020412457912458,"wins":0.5,"seeds":8}]},{"id":"first-trail","ruling":"VOID","predicted":"VOID","circuit":218.75,"against":[{"control":"random","mean":8006.25,"ratio":36.6,"wins":1,"seeds":8},{"control":"scripted","mean":225,"ratio":1.0285714285714285,"wins":0.125,"seeds":8},{"control":"ablate-cx","mean":850,"ratio":3.8857142857142857,"wins":1,"seeds":8}]},{"id":"odour-choice","ruling":"MEASURED","predicted":"MEASURED","circuit":0.9317299305008894,"against":[{"control":"frozen","mean":0.5578865041231078,"ratio":1.6701065962608161,"wins":1,"seeds":8},{"control":"ablate-mb","mean":0.49820862054787785,"ratio":1.8701601940895163,"wins":1,"seeds":8}]},{"id":"compass-by-day","ruling":"MEASURED","predicted":"MEASURED","circuit":0.11171945533272336,"against":[{"control":"night","mean":0.6247671853107306,"ratio":5.5922863520059805,"wins":1,"seeds":8}]},{"id":"sparsity","ruling":"MET","predicted":"MET","value":6.835231156744971,"lo":5,"hi":10},{"id":"home-vector-size","ruling":"MET","predicted":"MET","value":0.11171945533272336,"lo":0,"hi":0.25},{"id":"no-compass","ruling":"HELD","predicted":"HELD"},{"id":"no-mushroom-body","ruling":"UNSPARING","predicted":"HELD"}],"gates":{"killed":431,"total":431,"kernels":19,"baselined":0},"gpu":{"scenes":17,"checks":1270532,"worst":0.0000031278468668460846,"adapter":"intel gen-12lp"},"wgslGate":null,"fps":[{"brains":1,"fps":90.06980410139973,"bar":60,"ruling":"MET"},{"brains":8,"fps":75.68590350047303,"bar":60,"ruling":"MET"},{"brains":64,"fps":73.89162561576354,"bar":60,"ruling":"MET"},{"brains":512,"fps":66.83002896322867,"bar":30,"ruling":"MET"},{"brains":4096,"fps":31.449013287797627,"bar":10,"ruling":"MET"}],"science":{"figures":42,"checked":"2026-12-27"}}</script>
+<script type="application/json" id="record">{"seal":{"at":"2026-12-27T22:58:48.238Z","files":20,"digest":"55cabc79bde48d26d456ab9609f135b256ce65db0290391c7ac6e28a1ef921a6"},"sealedRun":{"seeds":[9001,9002,9003,9004,9005,9006,9007,9008],"ants":64,"kenyonCells":512,"frames":12000,"runs":64},"rulings":[{"id":"home-vector","ruling":"VOID","predicted":"MEASURED","circuit":0.11171945533272336,"against":[{"control":"ablate-cx","mean":1,"ratio":8.950992439247003,"wins":1,"seeds":8},{"control":"random","mean":7.983652451615145,"ratio":null,"wins":null,"seeds":0}]},{"id":"food","ruling":"MEASURED","predicted":"MEASURED","circuit":50.51041666666667,"against":[{"control":"random","mean":1.75,"ratio":28.86309523809524,"wins":1,"seeds":8},{"control":"scripted","mean":5.958333333333333,"ratio":8.477272727272728,"wins":1,"seeds":8}]},{"id":"food-without-compass","ruling":"MEASURED","predicted":"MEASURED","circuit":50.51041666666667,"against":[{"control":"ablate-cx","mean":10.458333333333334,"ratio":4.829681274900398,"wins":1,"seeds":8}]},{"id":"food-without-mushroom-body","ruling":"MEASURED","predicted":"MEASURED","circuit":50.51041666666667,"against":[{"control":"ablate-mb","mean":33.98958333333333,"ratio":1.4860557768924307,"wins":1,"seeds":8}]},{"id":"food-without-learning","ruling":"MEASURED","predicted":"MEASURED","circuit":50.51041666666667,"against":[{"control":"frozen","mean":30.489583333333336,"ratio":1.6566450290399728,"wins":1,"seeds":8}]},{"id":"food-without-coordinator","ruling":"VOID","predicted":"VOID","circuit":50.51041666666667,"against":[{"control":"coord-off","mean":49.5,"ratio":1.020412457912458,"wins":0.5,"seeds":8}]},{"id":"first-trail","ruling":"VOID","predicted":"VOID","circuit":218.75,"against":[{"control":"random","mean":8006.25,"ratio":36.6,"wins":1,"seeds":8},{"control":"scripted","mean":225,"ratio":1.0285714285714285,"wins":0.125,"seeds":8},{"control":"ablate-cx","mean":850,"ratio":3.8857142857142857,"wins":1,"seeds":8}]},{"id":"odour-choice","ruling":"MEASURED","predicted":"MEASURED","circuit":0.9317299305008894,"against":[{"control":"frozen","mean":0.5578865041231078,"ratio":1.6701065962608161,"wins":1,"seeds":8},{"control":"ablate-mb","mean":0.49820862054787785,"ratio":1.8701601940895163,"wins":1,"seeds":8}]},{"id":"compass-by-day","ruling":"MEASURED","predicted":"MEASURED","circuit":0.11171945533272336,"against":[{"control":"night","mean":0.6247671853107306,"ratio":5.5922863520059805,"wins":1,"seeds":8}]},{"id":"sparsity","ruling":"MET","predicted":"MET","value":6.835231156744971,"lo":5,"hi":10},{"id":"home-vector-size","ruling":"MET","predicted":"MET","value":0.11171945533272336,"lo":0,"hi":0.25},{"id":"no-compass","ruling":"HELD","predicted":"HELD"},{"id":"no-mushroom-body","ruling":"UNSPARING","predicted":"HELD"}],"gates":{"killed":431,"total":431,"kernels":19,"baselined":0},"gpu":{"scenes":17,"checks":1270651,"worst":0.0000031278468668460846,"adapter":"intel gen-12lp"},"wgslGate":null,"fps":[{"brains":1,"fps":90.06980410139973,"bar":60,"ruling":"MET"},{"brains":8,"fps":75.68590350047303,"bar":60,"ruling":"MET"},{"brains":64,"fps":73.89162561576354,"bar":60,"ruling":"MET"},{"brains":512,"fps":66.83002896322867,"bar":30,"ruling":"MET"},{"brains":4096,"fps":31.449013287797627,"bar":10,"ruling":"MET"}],"science":{"figures":42,"checked":"2026-12-27"}}</script>
 <script type="module">
 const KN = {};
 // ---- vendor/house-standard/sha256.mjs ----
@@ -2589,7 +2589,7 @@ fn cube(ro: vec3<f32>, rd: vec3<f32>, centre: vec3<f32>, side: u32, base: vec3<f
     let a = rate(side, morton(vec3<u32>(c)));
     let m = vec3<f32>(c) + 0.5 - o; let along = dot(m, rd); let off = length(m - rd * along);      // the cell's closest approach to the ray
     let fog = exp(-0.045 * max(along, 0.0));
-    col += (base * (a * (1.0 + 3.0 * a) * (3.4 * exp(-off * off * 70.0) + 0.5 * exp(-off * off * 9.0))) + mix(vec3<f32>(0.5, 0.6, 0.7), base, 0.5) * 0.085 * exp(-off * off * 150.0)) * fog;   // its rate, and the lattice point itself
+    col += (base * (a * (1.0 + 3.0 * a) * (3.4 * exp(-off * off * 70.0) + 0.6 * exp(-off * off * 18.0))) + mix(vec3<f32>(0.5, 0.6, 0.7), base, 0.5) * 0.085 * exp(-off * off * 150.0)) * fog;   // its rate, and the lattice point itself
     if (tmax.x < tmax.y && tmax.x < tmax.z) { c.x += dir.x; tmax.x += delta.x; } else if (tmax.y < tmax.z) { c.y += dir.y; tmax.y += delta.y; } else { c.z += dir.z; tmax.z += delta.z; }
   }
   return col;
@@ -2869,7 +2869,7 @@ vec3 cube(vec3 ro, vec3 rd, vec3 centreC, int side, vec3 base) {
     float r = rate(side, morton(c));
     vec3 m = vec3(c) + 0.5 - og; float along = dot(m, rd); float off = length(m - rd * along);
     float fog = exp(-0.045 * max(along, 0.0));
-    col += (base * (r * (1.0 + 3.0 * r) * (3.4 * exp(-off * off * 70.0) + 0.5 * exp(-off * off * 9.0))) + mix(vec3(0.5, 0.6, 0.7), base, 0.5) * 0.085 * exp(-off * off * 150.0)) * fog;
+    col += (base * (r * (1.0 + 3.0 * r) * (3.4 * exp(-off * off * 70.0) + 0.6 * exp(-off * off * 18.0))) + mix(vec3(0.5, 0.6, 0.7), base, 0.5) * 0.085 * exp(-off * off * 150.0)) * fog;
     if (tmax.x < tmax.y && tmax.x < tmax.z) { c.x += dir.x; tmax.x += delta.x; } else if (tmax.y < tmax.z) { c.y += dir.y; tmax.y += delta.y; } else { c.z += dir.z; tmax.z += delta.z; }
   }
   return col;
@@ -3094,7 +3094,7 @@ const G = {
   ready: null, backend: null, rung: null, parity: null, device: null,
   seed: 1, bytes: enc.encode('konomi-colony'), name: 'konomi-colony', level: 2, K: 512,
   world: null, own: null, rival: null, game: null, hand: null, rivalStore: 0, following: false, picked: false, startLevel: 2,
-  busy: false, paused: false, playing: false, pack: 1, speed: 1, quality: 2, odours: true, substrate: 'plastic',
+  busy: false, paused: false, playing: false, pack: 1, touchSteer: 0, speed: 1, quality: 2, odours: true, substrate: 'plastic',
   doses: { rPickup: 1, rDeliver: 1, rPunish: 1 }, rainUntil: -1,
   cam: { x: 0, y: 0, z: 4, tx: 0, ty: 0, tz: 4 }, brain: 1, brainTo: 1, orbit: { yaw: 0.6, pitch: -0.42, dist: 19, to: 19 },
   follow: 0, rec: null, seized: false, steer: 0, tool: 'look', keys: new Set(),
@@ -3219,6 +3219,18 @@ function view(now) {
     camX: -sy * cp * o.dist, camY: -sp * o.dist - 1.2, camZ: cy * cp * o.dist, K: G.K, yaw: o.yaw, pitch: o.pitch, N: G.own.N, edge: n, scripted: false, odours: G.odours, pack: G.pack,
   };
 }
+// the picture gives way before the frame rate does: three seconds under 48 frames a second and the picture steps down one
+// setting, once, unless the player has chosen a setting themselves. A colony of thousands is bound by its brains, not its
+// picture, so it is left alone.
+let slowFor = 0;
+function govern() {
+  if (!G.playing || G.paused || G.busy || G.chosePicture || G.quality === 0 || G.speed !== 1 || !G.own || G.own.N > 512 || document.hidden) { slowFor = 0; return; }
+  slowFor = G.fps < 48 ? slowFor + 1 : 0;
+  if (slowFor < 6) return;
+  slowFor = 0; G.quality -= 1; G.backend.quality(G.quality);
+  for (const o of document.querySelectorAll('[data-q]')) o.classList.toggle('on', +o.dataset.q === G.quality);
+  toast(`picture: ${['FAST', 'FINE', 'FULL'][G.quality]}, to hold the frame rate`);
+}
 // the names of the parts of the brain, each pinned to the part itself: the same camera the shader uses, worked in the open
 function labels() {
   const box = $('labels'), show = G.brain > 0.6 && G.playing;
@@ -3265,10 +3277,10 @@ function tick(now) {
   if (!G.playing || G.brainTo > 0.5) { if (!document.pointerLockElement) o.yaw += dt * 0.22; if (K.has('KeyA')) o.yaw -= dt * 1.4; if (K.has('KeyD')) o.yaw += dt * 1.4; if (K.has('KeyW')) o.to = Math.max(4, o.to - dt * 14); if (K.has('KeyS')) o.to = Math.min(80, o.to + dt * 14); }
   o.dist += (o.to - o.dist) * (1 - Math.exp(-dt * 2.4));
   labels();
-  if (G.seized) { const turn = ((K.has('KeyD') || K.has('ArrowRight') ? 1 : 0) - (K.has('KeyA') || K.has('ArrowLeft') ? 1 : 0)) * MODEL.OMEGA_MAX; if (turn !== G.steer) act({ kind: 'steer', on: true, turn, ant: G.follow }); }
+  if (G.seized) { const turn = Math.max(-1, Math.min(1, (K.has('KeyD') || K.has('ArrowRight') ? 1 : 0) - (K.has('KeyA') || K.has('ArrowLeft') ? 1 : 0) + G.touchSteer)) * MODEL.OMEGA_MAX; if (turn !== G.steer) act({ kind: 'steer', on: true, turn, ant: G.follow }); }
   if (G.backend && G.world) G.backend.draw(view(now));
   frames++;
-  if (now - fpsAt > 500) { G.fps = (frames * 1000) / (now - fpsAt); G.simFps = (simSteps * 1000) / (now - fpsAt); frames = 0; simSteps = 0; fpsAt = now; }
+  if (now - fpsAt > 500) { G.fps = (frames * 1000) / (now - fpsAt); G.simFps = (simSteps * 1000) / (now - fpsAt); frames = 0; simSteps = 0; fpsAt = now; govern(); }
   if (now - lastHud > 200) { lastHud = now; hud(); }
   requestAnimationFrame(tick);
 }
@@ -3345,6 +3357,7 @@ function begin() {
   G.playing = true; document.body.classList.add('playing'); G.brainTo = 0; G.following = false; audio.start();
   const el = document.documentElement; if (el.requestFullscreen && !document.fullscreenElement) el.requestFullscreen().catch(() => {});
   toast('you are the colony');
+  setTimeout(() => { if (G.playing && G.game.status === 'alive') toast(`raise ${KN.score.TARGET} brood · K shows the keys`); }, 3600);
 }
 function restart(o) { $('end').classList.remove('show'); G.busy = true; freshRun(o); signature(); return G.backend.build(G.world, G.own, G.rival, 0).then(() => { G.busy = false; }); }
 async function grow(bytes, name) { await restart({ seed: G.seed, bytes, name, level: G.level }); toast('the colony is grown from ' + name); panel('none'); }
@@ -3391,7 +3404,8 @@ function saveReceipt() {
 // ------------------------------------------------------------------------------------------------------------ wiring
 function wire(canvas) {
   const ptr = new Map(); let moved = 0, pinch = 0;
-  canvas.addEventListener('pointerdown', (e) => { if (!G.playing) return begin(); canvas.setPointerCapture(e.pointerId); ptr.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = 0; if (ptr.size === 2) { const [a, b] = [...ptr.values()]; pinch = Math.hypot(a.x - b.x, a.y - b.y); } if (G.brainTo > 0.5 && canvas.requestPointerLock) canvas.requestPointerLock(); });
+  // (a seized ant is steered by touch too: hold the left or the right half of the glass)
+  canvas.addEventListener('pointerdown', (e) => { if (!G.playing) return begin(); canvas.setPointerCapture(e.pointerId); ptr.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = 0; if (G.seized && e.pointerType !== 'mouse') G.touchSteer = e.clientX < window.innerWidth / 2 ? -1 : 1; if (ptr.size === 2) { const [a, b] = [...ptr.values()]; pinch = Math.hypot(a.x - b.x, a.y - b.y); } if (G.brainTo > 0.5 && canvas.requestPointerLock) canvas.requestPointerLock(); });
   canvas.addEventListener('pointermove', (e) => {
     if (G.brainTo > 0.5 && (document.pointerLockElement === canvas || ptr.has(e.pointerId))) { G.orbit.yaw += e.movementX * 0.004; G.orbit.pitch = Math.max(-1.3, Math.min(1.3, G.orbit.pitch + e.movementY * 0.004)); return; }
     const p = ptr.get(e.pointerId); if (!p) return;
@@ -3400,8 +3414,8 @@ function wire(canvas) {
     if (G.tool === 'dig') { if (moved > 3) use(toWorld(e.clientX, e.clientY), true); return; }
     G.cam.tx -= dx / G.cam.z; G.cam.ty -= dy / G.cam.z; G.cam.x = G.cam.tx; G.cam.y = G.cam.ty; if (moved > 6) G.following = false;
   });
-  const up = (e) => { if (!ptr.has(e.pointerId)) return; ptr.delete(e.pointerId); if (moved < 6 && G.brainTo < 0.5) use(toWorld(e.clientX, e.clientY), false); };
-  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', (e) => ptr.delete(e.pointerId));
+  const up = (e) => { G.touchSteer = 0; if (!ptr.has(e.pointerId)) return; ptr.delete(e.pointerId); if (G.seized && e.pointerType !== 'mouse') return; if (moved < 6 && G.brainTo < 0.5) use(toWorld(e.clientX, e.clientY), false); };
+  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', (e) => { G.touchSteer = 0; ptr.delete(e.pointerId); });
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault(); if (!G.playing) return;
     if (G.brainTo > 0.5) { G.orbit.to = Math.max(4, Math.min(80, G.orbit.to * Math.exp(e.deltaY * 0.0012))); if (G.orbit.to >= 79 && e.deltaY > 0) dive(false); return; }
@@ -3441,7 +3455,7 @@ function wire(canvas) {
   $('replayBtn').onclick = () => restart({ seed: G.seed, bytes: G.bytes, name: G.name, level: G.firstLevel, replay: G.log.slice() }).then(() => toast('replaying seed ' + G.seed));
   $('watchBtn').onclick = () => $('end').classList.remove('show');
   $('newBtn').onclick = () => restart({ seed: G.seed + 1, bytes: G.bytes, name: G.name, level: G.level }).then(() => toast('seed ' + G.seed));
-  for (const b of document.querySelectorAll('[data-q]')) b.onclick = () => { G.quality = +b.dataset.q; G.backend.quality(G.quality); for (const o of document.querySelectorAll('[data-q]')) o.classList.toggle('on', o === b); };
+  for (const b of document.querySelectorAll('[data-q]')) b.onclick = () => { G.chosePicture = true; G.quality = +b.dataset.q; G.backend.quality(G.quality); for (const o of document.querySelectorAll('[data-q]')) o.classList.toggle('on', o === b); };
   for (const b of document.querySelectorAll('[data-sub]')) b.onclick = () => { act({ kind: 'substrate', value: b.dataset.sub }); for (const o of document.querySelectorAll('[data-sub]')) o.classList.toggle('on', o === b); };
   $('soundBtn').onclick = () => { $('soundBtn').textContent = audio.toggle() ? 'ON' : 'OFF'; };
   $('odourBtn').onclick = () => { G.odours = !G.odours; $('odourBtn').textContent = G.odours ? 'SHOWN' : 'HIDDEN'; };

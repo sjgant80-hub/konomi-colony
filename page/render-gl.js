@@ -145,7 +145,7 @@ vec3 cube(vec3 ro, vec3 rd, vec3 centreC, int side, vec3 base) {
     float r = rate(side, morton(c));
     vec3 m = vec3(c) + 0.5 - og; float along = dot(m, rd); float off = length(m - rd * along);
     float fog = exp(-0.045 * max(along, 0.0));
-    col += (base * (r * (1.0 + 3.0 * r) * (3.4 * exp(-off * off * 70.0) + 0.5 * exp(-off * off * 9.0))) + mix(vec3(0.5, 0.6, 0.7), base, 0.5) * 0.085 * exp(-off * off * 150.0)) * fog;
+    col += (base * (r * (1.0 + 3.0 * r) * (3.4 * exp(-off * off * 70.0) + 0.6 * exp(-off * off * 18.0))) + mix(vec3(0.5, 0.6, 0.7), base, 0.5) * 0.085 * exp(-off * off * 150.0)) * fog;
     if (tmax.x < tmax.y && tmax.x < tmax.z) { c.x += dir.x; tmax.x += delta.x; } else if (tmax.y < tmax.z) { c.y += dir.y; tmax.y += delta.y; } else { c.z += dir.z; tmax.z += delta.z; }
   }
   return col;

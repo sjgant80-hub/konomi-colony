@@ -1,0 +1,285 @@
+{
+ "v": "konomi-colony-walkthrough/1",
+ "ok": true,
+ "passed": 53,
+ "total": 53,
+ "url": "the built index.html, served on 127.0.0.1",
+ "when": "2026-12-28T01:52:03.837Z",
+ "adapter": "intel gen-12lp",
+ "backend": "gpu",
+ "rung": {
+  "rung": "laptop",
+  "backend": "gpu",
+  "maxLevel": 4,
+  "K": 512,
+  "W": 320,
+  "H": 180
+ },
+ "checks": [
+  {
+   "id": "boot",
+   "pass": true,
+   "detail": "backend gpu, rung laptop, 64 brains of 512 Kenyon cells, tank 320 x 180"
+  },
+  {
+   "id": "gpu-held-to-kernel",
+   "pass": true,
+   "detail": "17728 values, worst gap 4.2e-6"
+  },
+  {
+   "id": "title",
+   "pass": true,
+   "detail": "title \"KONOMI COLONY\", 3 lines, one key; the HUD is hidden until play"
+  },
+  {
+   "id": "alive-on-open",
+   "pass": true,
+   "detail": "the colony is already running behind the title: frame 1 → 57"
+  },
+  {
+   "id": "one-key-starts",
+   "pass": true,
+   "detail": "one key: the title lifts and the HUD is up"
+  },
+  {
+   "id": "colony-forages",
+   "pass": true,
+   "detail": "frame 966: 2 grains found, 1 home"
+  },
+  {
+   "id": "sparse-code-live",
+   "pass": true,
+   "detail": "6.4 % of Kenyon cells firing in the game"
+  },
+  {
+   "id": "learning-curve-live",
+   "pass": true,
+   "detail": "3 samples on the learning curve"
+  },
+  {
+   "id": "hud-is-the-kernel",
+   "pass": true,
+   "detail": "64 brains, 76096 neurons, 1333248 synapses on screen are the kernel's census"
+  },
+  {
+   "id": "found-untouched-soil",
+   "pass": true,
+   "detail": "cell 17, 30"
+  },
+  {
+   "id": "tool-dig",
+   "pass": true,
+   "detail": "dragging DIG across soil removed 30.0 cells of it"
+  },
+  {
+   "id": "tool-food",
+   "pass": true,
+   "detail": "a handful laid 8 grains (5 cells x 2); the hand went 3 → 2"
+  },
+  {
+   "id": "hand-runs-out",
+   "pass": true,
+   "detail": "an empty hand refuses: \"none in hand: one more every 1500 frames\""
+  },
+  {
+   "id": "tool-rock",
+   "pass": true,
+   "detail": "ROCK turned 6 cells to rock"
+  },
+  {
+   "id": "tool-queen",
+   "pass": true,
+   "detail": "the queen's chamber moved from 102, 101 to 118, 107 and is dug out"
+  },
+  {
+   "id": "click-follows-an-ant",
+   "pass": true,
+   "detail": "clicked ant #0: following #0"
+  },
+  {
+   "id": "ant-card",
+   "pass": true,
+   "detail": "ant#0walking grains found0compass332° home89.1 BLsmell worth0.00"
+  },
+  {
+   "id": "seize-steers",
+   "pass": true,
+   "detail": "holding D: the seized ant turns 0.100 rad a frame, the most a body can (0.1)"
+  },
+  {
+   "id": "seize-releases",
+   "pass": true,
+   "detail": "E again lets it go"
+  },
+  {
+   "id": "dive-into-the-brain",
+   "pass": true,
+   "detail": "brain view at 1.00, 4 parts named"
+  },
+  {
+   "id": "back-out",
+   "pass": true,
+   "detail": "Esc flies back out to the tank"
+  },
+  {
+   "id": "rain-floods",
+   "pass": true,
+   "detail": "after 260 frames of rain 749.2 cells of water stand in the tank"
+  },
+  {
+   "id": "pause",
+   "pass": true,
+   "detail": "paused at frame 1741, running again to 1784"
+  },
+  {
+   "id": "speed",
+   "pass": true,
+   "detail": "the period key doubles the speed, the comma halves it"
+  },
+  {
+   "id": "expand",
+   "pass": true,
+   "detail": "512 brains (10,665,984 synapses) → 4096 brains (85,327,872 synapses)"
+  },
+  {
+   "id": "fold",
+   "pass": true,
+   "detail": "4096 brains folded to 512"
+  },
+  {
+   "id": "panels-open-and-close",
+   "pass": true,
+   "detail": "keys, science, proof, blueprint, team, data, set"
+  },
+  {
+   "id": "panels-never-scroll",
+   "pass": true,
+   "detail": "keys fits, science fits, proof fits, blueprint fits, team fits, data fits, set fits"
+  },
+  {
+   "id": "panels-eight-lines",
+   "pass": true,
+   "detail": "keys 8, science 8, proof 8, blueprint 8, team 8, data 8, set 8"
+  },
+  {
+   "id": "farm-never-stops",
+   "pass": true,
+   "detail": "the colony ran on behind every panel"
+  },
+  {
+   "id": "every-link-resolves",
+   "pass": true,
+   "detail": "18 links: all present"
+  },
+  {
+   "id": "pdfs-are-pdfs",
+   "pass": true,
+   "detail": "docs/white-paper.pdf 462 KB, docs/blueprint.pdf 243 KB, docs/brochure.pdf 210 KB"
+  },
+  {
+   "id": "credits",
+   "pass": true,
+   "detail": "both credits, verbatim, in the footer and in the blueprint"
+  },
+  {
+   "id": "typed-word-grows-a-colony",
+   "pass": true,
+   "detail": "\"wishwood\": 8 bytes, signature 0n190l0j041o01181j14050f, first weights 0.4967 0.4908 0.4935 0.4912 are the kernel's wiring of those bytes"
+  },
+  {
+   "id": "own-file-grows-a-colony",
+   "pass": true,
+   "detail": "CLAIMS.md: 8294 bytes became the colony's starting synapses"
+  },
+  {
+   "id": "export-colony",
+   "pass": true,
+   "detail": "CLAIMS.md-64-brains.colony: 154 KB at frame 219"
+  },
+  {
+   "id": "load-is-the-identical-colony",
+   "pass": true,
+   "detail": "loaded at frame 219: state hash 1059969047 = 1059969047 at export"
+  },
+  {
+   "id": "load-has-the-identical-future",
+   "pass": true,
+   "detail": "60 frames on from the load: hash 2283640748 = 2283640748 from the run that was saved"
+  },
+  {
+   "id": "export-run-csv",
+   "pass": true,
+   "detail": "konomi-colony-run-seed-1.csv: 2 samples"
+  },
+  {
+   "id": "export-receipt",
+   "pass": true,
+   "detail": "konomi-colony-receipt-seed-1.json: seed 1, 64 brains, sha256 5a7fc209dc3e…, gate 431/431"
+  },
+  {
+   "id": "replay-from-seed",
+   "pass": true,
+   "detail": "seed 7 with 3 logged actions (a handful, an EXPAND, a storm): replayed to frame 220, hash 1053968004 = 1053968004"
+  },
+  {
+   "id": "settings",
+   "pass": true,
+   "detail": "picture FAST/FULL changes the shader, paper trail fades 3.0x faster than plastic, the dopamine dose reaches the kernel, sound toggles"
+  },
+  {
+   "id": "game-can-be-lost",
+   "pass": true,
+   "detail": "The colony starved · score 0 · 0 grain home · 0 brood · seed 3 · frame 688"
+  },
+  {
+   "id": "keep-watching",
+   "pass": true,
+   "detail": "the farm lives on after the result"
+  },
+  {
+   "id": "new-seed",
+   "pass": true,
+   "detail": "seed 3 → 4"
+  },
+  {
+   "id": "no-errors-in-the-console",
+   "pass": true,
+   "detail": "none, through the whole walk"
+  },
+  {
+   "id": "nothing-leaves-the-machine",
+   "pass": true,
+   "detail": "7 requests in all, every one to the page's own origin; 0 to anywhere else"
+  },
+  {
+   "id": "nothing-fetched-during-play",
+   "pass": true,
+   "detail": "600 frames of play fetched 0 things"
+  },
+  {
+   "id": "works-offline",
+   "pass": true,
+   "detail": "network cut, page reloaded: 64 brains alive on the gpu path"
+  },
+  {
+   "id": "cpu-path",
+   "pass": true,
+   "detail": "no WebGPU: the gated kernel runs 64 brains of 512 Kenyon cells and WebGL2 draws them; no errors"
+  },
+  {
+   "id": "phone-sideways",
+   "pass": true,
+   "detail": "844 x 390, touch: rung phone; the HUD, the credits and every panel fit, the failures open too"
+  },
+  {
+   "id": "phone-upright",
+   "pass": true,
+   "detail": "390 x 844, touch: rung phone; the HUD, the credits and every panel fit, the failures open too"
+  },
+  {
+   "id": "small-laptop",
+   "pass": true,
+   "detail": "1366 x 768: rung laptop; the HUD, the credits and every panel fit, the failures open too"
+  }
+ ]
+}

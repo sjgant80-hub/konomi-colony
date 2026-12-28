@@ -198,7 +198,7 @@ fn cube(ro: vec3<f32>, rd: vec3<f32>, centre: vec3<f32>, side: u32, base: vec3<f
     let a = rate(side, morton(vec3<u32>(c)));
     let m = vec3<f32>(c) + 0.5 - o; let along = dot(m, rd); let off = length(m - rd * along);      // the cell's closest approach to the ray
     let fog = exp(-0.045 * max(along, 0.0));
-    col += (base * (a * (1.0 + 3.0 * a) * (3.4 * exp(-off * off * 70.0) + 0.5 * exp(-off * off * 9.0))) + mix(vec3<f32>(0.5, 0.6, 0.7), base, 0.5) * 0.085 * exp(-off * off * 150.0)) * fog;   // its rate, and the lattice point itself
+    col += (base * (a * (1.0 + 3.0 * a) * (3.4 * exp(-off * off * 70.0) + 0.6 * exp(-off * off * 18.0))) + mix(vec3<f32>(0.5, 0.6, 0.7), base, 0.5) * 0.085 * exp(-off * off * 150.0)) * fog;   // its rate, and the lattice point itself
     if (tmax.x < tmax.y && tmax.x < tmax.z) { c.x += dir.x; tmax.x += delta.x; } else if (tmax.y < tmax.z) { c.y += dir.y; tmax.y += delta.y; } else { c.z += dir.z; tmax.z += delta.z; }
   }
   return col;

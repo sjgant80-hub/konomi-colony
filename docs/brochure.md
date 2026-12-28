@@ -15,9 +15,9 @@ Konomi Colony · round 1 · sealed 2026-12-27, digest `55cabc79bde48d26` · live
 
 - **CEO.** A working picture of machine learning that needs no explanation: the colony gets better while you watch (38.6 → 56.5 grains per 1,000 frames).
 - **CFO.** Nothing to rent: no server, no seat, no usage meter. The compute is the graphics chip already in the laptop.
-- **COO.** Nothing to install or maintain: one web page, 257 KB, served from any static host or opened from a disk.
+- **COO.** Nothing to install or maintain: one web page, 258 KB, served from any static host or opened from a disk.
 - **CTO.** 85,327,872 simulated synapses at 31 frames a second on intel gen-12lp. WebGPU compute, held to a mutation-gated CPU kernel value by value.
-- **CISO.** No account, no key, no upload. The page asks no server for anything after it loads.
+- **CISO.** The page was driven through 53 checks in Chrome: every request it makes goes to its own origin, none to anywhere else, and it runs with the network cut.
 - **Research and teaching.** Cut the compass: the way home goes 1.86 → 15.80 BL, the smell memory stays (93 → 95 %). Cut the mushroom body: the smell memory goes 93 → 50 %, the way home stays (1.86 → 2.04 BL).
 
 ## What it replaces
@@ -37,7 +37,7 @@ Konomi Colony · round 1 · sealed 2026-12-27, digest `55cabc79bde48d26` · live
 | home-vector error | 1.86 BL at 16.6 BL from the nest · without the compass 15.80 |
 | chose the rewarded smell | 93 % · learning off 56 % |
 | mutation gate | 431 of 431 mutants killed, 19 kernels, none baselined |
-| GPU held to the kernel | 1,270,532 values, worst gap 3.1e-6 |
+| GPU held to the kernel | 1,270,651 values, worst gap 3.1e-6 |
 | 1 brains | 90.1 frames a second (bar 60: MET) |
 | 8 brains | 75.7 frames a second (bar 60: MET) |
 | 64 brains | 73.9 frames a second (bar 60: MET) |

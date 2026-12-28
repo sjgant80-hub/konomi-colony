@@ -4,7 +4,7 @@
 
 A glass ant farm you play. Every ant steers with two insect brain circuits, running on your own graphics card: a ring-attractor compass and a mushroom body that learns smells. Drop in a file of your own and its bytes become the colony's brains.
 
-
+![The farm: a tank seen side-on, tunnels dug by the ants, trails glowing](docs/shots/02-farm.png)
 
 - **4,096 brains, 85,327,872 synapses**, every one computed each frame, in a browser tab.
 - **Real circuits**, built from 42 figures each found in its source. No ant connectome exists, and the page says so.
@@ -12,7 +12,7 @@ A glass ant farm you play. Every ant steers with two insect brain circuits, runn
 - **431 of 431 mutants killed** across 19 kernels, none baselined.
 - **Nothing leaves your machine.** No account, no upload; it works offline after the first visit.
 
-
+![Inside one ant: two cubes of Kenyon cells, the compass ring, the way home](docs/shots/05-brain.png)
 
 ## Play
 

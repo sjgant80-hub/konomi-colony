@@ -6,3 +6,10 @@ node_modules/
 docs/*.print.html
 docs/.view.html
 data/wgsl-gate.partial.json
+docs/shots/*
+!docs/shots/01-title.png
+!docs/shots/02-farm.png
+!docs/shots/04-follow.png
+!docs/shots/05-brain.png
+!docs/shots/07-expanded.png
+!docs/shots/08-proof.png
