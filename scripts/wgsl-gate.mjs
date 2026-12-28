@@ -67,29 +67,41 @@ if (process.argv[1] && process.argv[1].replace(/\\/g, '/').endsWith('scripts/wgs
     console.log(`${pass}: ${base.checks} values agree (worst gap ${base.worst.toExponential(1)}) on ${base.adapter}; ${todo.length} mutants, ${J} pages`);
     passes.push({ pass, adapter: base.adapter + (pass === 'swiftshader' ? ' (software)' : ''), checks: base.checks, worst: base.worst, mutants: all.length, killed: all.filter((i) => kept[pass][i] && kept[pass][i].killed).length });
     kept.passes[pass] = passes[passes.length - 1];
-    let next = 0, restarting = null;
+    let next = 0, restarting = null; const suspects = [];
+    // a failure that looks like the machine and not a wrong number: no device, a lost device, a timeout, a closed page
+    const infra = (r) => !r.ok && (r.lost || /no GPU|Device|device|lost|timeout|mapAsync|Target closed|closed|WebSocket|not open/.test(String(r.fails[0])));
+    const rule = (i, r, how) => {
+      const m = ms[i];
+      results[i] = { line: m.line, col: m.col, mutation: m.mutation, killed: !r.ok, pass: r.ok ? null : pass, by: r.ok ? null : String(r.fails[0]).slice(0, 140), ...how };
+      kept[pass][i] = results[i];
+      if (!r.ok) passes[passes.length - 1].killed++; else console.log(`  ${pass} not noticed, line ${m.line}: ${m.mutation}`);
+    };
     const one = async (j) => {
       while (next < todo.length) {
         const i = todo[next++], m = ms[i];
-        // a failure that looks like the machine, not the mutant (no device, a lost device, a timeout): restart the browser,
-        // prove the unmutated kernel still passes there, and run the mutant again; only a repeat counts as caught
-        const infra = (r) => !r.ok && (r.lost || /no GPU|Device|device|lost|timeout|mapAsync|Target closed|closed/.test(String(r.fails[0])));
-        const tryOne = async () => { try { return await pages[j].eval(`window.__battery(${JSON.stringify(m.source)}, { first: true })`, 120000); } catch (e) { return { ok: false, fails: [`${e.message}`] }; } };
-        let r = await tryOne(), rechecked = false;
-        if (infra(r)) {
-          restarting ??= (async () => { try { await b.close(); } catch {} b = await openChrome({ args }); await fresh(); const h = await pages[0].eval(`window.__battery(${JSON.stringify(src)}, { first: true })`, 900000); if (!h.ok) throw new Error('the unmutated kernel fails after a restart: ' + h.fails[0]); restarting = null; })();
-          await restarting; r = await tryOne(); rechecked = true;
-          if (infra(r)) { restarting ??= (async () => { try { await b.close(); } catch {} b = await openChrome({ args }); await fresh(); restarting = null; })(); await restarting; }
-        }
-        results[i] = { line: m.line, col: m.col, mutation: m.mutation, killed: !r.ok, pass: r.ok ? null : pass, by: r.ok ? null : String(r.fails[0]).slice(0, 140), rechecked };
-        kept[pass][i] = results[i];
-        if (!r.ok) passes[passes.length - 1].killed++;
-        if (r.ok) console.log(`  ${pass} not noticed, line ${m.line}: ${m.mutation}`);
-        if (next % 20 === 0) { save(); console.log(`  ${pass} ${next}/${todo.length} · ${Math.round((Date.now() - t0) / 1000)} s`); }
+        if (restarting) await restarting;
+        let r; try { r = await pages[j].eval(`window.__battery(${JSON.stringify(m.source)}, { first: true })`, 150000); } catch (e) { r = { ok: false, fails: [`${e.message}`] }; }
+        // A mutant that hangs the GPU takes the device from every page of the browser, so its neighbours fail with it. None of
+        // them is ruled here: each is set aside to be run alone, and the browser is started again for the rest.
+        if (infra(r)) { suspects.push(i); restarting ??= (async () => { try { await b.close(); } catch {} b = await openChrome({ args }); await fresh(); restarting = null; })(); await restarting; }
+        else rule(i, r, {});
+        if (next % 20 === 0) { save(); console.log(`  ${pass} ${next}/${todo.length} · ${suspects.length} set aside · ${Math.round((Date.now() - t0) / 1000)} s`); }
       }
     };
     await Promise.all(pages.map((_, j) => one(j)));
     save();
+    try { await b.close(); } catch {}
+    // the ones set aside, each alone on a browser of its own: a mutant that brings the GPU down with nothing beside it is caught
+    // by that; one that passes alone was a bystander and is ruled on its numbers like any other
+    if (suspects.length) console.log(`  ${pass}: ${suspects.length} set aside, each now run alone`);
+    for (const i of [...new Set(suspects)]) {
+      let alone = null, r;
+      try { alone = await openChrome({ args }); const p = await alone.page(`${srv.url}/test/gpu-harness.html`); await p.eval(ready); r = await p.eval(`window.__battery(${JSON.stringify(ms[i].source)}, { first: true })`, 300000); } catch (e) { r = { ok: false, fails: [`${e.message}`] }; }
+      if (infra(r)) r = { ok: false, fails: ['alone on a browser of its own it brings the GPU down: ' + String(r.fails[0]).slice(0, 70)] };
+      rule(i, r, { alone: true }); save();
+      try { if (alone) await alone.close(); } catch {}
+    }
+    b = { close: async () => {} };
     await b.close();
   }
   srv.close();

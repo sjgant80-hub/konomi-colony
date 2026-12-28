@@ -12,7 +12,7 @@ Konomi Colony · round 1 · sealed 2026-12-27, digest `55cabc79bde48d26` · live
 - **The way home.** At a grasp 16.6 body lengths from the nest, the home vector read off 16 memory columns is **1.86 body lengths** out. Compass cut out: 15.80. By night, on turns alone: 10.32.
 - **What it learned.** **93 %** of rewarded ants choose the rewarded smell. Learning off: 56 %. No mushroom body: 50 %.
 - **Sparse code.** 6.84 % of Kenyon cells fire; the fly's measured band is 5 to 10 % (Lin et al. 2014).
-- **11 of 13 rulings came out as predicted.** 4 did not hold; each is below with its numbers and its named cause.
+- **11 of 13 rulings came out as predicted. 4 rulings did not hold (2 of them were predicted not to).** Each is below with its numbers and its named cause.
 
 ## Every ruling
 
@@ -114,7 +114,7 @@ One brain, part by part (1,189 units, 20,832 connections; every one is computed 
 
 - **Four compute passes a frame**: the player's ants, the rival's ants, the tank (soil dug, grain taken, grain dropped), the fields (seven odours spread and fade, water falls and drains).
 - **Order never matters.** Everything an ant writes to the tank is an atomic whole-number add; marker is laid in 1,024ths; the dice are a counter hash, the same number on the CPU and the GPU.
-- **Held to the gated kernel value by value**: 17 scenes, **1,270,651 values**, worst relative gap 3.1e-6, on intel gen-12lp. 6 of 6 deliberate shader errors caught.
+- **Held to the gated kernel value by value**: 17 scenes, **2,638,604 values**, worst relative gap 7.8e-6, on intel gen-12lp. 6 of 6 deliberate shader errors caught.
 
 - **On every start** the page runs the GPU step and the kernel side by side on the same 16 ants and refuses the GPU if they disagree.
 - **No WebGPU?** The gated kernel itself runs the colony on the CPU, up to 64 brains, and WebGL2 draws the same picture.
@@ -127,7 +127,7 @@ One brain, part by part (1,189 units, 20,832 connections; every one is computed 
 | 512 | 608,768 | 10,665,984 | **66.8** | 52.9 | 30 | **MET** |
 | 4,096 | 4,870,144 | 85,327,872 | **31.4** | 27.5 | 10 | **MET** |
 
-- Measured on intel gen-12lp, Chrome/159.0.0.0 headless, 1600 x 900, picture FULL. One frame is one whole step of the simulation and one whole picture, waited for until the GPU has finished it.
+- Measured on an Intel Iris Xe laptop GPU (the browser reports it as "intel gen-12lp"), Chrome/159.0.0.0 headless, 1600 x 900, picture FULL, the rival colony in the tank. Frames per second: 120 frames, each one whole step of the simulation and one whole picture, handed to the GPU back to back and waited for until the last is finished; the middle of three timings. Beside it, what the game's own loop holds at one frame per display refresh.
 
 ## The gate
 

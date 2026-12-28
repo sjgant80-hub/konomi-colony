@@ -19,7 +19,16 @@ function scene(o) {
   let rival = null;
   if (o.rival) { setNest(w, 1, 44, 28, 3); carve(w, 40, 28, 8, 4); rival = makeColony({ N: o.rivalN || 12, K: 8, bytes: text('rival'), mode: 'scripted', side: 1, seed: o.seed + 1 }); place(rival, w); }
   const env = (t) => ({ daylight: o.day === undefined ? 1 : o.day, rain: o.rain || 0, trailDecay: o.decay, slow: o.slow || 0, foeStore: o.rival ? 3 : 0, ownStore: 2, seized: o.seized ? { ant: 1, turn: 0.07 } : null, rPickup: o.rPickup, rPunish: o.rPunish });
-  for (let t = 0; t < (o.warm || 0); t++) { stepAnts(own, w, t, env(t), {}, null); if (rival) stepAnts(rival, w, t, { ...env(t), foeStore: 2 }, {}, null); fieldPass(w, env(t)); }
+  let t0 = o.warm || 0;
+  const frame = (t) => { stepAnts(own, w, t, env(t), {}, null); if (rival) stepAnts(rival, w, t, { ...env(t), foeStore: 2 }, {}, null); fieldPass(w, env(t)); };
+  for (let t = 0; t < t0; t++) frame(t);
+  const put = (col, a, x, y) => { const b = a * B.SIZE; col.body[b + B.X] = x; col.body[b + B.Y] = y; col.body[b + B.KO] = 0; col.body[b + B.PEND] = -1; };
+  // a fight: two of one colony set on one ant of the other, then one more frame, so that the tank has counted them in the same cell
+  if (rival) {
+    for (let j = 0; j < Math.floor(rival.N / 4); j++) for (const r of [2 * j, 2 * j + 1]) put(rival, r, own.body[j * B.SIZE + B.X], own.body[j * B.SIZE + B.Y]);
+    for (let j = 0; j < Math.floor(own.N / 6); j++) for (const a of [own.N - 1 - 2 * j, own.N - 2 - 2 * j]) put(own, a, rival.body[(rival.N - 1 - j) * B.SIZE + B.X], rival.body[(rival.N - 1 - j) * B.SIZE + B.Y]);
+    frame(t0); t0 += 1;
+  }
   // shake: states the warm-up may not have reached
   for (let a = 0; a < own.N; a++) {
     const b = a * B.SIZE, r = (k) => uni(o.seed, a, k, 91);
@@ -29,19 +38,34 @@ function scene(o) {
     if (r(5) < 0.2) own.body[b + B.AGE] = MODEL.BOUT + 5;
     if (r(6) < 0.15) own.body[b + B.LADEN] = 1;
     for (let k = 0; k < own.K; k++) { own.v[a].el[k] = uni(o.seed, a, k, 92) < 0.2 ? uni(o.seed, a, k, 93) * 3 : 0; own.v[a].w[own.K + k] = 0.1 + 0.4 * uni(o.seed, a, k, 94); }
+    // an ant about to win the grain it claimed, holding a feeder vector it had begun to give up on: the grasp must reset that
+    if (own.body[b + B.PEND] !== -1) { own.body[b + B.GOAL] = 1; own.v[a].goal.set(own.v[a].h); own.body[b + B.GIVE] = 7 + (a % 5); }
   }
+  const A = w.nest[0], Bn = w.nest[1];
+  // deliveries: laden ants standing in their own nest, each with a walk behind it
+  for (let a = 3; a < own.N; a += 7) { const b = a * B.SIZE; put(own, a, A.x + 0.6 * Math.cos(a), A.y + 0.6 * Math.sin(a)); own.body[b + B.LADEN] = 1; own.body[b + B.ODO] = 20 + a; own.body[b + B.PX] = A.x + 9 + a; own.body[b + B.PY] = A.y - 5; }
+  // raiders: unladen ants of each colony inside the other's nest
+  if (rival) for (let j = 0; j < 3; j++) { const a = Math.floor(own.N / 2) + j, r = Math.floor(rival.N / 2) + j; put(own, a, Bn.x + 0.4 * j - 0.4, Bn.y + 0.3); own.body[a * B.SIZE + B.LADEN] = 0; put(rival, r, A.x + 0.4 * j - 0.4, A.y - 0.3); rival.body[r * B.SIZE + B.LADEN] = 0; }
+  // ants against the frame, antennae reaching past it: one in the bottom right corner, one at the left end of the open-air row
+  if (own.N > 6) { put(own, 5, w.W - 1.5, w.H - 1.5); own.body[5 * B.SIZE + B.TH] = Math.PI / 4; put(own, 6, 1.5, w.ground - 0.5); own.body[6 * B.SIZE + B.TH] = Math.PI; }
+  // deposits, wake, dropped grain and presence still waiting to be taken by the tank: a colony can be handed over mid-frame
+  for (let i = 0; i < w.n; i++) if (w.rock[i] === 0 && uni(o.seed, i, 0, 99) < 0.06) { for (let p = 0; p < 4; p++) w.dep[p * w.n + i] = Math.floor(uni(o.seed, i, 1 + p, 99) * 3000) / 1024; w.wake[i] = Math.floor(uni(o.seed, i, 5, 99) * 3); w.drop[i] = Math.floor(uni(o.seed, i, 6, 99) * 2); w.pres[i] = Math.floor(uni(o.seed, i, 7, 99) * 3); w.pres[w.n + i] = Math.floor(uni(o.seed, i, 8, 99) * 3); }
   if (o.odour) for (let i = 0; i < w.n; i++) if (w.rock[i] === 0) for (let k = 0; k < 7; k++) if (uni(o.seed, i, k, 95) < 0.3) w.f[k * w.n + i] = uni(o.seed, i, k, 96) * 2;
   if (o.grainAll) for (let i = 0; i < w.n; i++) if (w.rock[i] === 0 && w.soil[i] === 0 && uni(o.seed, i, 0, 97) < 0.3) w.grain[i] += 1;
   if (o.water) { let wet = 0; for (let i = 0; i < w.n; i++) if (w.rock[i] === 0 && w.soil[i] < 0.5 && uni(o.seed, i, 0, 98) < 0.3) { w.water[i] = uni(o.seed, i, 1, 98); wet += w.water[i]; } w.wet = wet; }
-  return { w, own, rival, env, t0: o.warm || 0 };
+  return { w, own, rival, env, t0 };
 }
-const snap = (sc) => ({ soil: new Float32Array(sc.w.soil), grain: new Float32Array(sc.w.grain), f: new Float32Array(sc.w.f), water: new Float32Array(sc.w.water), winner: new Int32Array(sc.w.winner), presPrev: new Float32Array(sc.w.presPrev),
+const snap = (sc) => ({ soil: new Float32Array(sc.w.soil), hard: new Float32Array(sc.w.hard), rock: new Uint8Array(sc.w.rock), grain: new Float32Array(sc.w.grain), f: new Float32Array(sc.w.f), water: new Float32Array(sc.w.water), winner: new Int32Array(sc.w.winner), presPrev: new Float32Array(sc.w.presPrev),
   dep: new Float32Array(sc.w.dep), wake: new Float32Array(sc.w.wake), drop: new Float32Array(sc.w.drop), pres: new Float32Array(sc.w.pres), claim: new Int32Array(sc.w.claim),
   cols: [sc.own, sc.rival].filter(Boolean).map((c) => ({ body: new Float32Array(c.body), e: new Float32Array(c.e), h: new Float32Array(c.h), goal: new Float32Array(c.goal), co: new Float32Array(c.co), el: new Float32Array(c.el), w: new Float32Array(c.w), act: new Float32Array(c.act), val: new Float32Array(c.val) })) });
 // __battery(source?) → run every scene on the kernel and on the GPU; with `source`, that text is run in place of page/sim-gpu.js's
+// how far a GPU number may sit from the kernel's, by kind: each is several times the widest gap measured on this machine's GPU
+// and on Chrome's software adapter (the widest are the body and the ring, where the two machines' sines and cosines differ)
+const TOL = { soil: 2e-6, fields: 5e-6, water: 2e-6, body: 2e-4, ring: 1e-4, home: 2e-6, goal: 2e-6, coordinator: 2e-6, trace: 1e-5, weights: 2e-6, kenyon: 2e-5, value: 5e-6 };
 window.__parity = async (opt = {}) => {
-  const fails = []; let worst = 0, checks = 0;
-  const near = (label, a, b, tol) => { for (let i = 0; i < a.length; i++) { const d = Math.abs(a[i] - b[i]) / Math.max(1, Math.abs(a[i]), Math.abs(b[i])); checks++; if (!(d <= tol)) { if (fails.length < 12) fails.push(`${label}[${i}]: kernel ${a[i]} gpu ${b[i]}`); return; } if (d > worst) worst = d; } };
+  const fails = [], worstBy = {}; let worst = 0, checks = 0;
+  // near: every number of one kind within its tolerance; the widest gap seen for each kind is kept, so the tolerances can be read against it
+  const near = (label, a, b, tol) => { const kind = label.split(' ').pop(); for (let i = 0; i < a.length; i++) { const d = Math.abs(a[i] - b[i]) / Math.max(1, Math.abs(a[i]), Math.abs(b[i])); checks++; if (!(d <= tol)) { if (fails.length < 12) fails.push(`${label}[${i}]: kernel ${a[i]} gpu ${b[i]}`); return; } if (d > worst) worst = d; if (!(worstBy[kind] >= d)) worstBy[kind] = d; } };
   const same = (label, a, b) => { for (let i = 0; i < a.length; i++) { checks++; if (a[i] !== b[i]) { if (fails.length < 12) fails.push(`${label}[${i}]: kernel ${a[i]} gpu ${b[i]}`); return; } } };
   const device = await dev();
   let lost = false; device.lost.then(() => { lost = true; });
@@ -52,6 +76,10 @@ window.__parity = async (opt = {}) => {
     const sim = await make(device, KERNELS, { world: g.w, own: g.own, rival: g.rival });
     if (!sim.ok) { fails.push(`${name}: ${sim.why}`); break; }
     sim.frame = k.t0;
+    // the round trip: what was handed to the GPU is read straight back, before any frame, and must be what was handed over, to the bit
+    { await sim.download(); const a0 = snap(k), b0 = snap(g);
+      for (const key of ['soil', 'hard', 'rock', 'grain', 'f', 'water', 'winner', 'presPrev', 'dep', 'wake', 'drop', 'pres', 'claim']) same(`${name} round trip ${key}`, a0[key], b0[key]);
+      for (let c = 0; c < a0.cols.length; c++) for (const key of ['body', 'e', 'h', 'goal', 'co', 'el', 'w', 'act', 'val']) same(`${name} round trip ${c === 0 ? 'own' : 'rival'} ${key}`, a0.cols[c][key], b0.cols[c][key]); }
     const tk = {}, tr = {}, ek = [], dug0 = k.w.dug, taken0 = k.w.taken;
     if (o.edits) {                                    // the player's hand: the same ops through the kernel's functions and through the GPU's edit pass
       for (const e of o.edits) {                      // one at a time, as a player makes them: each sees the tank and the nests as they then are
@@ -64,11 +92,11 @@ window.__parity = async (opt = {}) => {
     for (let f = 0; f < frames; f++) { const t = k.t0 + f; stepAnts(k.own, k.w, t, k.env(t), tk, ek); if (k.rival) stepAnts(k.rival, k.w, t, { ...k.env(t), foeStore: 2 }, tr, null); fieldPass(k.w, k.env(t)); sim.step(k.env(t)); }
     await sim.download(); const tg = await sim.readTally();
     const a = snap(k), b = snap(g);
-    near(`${name} soil`, a.soil, b.soil, 2e-5); same(`${name} grain`, a.grain, b.grain); near(`${name} fields`, a.f, b.f, 2e-4); near(`${name} water`, a.water, b.water, 2e-4);
+    near(`${name} soil`, a.soil, b.soil, TOL.soil); same(`${name} hard`, a.hard, b.hard); same(`${name} grain`, a.grain, b.grain); near(`${name} fields`, a.f, b.f, TOL.fields); near(`${name} water`, a.water, b.water, TOL.water);
     same(`${name} winner`, a.winner, b.winner); same(`${name} presPrev`, a.presPrev, b.presPrev); same(`${name} claim`, a.claim, b.claim); same(`${name} drop`, a.drop, b.drop); same(`${name} wake`, a.wake, b.wake); same(`${name} dep`, a.dep, b.dep); same(`${name} pres`, a.pres, b.pres);
     for (let c = 0; c < a.cols.length; c++) { const x = a.cols[c], y = b.cols[c], who = c === 0 ? 'own' : 'rival';
-      near(`${name} ${who} body`, x.body, y.body, 2e-4); near(`${name} ${who} ring`, x.e, y.e, 2e-4); near(`${name} ${who} home`, x.h, y.h, 2e-4); near(`${name} ${who} goal`, x.goal, y.goal, 2e-4); near(`${name} ${who} coordinator`, x.co, y.co, 2e-3);
-      if (c === 0) { near(`${name} trace`, x.el, y.el, 5e-4); near(`${name} weights`, x.w, y.w, 5e-4); near(`${name} kenyon`, x.act, y.act, 2e-3); near(`${name} value`, x.val, y.val, 2e-3); } }
+      near(`${name} ${who} body`, x.body, y.body, TOL.body); near(`${name} ${who} ring`, x.e, y.e, TOL.ring); near(`${name} ${who} home`, x.h, y.h, TOL.home); near(`${name} ${who} goal`, x.goal, y.goal, TOL.goal); near(`${name} ${who} coordinator`, x.co, y.co, TOL.coordinator);
+      if (c === 0) { near(`${name} trace`, x.el, y.el, TOL.trace); near(`${name} weights`, x.w, y.w, TOL.weights); near(`${name} kenyon`, x.act, y.act, TOL.kenyon); near(`${name} value`, x.val, y.val, TOL.value); } }
     for (const [who, kt, gt] of [['own', tk, tg.own], ['rival', tr, tg.rival]]) for (const key of ['delivered', 'pickups', 'kcFired', 'kcCells', 'routed', 'steps', 'knocked', 'raids', 'home', 'away']) { checks++; if ((kt[key] || 0) !== gt[key]) fails.push(`${name} ${who} tally ${key}: kernel ${kt[key] || 0} gpu ${gt[key]}`); }
     // the counts the HUD and the score are read from: the home vector at every grasp, how straight the foragers came home, what was dug and taken.
     // The GPU keeps lengths in 256ths, rounded down once per event, so each may differ by one 256th per event and no more.
@@ -82,9 +110,19 @@ window.__parity = async (opt = {}) => {
     if (lost) { fails.push('the GPU device was lost'); break; }
     if (opt.first && fails.length) break;
   }
-  return { ok: fails.length === 0, worst, checks, fails, lost, adapter: `${device.__info.vendor || ''} ${device.__info.architecture || ''}`.trim() };
+  // the self-check: the same scene on the GPU twice, once with the walking speed a tenth too high. If the two come out the same,
+  // the compiled passes are not following the numbers they are given (a stale cache would do exactly that), and nothing above means anything.
+  if (fails.length === 0 && opt.selfCheck !== false) {
+    const run = async (K) => { const g = scene(SCENES[0][1]), sim = await make(device, K, { world: g.w, own: g.own, rival: g.rival }); if (!sim.ok) return null; sim.frame = g.t0; sim.step(g.env(g.t0)); await sim.download(); sim.destroy(); return g.own.body; };
+    const right = await run(KERNELS), wrong = await run({ ...KERNELS, MODEL: { ...KERNELS.MODEL, V0: KERNELS.MODEL.V0 * 1.1 } });
+    checks++;
+    if (!right || !wrong) fails.push('self-check: the passes did not compile');
+    else { let gap = 0; for (let i = 0; i < right.length; i++) gap = Math.max(gap, Math.abs(right[i] - wrong[i])); if (!(gap > 1e-3)) fails.push('self-check: the walking speed was changed on the GPU side and nothing changed: the compiled passes are not following the numbers they are given'); }
+  }
+  return { ok: fails.length === 0, worst, worstBy, checks, fails, lost, adapter: `${device.__info.vendor || ''} ${device.__info.architecture || ''}`.trim() };
 };
 // the battery: every mode, the rival, rain, night, a held ant, hunger, changed doses, small and large layers
+window.__scene = scene;
 window.__SCENES = [
   ['circuit', { seed: 11, warm: 250, N: 32, K: 64, odour: true, grainAll: true }],
   ['circuit two frames', { seed: 12, warm: 200, N: 24, K: 64, odour: true, grainAll: true, frames: 2 }],
@@ -100,8 +138,8 @@ window.__SCENES = [
   ['rain and water', { seed: 22, warm: 150, N: 24, K: 64, rain: 1, water: true, odour: true, decay: 0.01 }],
   ['held ant, hunger, other doses', { seed: 23, warm: 200, N: 24, K: 64, seized: true, slow: 0.4, rPickup: 2.5, rPunish: 0.3, rival: true, odour: true, grainAll: true }],
   ['dusk', { seed: 24, warm: 150, N: 24, K: 64, day: 0.4, odour: true, grainAll: true }],
-  ['the hand: dig, food, rock', { seed: 25, warm: 150, N: 24, K: 64, odour: true, water: true, rival: true, edits: [{ kind: 'carve', x: 40, y: 20, rx: 6, ry: 3 }, { kind: 'grain', x: 30.5, y: 22.5, rx: 2.5, amount: 3.7 }, { kind: 'rock', x: 35, y: 30, rx: 3 }, { kind: 'rock', x: 24, y: 27, rx: 4 }, { kind: 'carve', x: 0, y: 26, rx: 5, ry: 5 }, { kind: 'grain', x: 35, y: 30, rx: 4, amount: 2 }] }],
-  ['the hand: the queen moves', { seed: 26, warm: 150, N: 24, K: 64, odour: true, edits: [{ kind: 'rock', x: 48, y: 30, rx: 3 }, { kind: 'nest', side: 0, x: 48, y: 30, rx: 4 }] }],
+  ['the hand: dig, food, rock', { seed: 25, warm: 150, N: 24, K: 64, odour: true, water: true, rival: true, edits: [{ kind: 'carve', x: 40, y: 20, rx: 6, ry: 3 }, { kind: 'grain', x: 30.5, y: 22.5, rx: 2.5, amount: 3.7 }, { kind: 'rock', x: 30, y: 22, rx: 1 }, { kind: 'rock', x: 35, y: 30, rx: 3 }, { kind: 'rock', x: 37, y: 30, rx: 3 }, { kind: 'rock', x: 24, y: 27, rx: 4 }, { kind: 'rock', x: 47, y: 28, rx: 2 }, { kind: 'rock', x: 16, y: 26, rx: 1 }, { kind: 'carve', x: 0, y: 26, rx: 5, ry: 5 }, { kind: 'grain', x: 35, y: 30, rx: 4, amount: 2 }] }],
+  ['the hand: the queen moves', { seed: 26, warm: 150, N: 24, K: 64, odour: true, edits: [{ kind: 'rock', x: 48, y: 30, rx: 3 }, { kind: 'rock', x: 53, y: 30, rx: 1 }, { kind: 'nest', side: 0, x: 48, y: 30, rx: 4 }] }],
   ['the hand: a rival arrives in a corner', { seed: 27, warm: 100, N: 24, K: 64, odour: true, edits: [{ kind: 'nest', side: 1, x: 900, y: 900, rx: 3 }] }],
 ];
 // __battery(source, opt): the same scenes, with the GPU step built from that text in place of page/sim-gpu.js's (the shader gate hands it mutants)
@@ -111,6 +149,6 @@ window.__battery = async (source, opt = {}) => {
   try { return await window.__parity({ ...opt, make }); } catch (e) { return { ok: false, worst: 0, checks: 0, fails: [String(e && e.message || e)], lost: /lost|Device/.test(String(e && e.message)) }; }
 };
 // __wrong(key, value): the scenes with ONE model number changed on the GPU side only: the battery must notice
-window.__wrong = (key, value) => window.__parity({ first: true, make: (d, K, s) => makeGpuSim(d, { ...K, MODEL: { ...K.MODEL, [key]: value } }, s) }).catch((e) => ({ ok: false, fails: [String(e && e.message || e)] }));
+window.__wrong = (key, value) => window.__parity({ first: true, selfCheck: false, make: (d, K, s) => makeGpuSim(d, { ...K, MODEL: { ...K.MODEL, [key]: value } }, s) }).catch((e) => ({ ok: false, fails: [String(e && e.message || e)] }));
 window.__ready = true;
 </script>

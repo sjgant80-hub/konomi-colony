@@ -1,13 +1,13 @@
 {
  "v": "konomi-colony-gpu-parity/1",
- "when": "2026-12-28T01:40:03.438Z",
+ "when": "2026-12-28T02:08:18.474Z",
  "file": "page/sim-gpu.js",
  "sha256": "8930fcedd44c1092b9aaf5f8e738b424ee5f0ca851b0dc3e5eb935f958753a7f",
  "adapter": "intel gen-12lp",
  "ok": true,
  "scenes": 17,
- "checks": 1270651,
- "worst": 0.0000031278468668460846,
+ "checks": 2638604,
+ "worst": 0.000007830032874091868,
  "fails": [],
  "negatives": {
   "total": 6,
@@ -25,14 +25,14 @@
     "is": 0.06,
     "setTo": 0.12,
     "noticed": true,
-    "by": "circuit two frames own body[189]: kernel -0.018084140494465828 gpu -0.018304184079170227"
+    "by": "circuit weights[449]: kernel 0.11482244729995728 gpu 0.10970448702573776"
    },
    {
     "number": "FOOD_SRC",
     "is": 0.05,
     "setTo": 0.1,
     "noticed": true,
-    "by": "circuit fields[5901]: kernel 0.4344654977321625 gpu 0.4844655394554138"
+    "by": "circuit fields[5889]: kernel 0.5498698949813843 gpu 0.599869966506958"
    },
    {
     "number": "G_MB",
@@ -57,5 +57,5 @@
    }
   ]
  },
- "seconds": 58
+ "seconds": 54
 }

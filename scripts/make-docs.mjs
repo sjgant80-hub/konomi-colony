@@ -29,7 +29,9 @@ function papers(R) {
   const g = F.gates, par = F.parity, w = F.wgsl, walk = F.walk, sci = R.science ? R.science.figures : [];
   const red = reds(F);
   const fpsRows = F.fps.length ? ['| brains | neurons | synapses | frames per second | the game\'s loop holds | sealed bar | ruling |', '| --- | --- | --- | --- | --- | --- | --- |', ...F.fps.map((l) => `| ${n(l.brains)} | ${n(l.neurons)} | ${n(l.synapses)} | **${f1(l.fps)}** | ${f1(l.loop)} | ${l.bar} | **${l.ruling}** |`)].join('\n') : '_Frame rates are being measured._';
-  const fpsWhere = R.fps ? `${R.fps.adapter}, ${R.fps.browser}, ${R.fps.viewport}, picture ${R.fps.picture}` : '';
+  const machine = R.fps ? `an Intel Iris Xe laptop GPU (the browser reports it as "${R.fps.adapter}")` : '';
+  const fpsWhere = R.fps ? `${machine}, ${R.fps.browser}, ${R.fps.viewport}, picture ${R.fps.picture}` : '';
+  const told = red.filter((r) => r.predicted === r.ruling).length, held = `${F.tally.asPredicted} of ${F.tally.total} rulings came out as predicted. ${red.length} rulings did not hold (${told} of them were predicted not to)`, brains = (x) => `${n(x)} brain${x === 1 ? '' : 's'}`;
   const credits = CREDITS.map((c) => `- ${c}`).join('\n');
   const seal = F.seal ? `sealed ${F.seal.at.slice(0, 10)}, digest \`${String(F.seal.digest).slice(0, 16)}\`` : 'sealed before measuring';
   const head = (title, sub) => `# ${title}\n\n**${sub}**\n\nKonomi Colony · round 1 · ${seal} · live at ${LIVE} · code at ${REPO}\n`;
@@ -44,7 +46,7 @@ function papers(R) {
 - **The way home.** At a grasp ${f1(m('circuit', 'hvDistBL'))} body lengths from the nest, the home vector read off 16 memory columns is **${f2(m('circuit', 'hvErrBL'))} body lengths** out. Compass cut out: ${f2(m('ablate-cx', 'hvErrBL'))}. By night, on turns alone: ${f2(m('night', 'hvErrBL'))}.
 - **What it learned.** **${f0(100 * m('circuit', 'choiceShare'))} %** of rewarded ants choose the rewarded smell. Learning off: ${f0(100 * m('frozen', 'choiceShare'))} %. No mushroom body: ${f0(100 * m('ablate-mb', 'choiceShare'))} %.
 - **Sparse code.** ${f2(F.Bd('sparsity').value)} % of Kenyon cells fire; the fly's measured band is 5 to 10 % (Lin et al. 2014).
-- **${F.tally.asPredicted} of ${F.tally.total} rulings came out as predicted.** ${red.length} did not hold; each is below with its numbers and its named cause.
+- **${held}.** Each is below with its numbers and its named cause.
 
 ## Every ruling
 
@@ -103,7 +105,7 @@ ${w ? `- **The shader has its own mutation gate**: ${n(w.killed)} of ${n(w.total
 
 ${fpsRows}
 
-${fpsWhere ? `- Measured on ${fpsWhere}. One frame is one whole step of the simulation and one whole picture, waited for until the GPU has finished it.` : ''}
+${fpsWhere ? `- Measured on ${fpsWhere}, the rival colony in the tank. Frames per second: 120 frames, each one whole step of the simulation and one whole picture, handed to the GPU back to back and waited for until the last is finished; the middle of three timings. Beside it, what the game's own loop holds at one frame per display refresh.` : ''}
 
 ## The gate
 
@@ -154,14 +156,14 @@ ${credits}
 - **A glass ant farm you play.** Up to ${n(LEVELS[LEVELS.length - 1])} ants, each with its own brain of ${n(c512.neurons)} units and ${n(c512.synapses)} connections: ${n(totals(4, 512).synapses)} connections computed every frame.
 - **Real circuits, not particles.** A ring-attractor compass and a mushroom body, built from ${sci.length} sourced figures from the fly, bee and ant literature.
 - **Yours.** Drop in any file: its bytes become the colony's starting synapses. Export the colony and load it anywhere.
-- **Proved before it was shown.** ${F.tally.asPredicted} of ${F.tally.total} sealed predictions held; the ${red.length} that did not are on the page as failures.
+- **Proved before it was shown.** ${held}; all ${red.length} are on the page as failures.
 
 ## What each role gets
 
 - **CEO.** A working picture of machine learning that needs no explanation: the colony gets better while you watch (${f1(m('circuit', 'earlyPerK'))} → ${f1(m('circuit', 'latePerK'))} grains per 1,000 frames).
 - **CFO.** Nothing to rent: no server, no seat, no usage meter. The compute is the graphics chip already in the laptop.
 - **COO.** Nothing to install or maintain: one web page, ${page ? f0(page / 1024) + ' KB' : 'one file'}, served from any static host or opened from a disk.
-- **CTO.** ${top ? `${n(top.synapses)} simulated synapses at ${f0(top.fps)} frames a second on ${R.fps.adapter}. ` : ''}WebGPU compute, held to a mutation-gated CPU kernel value by value.
+- **CTO.** ${top ? `${n(top.synapses)} simulated synapses at ${f0(top.fps)} frames a second on ${machine}. ` : ''}WebGPU compute, held to a mutation-gated CPU kernel value by value.
 - **CISO.** ${walk && walk.checks ? `The page was driven through ${walk.total} checks in Chrome: every request it makes goes to its own origin, none to anywhere else, and it runs with the network cut.` : 'No account, no key, no upload. The page asks no server for anything after it loads.'}
 - **Research and teaching.** Cut the compass: the way home goes ${f2(m('circuit', 'hvErrBL'))} → ${f2(m('ablate-cx', 'hvErrBL'))} BL, the smell memory stays (${f0(100 * m('circuit', 'choiceShare'))} → ${f0(100 * m('ablate-cx', 'choiceShare'))} %). Cut the mushroom body: the smell memory goes ${f0(100 * m('circuit', 'choiceShare'))} → ${f0(100 * m('ablate-mb', 'choiceShare'))} %, the way home stays (${f2(m('circuit', 'hvErrBL'))} → ${f2(m('ablate-mb', 'hvErrBL'))} BL).
 
@@ -183,7 +185,7 @@ ${credits}
 | chose the rewarded smell | ${f0(100 * m('circuit', 'choiceShare'))} % · learning off ${f0(100 * m('frozen', 'choiceShare'))} % |
 | mutation gate | ${g ? `${n(g.killed)} of ${n(g.total)} mutants killed, ${Object.keys(g.files).length} kernels, none baselined` : ''} |
 | GPU held to the kernel | ${par ? `${n(par.checks)} values, worst gap ${Number(par.worst).toExponential(1)}` : ''} |
-${F.fps.map((l) => `| ${n(l.brains)} brains | ${f1(l.fps)} frames a second (bar ${l.bar}: ${l.ruling}) |`).join('\n')}
+${F.fps.map((l) => `| ${brains(l.brains)} | ${f1(l.fps)} frames a second (bar ${l.bar}: ${l.ruling}) |`).join('\n')}
 
 ## Security and data
 
@@ -201,14 +203,14 @@ ${F.fps.map((l) => `| ${n(l.brains)} brains | ${f1(l.fps)} frames a second (bar 
 ## Ownership and exit
 
 - **You hold everything**: the page, the code, your exported colonies (\`.colony\`), your run (CSV) and its receipt (JSON).
-- **Support.** The repository's issue tracker, answered by the builders, and the code itself: ${g ? n(g.total) : ''} gated decisions you can read.
+- **Support.** AI Native Solutions, through the repository's issue tracker; and the code itself: ${g ? n(g.total) : ''} gated decisions you can read.
 - **No lock-in.** There is nothing to cancel.
 
 ## Straight answers
 
 - **"Is it a real brain?"** Two real circuits, built from measured anatomy, with every figure sourced. No ant connectome exists, and the page says so.
 - **"Does the proof hold?"** ${F.tally.asPredicted} of ${F.tally.total} rulings as predicted. ${red.map((r) => `\`${r.id}\` ${r.ruling}`).join(', ')}: on the page, with causes.
-- **"Will it run on our machines?"** ${F.fps.length ? `On an integrated laptop GPU: ${F.fps.map((l) => `${n(l.brains)} brains ${f0(l.fps)} fps`).join(', ')}.` : 'Measured per EXPAND level.'}
+- **"Will it run on our machines?"** ${F.fps.length ? `On an integrated laptop GPU: ${F.fps.map((l) => `${brains(l.brains)} ${f0(l.fps)} fps`).join(', ')}.` : 'Measured per EXPAND level.'}
 
 ## The case for the board
 
@@ -319,7 +321,7 @@ ${existsSync('docs/shots/02-farm.png') ? '![The farm: a tank seen side-on, tunne
 
 - **${n(LEVELS[LEVELS.length - 1])} brains, ${n(totals(4, 512).synapses)} synapses**, every one computed each frame, in a browser tab.
 - **Real circuits**, built from ${sci.length} figures each found in its source. No ant connectome exists, and the page says so.
-- **Sealed proof.** ${F.tally.asPredicted} of ${F.tally.total} rulings came out as predicted; the ${red.length} that did not are published as failures.
+- **Sealed proof.** ${held}; all ${red.length} are published as failures.
 - **${g ? n(g.killed) + ' of ' + n(g.total) : ''} mutants killed** across ${g ? Object.keys(g.files).length : ''} kernels, none baselined.
 - **Nothing leaves your machine.** No account, no upload; it works offline after the first visit.
 

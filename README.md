@@ -8,7 +8,7 @@ A glass ant farm you play. Every ant steers with two insect brain circuits, runn
 
 - **4,096 brains, 85,327,872 synapses**, every one computed each frame, in a browser tab.
 - **Real circuits**, built from 42 figures each found in its source. No ant connectome exists, and the page says so.
-- **Sealed proof.** 11 of 13 rulings came out as predicted; the 4 that did not are published as failures.
+- **Sealed proof.** 11 of 13 rulings came out as predicted. 4 rulings did not hold (2 of them were predicted not to); all 4 are published as failures.
 - **431 of 431 mutants killed** across 19 kernels, none baselined.
 - **Nothing leaves your machine.** No account, no upload; it works offline after the first visit.
 
@@ -75,7 +75,7 @@ Win: raise 10 brood. Lose: 6 missed meals in a row, or the nest overrun. A rival
 | 512 | 608,768 | 10,665,984 | **66.8** | 52.9 | 30 | **MET** |
 | 4,096 | 4,870,144 | 85,327,872 | **31.4** | 27.5 | 10 | **MET** |
 
-Measured on intel gen-12lp, Chrome/159.0.0.0 headless, 1600 x 900, picture FULL.
+Measured on an Intel Iris Xe laptop GPU (the browser reports it as "intel gen-12lp"), Chrome/159.0.0.0 headless, 1600 x 900, picture FULL.
 
 ## The papers
 

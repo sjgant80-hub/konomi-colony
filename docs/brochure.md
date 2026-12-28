@@ -9,14 +9,14 @@ Konomi Colony · round 1 · sealed 2026-12-27, digest `55cabc79bde48d26` · live
 - **A glass ant farm you play.** Up to 4,096 ants, each with its own brain of 1,189 units and 20,832 connections: 85,327,872 connections computed every frame.
 - **Real circuits, not particles.** A ring-attractor compass and a mushroom body, built from 42 sourced figures from the fly, bee and ant literature.
 - **Yours.** Drop in any file: its bytes become the colony's starting synapses. Export the colony and load it anywhere.
-- **Proved before it was shown.** 11 of 13 sealed predictions held; the 4 that did not are on the page as failures.
+- **Proved before it was shown.** 11 of 13 rulings came out as predicted. 4 rulings did not hold (2 of them were predicted not to); all 4 are on the page as failures.
 
 ## What each role gets
 
 - **CEO.** A working picture of machine learning that needs no explanation: the colony gets better while you watch (38.6 → 56.5 grains per 1,000 frames).
 - **CFO.** Nothing to rent: no server, no seat, no usage meter. The compute is the graphics chip already in the laptop.
 - **COO.** Nothing to install or maintain: one web page, 258 KB, served from any static host or opened from a disk.
-- **CTO.** 85,327,872 simulated synapses at 31 frames a second on intel gen-12lp. WebGPU compute, held to a mutation-gated CPU kernel value by value.
+- **CTO.** 85,327,872 simulated synapses at 31 frames a second on an Intel Iris Xe laptop GPU (the browser reports it as "intel gen-12lp"). WebGPU compute, held to a mutation-gated CPU kernel value by value.
 - **CISO.** The page was driven through 53 checks in Chrome: every request it makes goes to its own origin, none to anywhere else, and it runs with the network cut.
 - **Research and teaching.** Cut the compass: the way home goes 1.86 → 15.80 BL, the smell memory stays (93 → 95 %). Cut the mushroom body: the smell memory goes 93 → 50 %, the way home stays (1.86 → 2.04 BL).
 
@@ -37,8 +37,8 @@ Konomi Colony · round 1 · sealed 2026-12-27, digest `55cabc79bde48d26` · live
 | home-vector error | 1.86 BL at 16.6 BL from the nest · without the compass 15.80 |
 | chose the rewarded smell | 93 % · learning off 56 % |
 | mutation gate | 431 of 431 mutants killed, 19 kernels, none baselined |
-| GPU held to the kernel | 1,270,651 values, worst gap 3.1e-6 |
-| 1 brains | 90.1 frames a second (bar 60: MET) |
+| GPU held to the kernel | 2,638,604 values, worst gap 7.8e-6 |
+| 1 brain | 90.1 frames a second (bar 60: MET) |
 | 8 brains | 75.7 frames a second (bar 60: MET) |
 | 64 brains | 73.9 frames a second (bar 60: MET) |
 | 512 brains | 66.8 frames a second (bar 30: MET) |
@@ -60,14 +60,14 @@ Konomi Colony · round 1 · sealed 2026-12-27, digest `55cabc79bde48d26` · live
 ## Ownership and exit
 
 - **You hold everything**: the page, the code, your exported colonies (`.colony`), your run (CSV) and its receipt (JSON).
-- **Support.** The repository's issue tracker, answered by the builders, and the code itself: 431 gated decisions you can read.
+- **Support.** AI Native Solutions, through the repository's issue tracker; and the code itself: 431 gated decisions you can read.
 - **No lock-in.** There is nothing to cancel.
 
 ## Straight answers
 
 - **"Is it a real brain?"** Two real circuits, built from measured anatomy, with every figure sourced. No ant connectome exists, and the page says so.
 - **"Does the proof hold?"** 11 of 13 rulings as predicted. `home-vector` VOID, `food-without-coordinator` VOID, `first-trail` VOID, `no-mushroom-body` UNSPARING: on the page, with causes.
-- **"Will it run on our machines?"** On an integrated laptop GPU: 1 brains 90 fps, 8 brains 76 fps, 64 brains 74 fps, 512 brains 67 fps, 4,096 brains 31 fps.
+- **"Will it run on our machines?"** On an integrated laptop GPU: 1 brain 90 fps, 8 brains 76 fps, 64 brains 74 fps, 512 brains 67 fps, 4,096 brains 31 fps.
 
 ## The case for the board
 
