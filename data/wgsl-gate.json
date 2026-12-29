@@ -1,26 +1,53 @@
 {
- "v": "konomi-colony-wgsl-gate/2",
- "method": "live-weights wgsl-gate (vendor/live-weights): every mutant on this machine's GPU; every one not noticed there again on Chrome's software adapter; anything that brought the GPU down, or stood beside one that did, again alone on a browser of its own. The battery grew while the gate ran: a mutant it did not notice was run again on the battery as it stands now, which has every check the earlier one had.",
+ "v": "konomi-colony-wgsl-gate/3",
+ "method": "live-weights wgsl-gate (vendor/live-weights): every mutant on this machine's GPU, on one battery (the record is bound to the battery's bytes as well as the kernel's, and a change to either throws away what was ruled before); every one not noticed there again on Chrome's software adapter; anything that ended in an error and not in numbers, or stood beside one that did, again alone on a browser of its own, where an error counts as caught only when the kernel as written, run alone straight after under the same limit, finished and held; a catch made in a browser while its GPU was being taken is not kept, and is made again once in a browser of its own.",
  "file": "page/sim-gpu.js",
  "sha256": "8930fcedd44c1092b9aaf5f8e738b424ee5f0ca851b0dc3e5eb935f958753a7f",
- "when": "2026-12-28T04:44:45.626Z",
+ "battery": {
+  "file": "test/gpu-harness.html",
+  "files": [
+   "kernel/body.mjs",
+   "kernel/brain.mjs",
+   "kernel/colony.mjs",
+   "kernel/dice.mjs",
+   "kernel/gate.mjs",
+   "kernel/genome.mjs",
+   "kernel/homevec.mjs",
+   "kernel/learn.mjs",
+   "kernel/mushroom.mjs",
+   "kernel/params.mjs",
+   "kernel/ring.mjs",
+   "kernel/world.mjs",
+   "test/gpu-harness.html",
+   "vendor/femto-cube/coordinator-core.mjs",
+   "vendor/house-standard/sha256.mjs",
+   "vendor/world-engine/dice-core.mjs"
+  ],
+  "sha256": "2c2004a2cdc0a0288d66af58d10d9ffd218c37d5f82a9bebda3ebc8e926a03b0",
+  "checks": 3116280
+ },
+ "when": "2026-12-29T02:55:18.347Z",
  "adapter": "intel gen-12lp + google swiftshader (software)",
  "passes": [
   {
    "pass": "gpu",
    "adapter": "intel gen-12lp",
-   "checks": 2955694,
+   "checks": 3116280,
    "worst": 0.000007830032874091868,
    "mutants": 1120,
-   "killed": 1065
+   "killed": 1066,
+   "madeAgain": 6,
+   "setAside": 6
   },
   {
    "pass": "swiftshader",
    "adapter": "google swiftshader (software)",
-   "checks": 2955694,
+   "checks": 3116280,
    "worst": 0.000035800512010129664,
-   "mutants": 55,
-   "killed": 0
+   "mutants": 54,
+   "killed": 0,
+   "madeAgain": 0,
+   "setAside": 0
   }
  ],
  "total": 1120,
@@ -43,8 +70,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[2581]: kernel 0.5917361974716187 gpu 1.7050174474716187",
-   "rechecked": false
+   "by": "circuit grain[2581]: kernel 1 gpu 0"
   },
   {
    "line": 37,
@@ -52,8 +78,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit winner[1622]: kernel 24 gpu 31",
-   "rechecked": false
+   "by": "circuit winner[1622]: kernel 24 gpu 31"
   },
   {
    "line": 38,
@@ -61,8 +86,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[2581]: kernel 0.5917361974716187 gpu 1.7050174474716187",
-   "rechecked": false
+   "by": "circuit grain[2581]: kernel 1 gpu 0"
   },
   {
    "line": 38,
@@ -70,8 +94,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit winner[1622]: kernel 24 gpu 31",
-   "rechecked": false
+   "by": "circuit winner[1622]: kernel 24 gpu 31"
   },
   {
    "line": 57,
@@ -79,8 +102,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.19373439252376556",
-   "rechecked": false
+   "by": "circuit own body[180]: kernel 26.5263671875 gpu 26.53175926208496"
   },
   {
    "line": 57,
@@ -88,8 +110,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[140]: kernel 62.92287063598633 gpu 62.97590637207031",
-   "rechecked": false
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.095472812652588"
   },
   {
    "line": 58,
@@ -97,8 +118,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.693464994430542",
-   "rechecked": false
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.0961174964904785"
   },
   {
    "line": 62,
@@ -106,8 +126,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.4027673900127411",
-   "rechecked": false
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.094550848007202"
   },
   {
    "line": 63,
@@ -115,8 +134,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.5134090185165405",
-   "rechecked": false
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.099297046661377"
   },
   {
    "line": 63,
@@ -124,8 +142,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.21523118019104004",
-   "rechecked": false
+   "by": "circuit own body[129]: kernel 0.04438755288720131 gpu 0.043882012367248535"
   },
   {
    "line": 63,
@@ -133,8 +150,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.5676517486572266",
-   "rechecked": false
+   "by": "circuit own body[129]: kernel 0.04438755288720131 gpu 0.04394320398569107"
   },
   {
    "line": 65,
@@ -142,8 +158,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[118]: kernel 138 gpu 137",
-   "rechecked": false
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu 3.054086446762085"
   },
   {
    "line": 65,
@@ -151,8 +166,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[2581]: kernel 0.5917361974716187 gpu 1.7050174474716187",
-   "rechecked": false
+   "by": "circuit grain[2581]: kernel 1 gpu 0"
   },
   {
    "line": 65,
@@ -160,8 +174,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.5671643018722534",
-   "rechecked": false
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.094698667526245"
   },
   {
    "line": 73,
@@ -169,8 +182,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[140]: kernel 22.60573959350586 gpu 22.6536865234375",
-   "rechecked": false
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu 3.041592836380005"
   },
   {
    "line": 73,
@@ -178,8 +190,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[140]: kernel 22.60573959350586 gpu 22.6536865234375",
-   "rechecked": false
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.041592836380005"
   },
   {
    "line": 74,
@@ -187,8 +198,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[142]: kernel -0.5951005816459656 gpu -0.5970971584320068",
-   "rechecked": false
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu 3.041592836380005"
   },
   {
    "line": 74,
@@ -196,8 +206,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[140]: kernel 22.60573959350586 gpu 22.6536865234375",
-   "rechecked": false
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu 3.041592836380005"
   },
   {
    "line": 75,
@@ -205,8 +214,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[1886]: kernel 1.294527530670166 gpu 1.588472843170166",
-   "rechecked": false
+   "by": "circuit fields[1886]: kernel 1.294527530670166 gpu 1.588472843170166"
   },
   {
    "line": 75,
@@ -214,8 +222,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit soil[2328]: kernel 0.08651382476091385 gpu 0.2692110538482666",
-   "rechecked": false
+   "by": "circuit soil[2328]: kernel 0.08651382476091385 gpu 0.2692110538482666"
   },
   {
    "line": 75,
@@ -223,8 +230,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[142]: kernel -0.5951005816459656 gpu -0.5970971584320068",
-   "rechecked": false
+   "by": "circuit own body[180]: kernel 26.5263671875 gpu 26.53175926208496"
   },
   {
    "line": 75,
@@ -232,8 +238,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit soil[2328]: kernel 0.08651382476091385 gpu 0.2692110538482666",
-   "rechecked": false
+   "by": "circuit soil[2328]: kernel 0.08651382476091385 gpu 0.2692110538482666"
   },
   {
    "line": 76,
@@ -241,8 +246,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[81]: kernel 25.83200454711914 gpu 25.723472595214844",
-   "rechecked": false
+   "by": "circuit own body[81]: kernel 25.83200454711914 gpu 25.723472595214844"
   },
   {
    "line": 76,
@@ -250,8 +254,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[81]: kernel 25.83200454711914 gpu 25.723472595214844",
-   "rechecked": false
+   "by": "circuit own body[81]: kernel 25.83200454711914 gpu 25.723472595214844"
   },
   {
    "line": 76,
@@ -259,8 +262,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[142]: kernel -0.5951005816459656 gpu -0.5970971584320068",
-   "rechecked": false
+   "by": "circuit own body[180]: kernel 26.5263671875 gpu 26.53175926208496"
   },
   {
    "line": 76,
@@ -268,8 +270,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[81]: kernel 25.83200454711914 gpu 25.723472595214844",
-   "rechecked": false
+   "by": "circuit own body[81]: kernel 25.83200454711914 gpu 25.723472595214844"
   },
   {
    "line": 87,
@@ -277,8 +278,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit soil[2328]: kernel 0.08651382476091385 gpu 0.2692110538482666",
-   "rechecked": false
+   "by": "circuit soil[2328]: kernel 0.08651382476091385 gpu 0.2692110538482666"
   },
   {
    "line": 87,
@@ -286,8 +286,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[81]: kernel 25.83200454711914 gpu 25.723472595214844",
-   "rechecked": false
+   "by": "circuit own body[81]: kernel 25.83200454711914 gpu 25.723472595214844"
   },
   {
    "line": 97,
@@ -295,8 +294,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit soil[2328]: kernel 0.08651382476091385 gpu 0.2692110538482666",
-   "rechecked": false
+   "by": "circuit soil[2328]: kernel 0.08651382476091385 gpu 0.2692110538482666"
   },
   {
    "line": 97,
@@ -305,7 +303,7 @@
    "killed": true,
    "pass": "gpu",
    "by": "circuit soil[2328]: kernel 0.08651382476091385 gpu 0.2692110538482666",
-   "rechecked": false
+   "again": true
   },
   {
    "line": 98,
@@ -314,7 +312,7 @@
    "killed": true,
    "pass": "gpu",
    "by": "circuit soil[2328]: kernel 0.08651382476091385 gpu 0.2692110538482666",
-   "rechecked": false
+   "again": true
   },
   {
    "line": 98,
@@ -323,7 +321,7 @@
    "killed": true,
    "pass": "gpu",
    "by": "circuit soil[2328]: kernel 0.08651382476091385 gpu 0.2692110538482666",
-   "rechecked": false
+   "again": true
   },
   {
    "line": 102,
@@ -331,8 +329,9 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "alone on a browser of its own it brings the GPU down: Failed to execute 'mapAsync' on 'GPUBuffer': Device was lost before Ma",
-   "alone": true
+   "by": "alone it ends in an error and not in numbers (Failed to execute 'mapAsync' on 'GPUBuffer': Dev); the kernel as written, run alone straight a",
+   "alone": true,
+   "control": "held"
   },
   {
    "line": 102,
@@ -349,8 +348,9 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "alone on a browser of its own it brings the GPU down: Failed to execute 'mapAsync' on 'GPUBuffer': Device was lost before Ma",
-   "alone": true
+   "by": "alone it ends in an error and not in numbers (Failed to execute 'mapAsync' on 'GPUBuffer': Dev); the kernel as written, run alone straight a",
+   "alone": true,
+   "control": "held"
   },
   {
    "line": 104,
@@ -358,8 +358,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[1886]: kernel 1.294527530670166 gpu 1.588472843170166",
-   "rechecked": false
+   "by": "circuit fields[1886]: kernel 1.294527530670166 gpu 1.588472843170166"
   },
   {
    "line": 109,
@@ -367,8 +366,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[1886]: kernel 1.294527530670166 gpu 1.588472843170166",
-   "rechecked": false
+   "by": "circuit fields[1886]: kernel 1.294527530670166 gpu 1.588472843170166"
   },
   {
    "line": 109,
@@ -376,8 +374,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[1886]: kernel 1.294527530670166 gpu 1.588472843170166",
-   "rechecked": false
+   "by": "circuit fields[1886]: kernel 1.294527530670166 gpu 1.588472843170166"
   },
   {
    "line": 110,
@@ -385,8 +382,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit presPrev[1622]: kernel 2 gpu 1",
-   "rechecked": false
+   "by": "circuit presPrev[1622]: kernel 2 gpu 1"
   },
   {
    "line": 113,
@@ -394,8 +390,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit soil[2328]: kernel 0.08651382476091385 gpu 0.2692110538482666",
-   "rechecked": false
+   "by": "circuit soil[2328]: kernel 0.08651382476091385 gpu 0.2692110538482666"
   },
   {
    "line": 113,
@@ -403,8 +398,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[81]: kernel 25.83200454711914 gpu 25.723472595214844",
-   "rechecked": false
+   "by": "circuit own body[81]: kernel 25.83200454711914 gpu 25.723472595214844"
   },
   {
    "line": 113,
@@ -412,8 +406,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit soil[1918]: kernel 0.2569998800754547 gpu 0.4055998921394348",
-   "rechecked": false
+   "by": "circuit soil[1918]: kernel 0.10839984565973282 gpu 0.2569998800754547"
   },
   {
    "line": 118,
@@ -421,8 +414,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit soil[1918]: kernel 0.2569998800754547 gpu 0.4055998921394348",
-   "rechecked": false
+   "by": "circuit soil[1918]: kernel 0.10839984565973282 gpu 0.2569998800754547"
   },
   {
    "line": 118,
@@ -430,8 +422,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[1886]: kernel 1.294527530670166 gpu 1.588472843170166",
-   "rechecked": false
+   "by": "circuit fields[1886]: kernel 1.294527530670166 gpu 1.588472843170166"
   },
   {
    "line": 118,
@@ -447,8 +438,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit soil[2328]: kernel 0.08651382476091385 gpu 0.2692110538482666",
-   "rechecked": false
+   "by": "circuit soil[2328]: kernel 0.08651382476091385 gpu 0.2692110538482666"
   },
   {
    "line": 121,
@@ -456,8 +446,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own coordinator[34]: kernel 0.9884371161460876 gpu 0.9879748821258545",
-   "rechecked": false
+   "by": "circuit own coordinator[25]: kernel 0.9886904358863831 gpu 0.987928569316864"
   },
   {
    "line": 124,
@@ -465,8 +454,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[135]: kernel 1 gpu 0",
-   "rechecked": false
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.1244161128997803"
   },
   {
    "line": 129,
@@ -474,8 +462,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own coordinator[0]: kernel 200 gpu 1",
-   "rechecked": false
+   "by": "circuit own coordinator[0]: kernel 200 gpu 1"
   },
   {
    "line": 129,
@@ -483,8 +470,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[15]: kernel 0 gpu 1",
-   "rechecked": false
+   "by": "circuit own body[15]: kernel 0 gpu 1"
   },
   {
    "line": 129,
@@ -492,8 +478,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[15]: kernel 0 gpu 1",
-   "rechecked": false
+   "by": "circuit own body[15]: kernel 0 gpu 1"
   },
   {
    "line": 129,
@@ -501,8 +486,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[95]: kernel 0 gpu 1",
-   "rechecked": false
+   "by": "circuit own body[95]: kernel 0 gpu 1"
   },
   {
    "line": 129,
@@ -510,8 +494,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[135]: kernel 1 gpu 0",
-   "rechecked": false
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.1244161128997803"
   },
   {
    "line": 130,
@@ -519,8 +502,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[15]: kernel 0 gpu 1",
-   "rechecked": false
+   "by": "circuit own body[15]: kernel 0 gpu 1"
   },
   {
    "line": 131,
@@ -528,8 +510,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own coordinator[0]: kernel 200 gpu 199",
-   "rechecked": false
+   "by": "circuit own coordinator[0]: kernel 200 gpu 199"
   },
   {
    "line": 131,
@@ -537,8 +518,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own coordinator[1]: kernel 0.8928855061531067 gpu 0.8936485648155212",
-   "rechecked": false
+   "by": "circuit own coordinator[1]: kernel 0.8928855061531067 gpu 0.8936485648155212"
   },
   {
    "line": 132,
@@ -554,8 +534,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[51]: kernel 0 gpu 0.9919826984405518",
-   "rechecked": false
+   "by": "circuit own body[51]: kernel 0 gpu 0.9919826984405518"
   },
   {
    "line": 132,
@@ -563,8 +542,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[118]: kernel 138 gpu 137",
-   "rechecked": false
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu 3.041592836380005"
   },
   {
    "line": 132,
@@ -572,8 +550,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[50]: kernel 0 gpu 0.0015079905278980732",
-   "rechecked": false
+   "by": "circuit own body[50]: kernel 0 gpu 0.0015079905278980732"
   },
   {
    "line": 132,
@@ -581,8 +558,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[118]: kernel 138 gpu 137",
-   "rechecked": false
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.041592836380005"
   },
   {
    "line": 132,
@@ -590,8 +566,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own coordinator[2]: kernel 0.04424446076154709 gpu 0.04463090002536774",
-   "rechecked": false
+   "by": "circuit own coordinator[2]: kernel 0.04424446076154709 gpu 0.04463090002536774"
   },
   {
    "line": 138,
@@ -599,8 +574,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[364]: kernel 0 gpu 241",
-   "rechecked": false
+   "by": "circuit own body[364]: kernel 0 gpu 241"
   },
   {
    "line": 139,
@@ -608,8 +582,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[360]: kernel 23.335615158081055 gpu 20.664386749267578",
-   "rechecked": false
+   "by": "circuit own body[360]: kernel 23.335615158081055 gpu 20.664386749267578"
   },
   {
    "line": 139,
@@ -617,8 +590,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[361]: kernel 26.95994758605957 gpu 25.04005241394043",
-   "rechecked": false
+   "by": "circuit own body[361]: kernel 26.95994758605957 gpu 25.04005241394043"
   },
   {
    "line": 140,
@@ -626,8 +598,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[361]: kernel 26.95994758605957 gpu 0",
-   "rechecked": false
+   "by": "circuit own body[361]: kernel 26.95994758605957 gpu 0"
   },
   {
    "line": 140,
@@ -635,8 +606,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[362]: kernel -1.8258060216903687 gpu 0",
-   "rechecked": false
+   "by": "circuit own body[362]: kernel -1.8258060216903687 gpu 0"
   },
   {
    "line": 140,
@@ -644,8 +614,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[366]: kernel -1 gpu 0",
-   "rechecked": false
+   "by": "circuit own body[366]: kernel -1 gpu 0"
   },
   {
    "line": 140,
@@ -653,8 +622,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[373]: kernel 23.335615158081055 gpu 0",
-   "rechecked": false
+   "by": "circuit own body[373]: kernel 23.335615158081055 gpu 0"
   },
   {
    "line": 140,
@@ -662,8 +630,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[374]: kernel 26.95994758605957 gpu 0",
-   "rechecked": false
+   "by": "circuit own body[374]: kernel 26.95994758605957 gpu 0"
   },
   {
    "line": 141,
@@ -671,8 +638,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[288]: kernel 0.033339519053697586 gpu 0.09840958565473557",
-   "rechecked": false
+   "by": "circuit own ring[288]: kernel 0.033339519053697586 gpu 0.09840958565473557"
   },
   {
    "line": 141,
@@ -680,8 +646,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[365]: kernel 0 gpu 0.2274509221315384",
-   "rechecked": false
+   "by": "circuit own body[365]: kernel 0 gpu 0.2274509221315384"
   },
   {
    "line": 141,
@@ -689,8 +654,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[288]: kernel 0.033339519053697586 gpu 0.14394061267375946",
-   "rechecked": false
+   "by": "circuit own ring[288]: kernel 0.033339519053697586 gpu 0.14394061267375946"
   },
   {
    "line": 141,
@@ -698,8 +662,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own home[288]: kernel 0.5 gpu 0.5301357507705688",
-   "rechecked": false
+   "by": "circuit own home[288]: kernel 0.5 gpu 0.5301357507705688"
   },
   {
    "line": 141,
@@ -707,8 +670,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[288]: kernel 0.033339519053697586 gpu 1.3965460368624187e-26",
-   "rechecked": false
+   "by": "circuit own ring[288]: kernel 0.033339519053697586 gpu 1.3965460368624187e-26"
   },
   {
    "line": 144,
@@ -716,8 +678,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit soil[578]: kernel 0.38107073307037354 gpu 0.25728487968444824",
-   "rechecked": false
+   "by": "circuit soil[578]: kernel 0.38107073307037354 gpu 0.25728487968444824"
   },
   {
    "line": 146,
@@ -725,8 +686,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit soil[1918]: kernel 0.2569998800754547 gpu 0.4055998921394348",
-   "rechecked": false
+   "by": "circuit soil[1918]: kernel 0.10839984565973282 gpu 0.2569998800754547"
   },
   {
    "line": 146,
@@ -734,8 +694,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit soil[1918]: kernel 0.2569998800754547 gpu 0.4055998921394348",
-   "rechecked": false
+   "by": "circuit soil[1918]: kernel 0.10839984565973282 gpu 0.2569998800754547"
   },
   {
    "line": 147,
@@ -743,8 +702,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[1886]: kernel 1.294527530670166 gpu 1.588472843170166",
-   "rechecked": false
+   "by": "circuit fields[1886]: kernel 1.294527530670166 gpu 1.588472843170166"
   },
   {
    "line": 147,
@@ -752,8 +710,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit soil[2328]: kernel 0.08651382476091385 gpu 0.2692110538482666",
-   "rechecked": false
+   "by": "circuit soil[2328]: kernel 0.08651382476091385 gpu 0.2692110538482666"
   },
   {
    "line": 148,
@@ -761,8 +718,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit soil[1918]: kernel 0.2569998800754547 gpu 0.4055998921394348",
-   "rechecked": false
+   "by": "circuit soil[1918]: kernel 0.10839984565973282 gpu 0.2569998800754547"
   },
   {
    "line": 151,
@@ -770,8 +726,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "scripted own body[80]: kernel 31.42685890197754 gpu 31.47132682800293",
-   "rechecked": false
+   "by": "scripted own body[80]: kernel 31.42685890197754 gpu 31.47132682800293"
   },
   {
    "line": 152,
@@ -779,8 +734,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "scripted own body[80]: kernel 31.42685890197754 gpu 31.453907012939453",
-   "rechecked": false
+   "by": "scripted own body[80]: kernel 31.42685890197754 gpu 31.453907012939453"
   },
   {
    "line": 159,
@@ -788,8 +742,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit grain[1622]: kernel 0 gpu 1",
-   "rechecked": false
+   "by": "circuit grain[1622]: kernel 0 gpu 1"
   },
   {
    "line": 162,
@@ -797,8 +750,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit soil[702]: kernel 0.5187222957611084 gpu 0.6390417218208313",
-   "rechecked": false
+   "by": "circuit soil[702]: kernel 0.5187222957611084 gpu 0.6390417218208313"
   },
   {
    "line": 163,
@@ -806,8 +758,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[27]: kernel 2 gpu 3",
-   "rechecked": false
+   "by": "circuit own body[27]: kernel 2 gpu 3"
   },
   {
    "line": 164,
@@ -815,8 +766,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[160]: kernel 62.80073928833008 gpu 23.703105926513672",
-   "rechecked": false
+   "by": "circuit own body[360]: kernel 23.335615158081055 gpu 1.0404084920883179"
   },
   {
    "line": 167,
@@ -832,8 +782,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit soil[702]: kernel 0.5187222957611084 gpu 0.6390417218208313",
-   "rechecked": false
+   "by": "circuit soil[702]: kernel 0.5187222957611084 gpu 0.6390417218208313"
   },
   {
    "line": 167,
@@ -841,8 +790,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit grain[1153]: kernel 1 gpu 0",
-   "rechecked": false
+   "by": "circuit grain[1153]: kernel 1 gpu 0"
   },
   {
    "line": 167,
@@ -850,8 +798,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 1.636311650276184",
-   "rechecked": false
+   "by": "circuit fields[1153]: kernel 1.1936696767807007 gpu 1.6370290517807007"
   },
   {
    "line": 169,
@@ -859,8 +806,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames fields[318]: kernel 1.2504496574401855 gpu 0.07076219469308853",
-   "rechecked": false
+   "by": "circuit two frames fields[318]: kernel 1.2504496574401855 gpu 0.07076219469308853"
   },
   {
    "line": 172,
@@ -868,8 +814,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own tally pickups: kernel 3 gpu 0",
-   "rechecked": false
+   "by": "circuit two frames own tally pickups: kernel 4 gpu 0"
   },
   {
    "line": 175,
@@ -877,8 +822,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames home-vector error: kernel 4.703125 gpu 362.71484375",
-   "rechecked": false
+   "by": "circuit two frames home-vector error: kernel 6.17578125 gpu 387.296875"
   },
   {
    "line": 175,
@@ -886,8 +830,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames home-vector error: kernel 4.703125 gpu 855.88671875",
-   "rechecked": false
+   "by": "circuit two frames home-vector error: kernel 6.17578125 gpu 1152.578125"
   },
   {
    "line": 176,
@@ -895,8 +838,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames home-vector error: kernel 4.703125 gpu 64.3203125",
-   "rechecked": false
+   "by": "circuit two frames home-vector error: kernel 6.17578125 gpu 86.4296875"
   },
   {
    "line": 176,
@@ -904,8 +846,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames home-vector error: kernel 4.703125 gpu 77.7890625",
-   "rechecked": false
+   "by": "circuit two frames home-vector error: kernel 6.17578125 gpu 100.8828125"
   },
   {
    "line": 177,
@@ -913,8 +854,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames home-vector count: kernel 3 gpu 0",
-   "rechecked": false
+   "by": "circuit two frames home-vector count: kernel 4 gpu 0"
   },
   {
    "line": 177,
@@ -922,8 +862,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames home-vector error: kernel 4.703125 gpu 0",
-   "rechecked": false
+   "by": "circuit two frames home-vector error: kernel 6.17578125 gpu 0"
   },
   {
    "line": 177,
@@ -931,8 +870,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames home-vector distance: kernel 43.69921875 gpu 0",
-   "rechecked": false
+   "by": "circuit two frames home-vector distance: kernel 53.828125 gpu 0"
   },
   {
    "line": 180,
@@ -940,8 +878,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[6]: kernel -1 gpu 318",
-   "rechecked": false
+   "by": "circuit two frames own body[6]: kernel -1 gpu 318"
   },
   {
    "line": 183,
@@ -949,8 +886,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[367]: kernel 0 gpu 300",
-   "rechecked": false
+   "by": "circuit two frames own body[367]: kernel 0 gpu 300"
   },
   {
    "line": 183,
@@ -958,8 +894,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "rival own body[67]: kernel 0 gpu 300",
-   "rechecked": false
+   "by": "rival own body[67]: kernel 0 gpu 300"
   },
   {
    "line": 183,
@@ -967,8 +902,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "held ant, hunger, other doses rival body[227]: kernel 300 gpu 0",
-   "rechecked": false
+   "by": "held ant, hunger, other doses rival body[227]: kernel 300 gpu 0"
   },
   {
    "line": 188,
@@ -988,8 +922,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit straight: kernel 112.81121457218597 gpu 0",
-   "rechecked": false
+   "by": "circuit straight: kernel 112.81121457218597 gpu 0"
   },
   {
    "line": 189,
@@ -997,8 +930,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit straight: kernel 112.81121457218597 gpu 88.15625",
-   "rechecked": false
+   "by": "circuit straight: kernel 112.81121457218597 gpu 88.15625"
   },
   {
    "line": 189,
@@ -1006,8 +938,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit straight: kernel 112.81121457218597 gpu 861.0078125",
-   "rechecked": false
+   "by": "circuit straight: kernel 112.81121457218597 gpu 861.0078125"
   },
   {
    "line": 190,
@@ -1015,8 +946,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit walked: kernel 185 gpu 0",
-   "rechecked": false
+   "by": "circuit walked: kernel 185 gpu 0"
   },
   {
    "line": 190,
@@ -1024,8 +954,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit walked: kernel 185 gpu 0",
-   "rechecked": false
+   "by": "circuit walked: kernel 185 gpu 0"
   },
   {
    "line": 192,
@@ -1033,8 +962,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own home[40]: kernel 0.47492656111717224 gpu 0.5",
-   "rechecked": false
+   "by": "circuit own body[181]: kernel 25.863712310791016 gpu 25.882686614990234"
   },
   {
    "line": 192,
@@ -1042,8 +970,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[49]: kernel 2.3822150849173163e-12 gpu 0.125",
-   "rechecked": false
+   "by": "circuit own ring[49]: kernel 2.3822150849173163e-12 gpu 0.125"
   },
   {
    "line": 193,
@@ -1051,8 +978,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[73]: kernel 21.406003952026367 gpu 20.361398696899414",
-   "rechecked": false
+   "by": "circuit own body[73]: kernel 21.406003952026367 gpu 20.361398696899414"
   },
   {
    "line": 193,
@@ -1060,8 +986,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[74]: kernel 26.084672927856445 gpu 29.07245635986328",
-   "rechecked": false
+   "by": "circuit own body[74]: kernel 26.084672927856445 gpu 29.07245635986328"
   },
   {
    "line": 194,
@@ -1069,8 +994,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own tally home: kernel 5 gpu 0",
-   "rechecked": false
+   "by": "circuit own tally home: kernel 5 gpu 0"
   },
   {
    "line": 198,
@@ -1078,8 +1002,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "rival own tally away: kernel 3 gpu 0",
-   "rechecked": false
+   "by": "rival own tally away: kernel 3 gpu 0"
   },
   {
    "line": 199,
@@ -1087,8 +1010,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "rival own tally raids: kernel 3 gpu 0",
-   "rechecked": false
+   "by": "rival own tally raids: kernel 3 gpu 0"
   },
   {
    "line": 203,
@@ -1096,8 +1018,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[5]: kernel 0 gpu 46.937286376953125",
-   "rechecked": false
+   "by": "circuit two frames own body[5]: kernel 0 gpu 46.937286376953125"
   },
   {
    "line": 203,
@@ -1105,8 +1026,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[11]: kernel 62.99821472167969 gpu 0",
-   "rechecked": false
+   "by": "circuit two frames own body[11]: kernel 62.99821472167969 gpu 0"
   },
   {
    "line": 203,
@@ -1114,8 +1034,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[12]: kernel 4.4565582275390625 gpu 0",
-   "rechecked": false
+   "by": "circuit two frames own body[12]: kernel 4.4565582275390625 gpu 0"
   },
   {
    "line": 204,
@@ -1123,8 +1042,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own ring[32]: kernel 8.755718621136726e-38 gpu 0.03691834956407547",
-   "rechecked": false
+   "by": "circuit two frames own body[298]: kernel 165 gpu 164"
   },
   {
    "line": 204,
@@ -1132,8 +1050,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own home[10]: kernel 0.530475914478302 gpu 0.5309534668922424",
-   "rechecked": false
+   "by": "circuit two frames own home[10]: kernel 0.530475914478302 gpu 0.5309534668922424"
   },
   {
    "line": 204,
@@ -1141,8 +1058,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own goal[0]: kernel 0.4468448758125305 gpu 0",
-   "rechecked": false
+   "by": "circuit two frames own goal[0]: kernel 0.4468448758125305 gpu 0"
   },
   {
    "line": 204,
@@ -1150,8 +1066,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own goal[1]: kernel 0.4728934168815613 gpu 0.008532337844371796",
-   "rechecked": false
+   "by": "circuit two frames own goal[1]: kernel 0.4728934168815613 gpu 0.008532337844371796"
   },
   {
    "line": 205,
@@ -1159,8 +1074,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[17]: kernel 1 gpu 0",
-   "rechecked": false
+   "by": "circuit two frames own body[17]: kernel 1 gpu 0"
   },
   {
    "line": 205,
@@ -1168,8 +1082,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own goal[266]: kernel 0.49470189213752747 gpu 0",
-   "rechecked": false
+   "by": "circuit two frames own body[298]: kernel 165 gpu 164"
   },
   {
    "line": 205,
@@ -1177,8 +1090,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[19]: kernel 1 gpu 0",
-   "rechecked": false
+   "by": "circuit two frames own body[19]: kernel 1 gpu 0"
   },
   {
    "line": 211,
@@ -1186,8 +1098,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit soil[2328]: kernel 0.08651382476091385 gpu 0.2692110538482666",
-   "rechecked": false
+   "by": "circuit soil[2328]: kernel 0.08651382476091385 gpu 0.2692110538482666"
   },
   {
    "line": 211,
@@ -1195,8 +1106,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit presPrev[1622]: kernel 2 gpu 1",
-   "rechecked": false
+   "by": "circuit presPrev[1622]: kernel 2 gpu 1"
   },
   {
    "line": 211,
@@ -1204,8 +1114,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit soil[2328]: kernel 0.08651382476091385 gpu 0.2692110538482666",
-   "rechecked": false
+   "by": "circuit soil[2328]: kernel 0.08651382476091385 gpu 0.2692110538482666"
   },
   {
    "line": 211,
@@ -1213,8 +1122,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[81]: kernel 25.83200454711914 gpu 25.723472595214844",
-   "rechecked": false
+   "by": "circuit own body[81]: kernel 25.83200454711914 gpu 25.723472595214844"
   },
   {
    "line": 211,
@@ -1222,8 +1130,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[81]: kernel 25.83200454711914 gpu 25.723472595214844",
-   "rechecked": false
+   "by": "circuit own body[81]: kernel 25.83200454711914 gpu 25.723472595214844"
   },
   {
    "line": 211,
@@ -1231,8 +1138,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own coordinator[13]: kernel 0.9270183444023132 gpu 0.9261007308959961",
-   "rechecked": false
+   "by": "circuit own coordinator[13]: kernel 0.9270183444023132 gpu 0.9261007308959961"
   },
   {
    "line": 211,
@@ -1240,8 +1146,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[380]: kernel 15.651644706726074 gpu 15.572840690612793",
-   "rechecked": false
+   "by": "circuit own body[180]: kernel 26.5263671875 gpu 26.53175926208496"
   },
   {
    "line": 212,
@@ -1249,8 +1154,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[1886]: kernel 1.294527530670166 gpu 1.588472843170166",
-   "rechecked": false
+   "by": "circuit fields[1886]: kernel 1.294527530670166 gpu 1.588472843170166"
   },
   {
    "line": 212,
@@ -1258,8 +1162,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit soil[2328]: kernel 0.08651382476091385 gpu 0.2692110538482666",
-   "rechecked": false
+   "by": "circuit soil[2328]: kernel 0.08651382476091385 gpu 0.2692110538482666"
   },
   {
    "line": 212,
@@ -1267,8 +1170,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[380]: kernel 15.651644706726074 gpu 15.572840690612793",
-   "rechecked": false
+   "by": "circuit own body[181]: kernel 25.863712310791016 gpu 25.870616912841797"
   },
   {
    "line": 212,
@@ -1276,8 +1178,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[140]: kernel 62.92287063598633 gpu 62.97590637207031",
-   "rechecked": false
+   "by": "circuit own body[180]: kernel 26.5263671875 gpu 26.49862289428711"
   },
   {
    "line": 212,
@@ -1285,8 +1186,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[1886]: kernel 1.294527530670166 gpu 1.588472843170166",
-   "rechecked": false
+   "by": "circuit fields[1886]: kernel 1.294527530670166 gpu 1.588472843170166"
   },
   {
    "line": 212,
@@ -1294,8 +1194,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[380]: kernel 15.651644706726074 gpu 15.572840690612793",
-   "rechecked": false
+   "by": "circuit own body[380]: kernel 15.651644706726074 gpu 15.572840690612793"
   },
   {
    "line": 212,
@@ -1303,8 +1202,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[1886]: kernel 1.294527530670166 gpu 1.588472843170166",
-   "rechecked": false
+   "by": "circuit fields[1886]: kernel 1.294527530670166 gpu 1.588472843170166"
   },
   {
    "line": 213,
@@ -1312,8 +1210,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "no coordinator own body[221]: kernel 39.81529235839844 gpu 39.85049057006836",
-   "rechecked": false
+   "by": "circuit two frames own body[402]: kernel -0.6531162858009338 gpu -0.5693619251251221"
   },
   {
    "line": 213,
@@ -1321,8 +1218,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit K 512 own body[102]: kernel 0.8853982090950012 gpu 0.8774100542068481",
-   "rechecked": false
+   "by": "circuit two frames own body[402]: kernel -0.6531162858009338 gpu -0.7693619728088379"
   },
   {
    "line": 218,
@@ -1330,8 +1226,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "scripted own body[181]: kernel 31.176759719848633 gpu 31.199787139892578",
-   "rechecked": false
+   "by": "scripted own body[181]: kernel 26.144054412841797 gpu 26.14931297302246"
   },
   {
    "line": 218,
@@ -1339,8 +1234,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "scripted own body[160]: kernel 4.878807544708252 gpu 4.871270179748535",
-   "rechecked": false
+   "by": "scripted own body[160]: kernel 4.878807544708252 gpu 4.871270179748535"
   },
   {
    "line": 218,
@@ -1348,8 +1242,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "scripted fields[4438]: kernel 8.789562225341797 gpu 7.609874248504639",
-   "rechecked": false
+   "by": "scripted fields[4438]: kernel 8.789562225341797 gpu 7.609874248504639"
   },
   {
    "line": 218,
@@ -1357,8 +1250,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "scripted own body[80]: kernel 31.42685890197754 gpu 31.449604034423828",
-   "rechecked": false
+   "by": "scripted grain[1689]: kernel 1 gpu 0"
   },
   {
    "line": 220,
@@ -1366,8 +1258,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[1886]: kernel 1.294527530670166 gpu 1.588472843170166",
-   "rechecked": false
+   "by": "circuit fields[1886]: kernel 1.294527530670166 gpu 1.588472843170166"
   },
   {
    "line": 220,
@@ -1375,8 +1266,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit soil[2328]: kernel 0.08651382476091385 gpu 0.2692110538482666",
-   "rechecked": false
+   "by": "circuit soil[1918]: kernel 0.10839984565973282 gpu 0.2569998800754547"
   },
   {
    "line": 220,
@@ -1384,8 +1274,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit soil[1918]: kernel 0.2569998800754547 gpu 0.4055998921394348",
-   "rechecked": false
+   "by": "circuit own body[180]: kernel 26.5263671875 gpu 26.53175926208496"
   },
   {
    "line": 229,
@@ -1393,8 +1282,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.5410821437835693",
-   "rechecked": false
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.0952887535095215"
   },
   {
    "line": 229,
@@ -1402,8 +1290,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.5258814096450806",
-   "rechecked": false
+   "by": "circuit own body[129]: kernel 0.04438755288720131 gpu 0.04475287348031998"
   },
   {
    "line": 229,
@@ -1411,8 +1298,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.5186344385147095",
-   "rechecked": false
+   "by": "circuit own body[129]: kernel 0.04438755288720131 gpu 0.04481331259012222"
   },
   {
    "line": 229,
@@ -1420,8 +1306,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.5187321901321411",
-   "rechecked": false
+   "by": "circuit own body[182]: kernel -0.2533574402332306 gpu -0.2566967010498047"
   },
   {
    "line": 230,
@@ -1429,8 +1314,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "no compass own body[38]: kernel 116 gpu 115",
-   "rechecked": false
+   "by": "no compass own body[38]: kernel 116 gpu 115"
   },
   {
    "line": 230,
@@ -1438,8 +1322,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "no compass own body[2]: kernel -1.5202747583389282 gpu -1.6220821142196655",
-   "rechecked": false
+   "by": "no compass own body[2]: kernel -1.5202747583389282 gpu -1.6220821142196655"
   },
   {
    "line": 232,
@@ -1447,8 +1330,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own home[0]: kernel 0.4967038929462433 gpu 0.49747347831726074",
-   "rechecked": false
+   "by": "circuit own body[182]: kernel -0.2533574402332306 gpu -0.25195205211639404"
   },
   {
    "line": 233,
@@ -1456,8 +1338,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[118]: kernel 138 gpu 137",
-   "rechecked": false
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.041592836380005"
   },
   {
    "line": 233,
@@ -1465,8 +1346,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[1]: kernel 0.3798512816429138 gpu 0.5000326037406921",
-   "rechecked": false
+   "by": "circuit own body[180]: kernel 26.5263671875 gpu 26.53175926208496"
   },
   {
    "line": 233,
@@ -1474,8 +1354,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[118]: kernel 138 gpu 137",
-   "rechecked": false
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu 3.041592836380005"
   },
   {
    "line": 233,
@@ -1483,8 +1362,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[118]: kernel 138 gpu 137",
-   "rechecked": false
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu 3.041592836380005"
   },
   {
    "line": 233,
@@ -1492,8 +1370,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own home[0]: kernel 0.4967038929462433 gpu 0.4982430636882782",
-   "rechecked": false
+   "by": "circuit own body[129]: kernel 0.04438755288720131 gpu 0.044666506350040436"
   },
   {
    "line": 233,
@@ -1501,8 +1378,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[458]: kernel 83 gpu 82",
-   "rechecked": false
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.041592836380005"
   },
   {
    "line": 233,
@@ -1510,8 +1386,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[458]: kernel 83 gpu 82",
-   "rechecked": false
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.041592836380005"
   },
   {
    "line": 237,
@@ -1519,8 +1394,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[118]: kernel 138 gpu 137",
-   "rechecked": false
+   "by": "circuit own body[138]: kernel 200 gpu 199"
   },
   {
    "line": 239,
@@ -1528,8 +1402,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[118]: kernel 138 gpu 137",
-   "rechecked": false
+   "by": "circuit own body[138]: kernel 200 gpu 199"
   },
   {
    "line": 239,
@@ -1537,8 +1410,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[118]: kernel 138 gpu 137",
-   "rechecked": false
+   "by": "circuit own body[138]: kernel 200 gpu 199"
   },
   {
    "line": 239,
@@ -1546,8 +1418,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[118]: kernel 138 gpu 137",
-   "rechecked": false
+   "by": "circuit own body[138]: kernel 200 gpu 199"
   },
   {
    "line": 239,
@@ -1555,8 +1426,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[118]: kernel 138 gpu 137",
-   "rechecked": false
+   "by": "circuit own body[138]: kernel 200 gpu 199"
   },
   {
    "line": 244,
@@ -1564,8 +1434,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "no coordinator own body[221]: kernel 39.81529235839844 gpu 39.828857421875",
-   "rechecked": false
+   "by": "no coordinator own body[122]: kernel 3.1082494258880615 gpu -3.128279447555542"
   },
   {
    "line": 245,
@@ -1573,8 +1442,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit soil[1918]: kernel 0.2569998800754547 gpu 0.4055998921394348",
-   "rechecked": false
+   "by": "circuit soil[1918]: kernel 0.10839984565973282 gpu 0.2569998800754547"
   },
   {
    "line": 245,
@@ -1582,8 +1450,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[102]: kernel 0.889223039150238 gpu 0.8815733790397644",
-   "rechecked": false
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu 3.096926212310791"
   },
   {
    "line": 247,
@@ -1591,8 +1458,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit trace[1]: kernel 2.130685567855835 gpu 2.163132667541504",
-   "rechecked": false
+   "by": "circuit trace[1]: kernel 2.130685567855835 gpu 2.163132667541504"
   },
   {
    "line": 247,
@@ -1600,8 +1466,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit trace[1]: kernel 2.130685567855835 gpu 0",
-   "rechecked": false
+   "by": "circuit trace[1]: kernel 2.130685567855835 gpu 0"
   },
   {
    "line": 247,
@@ -1609,8 +1474,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit trace[15]: kernel 0.2069634050130844 gpu -0.20696377754211426",
-   "rechecked": false
+   "by": "circuit trace[15]: kernel 0.2069634050130844 gpu -0.20696377754211426"
   },
   {
    "line": 247,
@@ -1618,8 +1482,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit trace[1]: kernel 2.130685567855835 gpu 2.194474220275879",
-   "rechecked": false
+   "by": "circuit trace[1]: kernel 2.130685567855835 gpu 2.194474220275879"
   },
   {
    "line": 247,
@@ -1627,8 +1490,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit trace[15]: kernel 0.2069634050130844 gpu -0.20696377754211426",
-   "rechecked": false
+   "by": "circuit trace[15]: kernel 0.2069634050130844 gpu -0.20696377754211426"
   },
   {
    "line": 247,
@@ -1636,8 +1498,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit trace[5]: kernel 2.5152647495269775 gpu 4.309770584106445",
-   "rechecked": false
+   "by": "circuit trace[5]: kernel 2.5152647495269775 gpu 4.309770584106445"
   },
   {
    "line": 248,
@@ -1645,8 +1506,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit weights[513]: kernel 0.49752041697502136 gpu 0.49752768874168396",
-   "rechecked": false
+   "by": "circuit weights[513]: kernel 0.49752041697502136 gpu 0.49752768874168396"
   },
   {
    "line": 249,
@@ -1654,8 +1514,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit weights[513]: kernel 0.49752041697502136 gpu 0.4975288212299347",
-   "rechecked": false
+   "by": "circuit weights[513]: kernel 0.49752041697502136 gpu 0.4975288212299347"
   },
   {
    "line": 250,
@@ -1663,8 +1522,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit weights[449]: kernel 0.11482244729995728 gpu 0.11994040012359619",
-   "rechecked": false
+   "by": "circuit weights[449]: kernel 0.11482244729995728 gpu 0.11994040012359619"
   },
   {
    "line": 250,
@@ -1672,8 +1530,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit trace[193]: kernel 0.7111804485321045 gpu 0.11482243984937668",
-   "rechecked": false
+   "by": "circuit trace[193]: kernel 0.7111804485321045 gpu 0.11482243984937668"
   },
   {
    "line": 250,
@@ -1681,8 +1538,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit weights[387]: kernel 0.4914458990097046 gpu 0.23841342329978943",
-   "rechecked": false
+   "by": "circuit weights[387]: kernel 0.4914458990097046 gpu 0.23841342329978943"
   },
   {
    "line": 250,
@@ -1690,8 +1546,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit weights[449]: kernel 0.11482244729995728 gpu 0.6808337569236755",
-   "rechecked": false
+   "by": "circuit weights[449]: kernel 0.11482244729995728 gpu 0.6808337569236755"
   },
   {
    "line": 250,
@@ -1699,8 +1554,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit weights[449]: kernel 0.11482244729995728 gpu 0.4704754948616028",
-   "rechecked": false
+   "by": "circuit weights[449]: kernel 0.11482244729995728 gpu 0.4704754948616028"
   },
   {
    "line": 250,
@@ -1708,8 +1562,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit weights[449]: kernel 0.11482244729995728 gpu 0.11994040012359619",
-   "rechecked": false
+   "by": "circuit weights[449]: kernel 0.11482244729995728 gpu 0.11994040012359619"
   },
   {
    "line": 251,
@@ -1717,8 +1570,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit weights[513]: kernel 0.49752041697502136 gpu 0.4975288212299347",
-   "rechecked": false
+   "by": "circuit weights[513]: kernel 0.49752041697502136 gpu 0.4975288212299347"
   },
   {
    "line": 251,
@@ -1726,8 +1578,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit trace[257]: kernel 1.8395415544509888 gpu 0.32745447754859924",
-   "rechecked": false
+   "by": "circuit trace[257]: kernel 1.8395415544509888 gpu 0.32745447754859924"
   },
   {
    "line": 251,
@@ -1735,8 +1586,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit weights[513]: kernel 0.49752041697502136 gpu 2.4881811141967773",
-   "rechecked": false
+   "by": "circuit weights[513]: kernel 0.49752041697502136 gpu 2.4881811141967773"
   },
   {
    "line": 251,
@@ -1744,8 +1594,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit weights[513]: kernel 0.49752041697502136 gpu 0.4975288212299347",
-   "rechecked": false
+   "by": "circuit weights[513]: kernel 0.49752041697502136 gpu 0.4975288212299347"
   },
   {
    "line": 252,
@@ -1753,8 +1602,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit weights[768]: kernel 0.479937881231308 gpu 0.4799177944660187",
-   "rechecked": false
+   "by": "circuit weights[768]: kernel 0.479937881231308 gpu 0.4799177944660187"
   },
   {
    "line": 252,
@@ -1762,8 +1610,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit trace[384]: kernel 1.631895899772644 gpu 1.6322733163833618",
-   "rechecked": false
+   "by": "circuit trace[384]: kernel 1.631895899772644 gpu 1.6322733163833618"
   },
   {
    "line": 252,
@@ -1771,8 +1618,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit weights[769]: kernel 0.49753129482269287 gpu 0.49802881479263306",
-   "rechecked": false
+   "by": "circuit weights[769]: kernel 0.49753129482269287 gpu 0.49802881479263306"
   },
   {
    "line": 254,
@@ -1780,8 +1626,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[48]: kernel 44.12189483642578 gpu 0.10474852472543716",
-   "rechecked": false
+   "by": "circuit own body[48]: kernel 44.12189483642578 gpu 0.10474852472543716"
   },
   {
    "line": 254,
@@ -1789,8 +1634,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[67]: kernel 0 gpu 0.04413583502173424",
-   "rechecked": false
+   "by": "circuit own body[67]: kernel 0 gpu 0.04413583502173424"
   },
   {
    "line": 254,
@@ -1798,8 +1642,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit value[1]: kernel -0.18129613995552063 gpu 0.23714233934879303",
-   "rechecked": false
+   "by": "circuit value[1]: kernel -0.18129613995552063 gpu 0.23714233934879303"
   },
   {
    "line": 254,
@@ -1807,8 +1650,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[135]: kernel 1 gpu 0",
-   "rechecked": false
+   "by": "circuit own body[135]: kernel 1 gpu 0"
   },
   {
    "line": 255,
@@ -1816,7 +1658,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own tally kcFired: kernel 166 gpu 0"
+   "by": "circuit own tally kcFired: kernel 165 gpu 0"
   },
   {
    "line": 255,
@@ -1824,7 +1666,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own tally kcCells: kernel 2176 gpu 0"
+   "by": "circuit own tally kcCells: kernel 2240 gpu 0"
   },
   {
    "line": 255,
@@ -1832,7 +1674,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own tally routed: kernel 1 gpu 0"
+   "by": "circuit own tally routed: kernel 2 gpu 0"
   },
   {
    "line": 256,
@@ -1840,7 +1682,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[118]: kernel 138 gpu 137"
+   "by": "circuit own body[138]: kernel 200 gpu 199"
   },
   {
    "line": 256,
@@ -1848,7 +1690,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[182]: kernel -1.1947511434555054 gpu -1.188183069229126"
+   "by": "circuit two frames own body[137]: kernel 0 gpu 1"
   },
   {
    "line": 256,
@@ -1856,7 +1698,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[178]: kernel 87 gpu 86"
+   "by": "circuit two frames own body[137]: kernel 0 gpu 1"
   },
   {
    "line": 259,
@@ -1864,7 +1706,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[2581]: kernel 0.5917361974716187 gpu 1.7050174474716187"
+   "by": "circuit grain[2581]: kernel 1 gpu 0"
   },
   {
    "line": 264,
@@ -1920,7 +1762,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit grain[446]: kernel 0 gpu -1"
+   "by": "circuit grain[257]: kernel 0 gpu -1"
   },
   {
    "line": 273,
@@ -1944,7 +1786,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 0.4566241502761841"
+   "by": "circuit fields[1153]: kernel 1.1936696767807007 gpu 3.4251151084899902"
   },
   {
    "line": 274,
@@ -1952,7 +1794,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 0.7495929002761841"
+   "by": "circuit fields[1153]: kernel 1.1936696767807007 gpu 1.1926931142807007"
   },
   {
    "line": 275,
@@ -1968,7 +1810,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[5889]: kernel 0.5498698949813843 gpu 0.4998699426651001"
+   "by": "circuit fields[6785]: kernel 0.5270100235939026 gpu 0.4770100712776184"
   },
   {
    "line": 276,
@@ -1984,7 +1826,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "scripted fields[3935]: kernel 2.7921342849731445 gpu 1.7599077224731445"
+   "by": "scripted fields[3073]: kernel 9.952062606811523 gpu 8.879796981811523"
   },
   {
    "line": 277,
@@ -2040,8 +1882,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[2]: kernel -0.3784053325653076 gpu -0.2784053385257721",
-   "alone": true
+   "by": "circuit own body[2]: kernel -0.3784053325653076 gpu -0.2784053385257721"
   },
   {
    "line": 282,
@@ -2113,7 +1954,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own tally steps: kernel 26 gpu 0"
+   "by": "circuit own tally steps: kernel 27 gpu 0"
   },
   {
    "line": 297,
@@ -2153,7 +1994,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames dug: kernel 1.1379085767924835 gpu 0"
+   "by": "circuit two frames dug: kernel 1.3386256702923447 gpu 0"
   },
   {
    "line": 300,
@@ -2177,7 +2018,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit taken: kernel 2 gpu 0"
+   "by": "circuit taken: kernel 3 gpu 0"
   },
   {
    "line": 303,
@@ -2209,7 +2050,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[5889]: kernel 0.5498698949813843 gpu 0.4998699426651001"
+   "by": "circuit fields[5892]: kernel 0.05091162770986557 gpu 0.0009116263245232403"
   },
   {
    "line": 304,
@@ -2233,7 +2074,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 0.7169789671897888"
+   "by": "circuit fields[257]: kernel 0.4566241204738617 gpu 0.4230336546897888"
   },
   {
    "line": 315,
@@ -2289,7 +2130,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[5889]: kernel 0.5498698949813843 gpu 0.4998699426651001"
+   "by": "circuit fields[5892]: kernel 0.05091162770986557 gpu 0.0009116263245232403"
   },
   {
    "line": 324,
@@ -2309,7 +2150,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 0.7632604837417603"
+   "by": "circuit fields[257]: kernel 0.4566241204738617 gpu 0.46931514143943787"
   },
   {
    "line": 326,
@@ -2317,7 +2158,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 0.7042880058288574"
+   "by": "circuit fields[257]: kernel 0.4566241204738617 gpu 0.41034266352653503"
   },
   {
    "line": 330,
@@ -2341,7 +2182,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 0.35291779041290283"
+   "by": "circuit fields[257]: kernel 0.4566241204738617 gpu 0.05897248908877373"
   },
   {
    "line": 334,
@@ -2349,7 +2190,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 0.6833884716033936"
+   "by": "circuit fields[257]: kernel 0.4566241204738617 gpu 0.38944318890571594"
   },
   {
    "line": 334,
@@ -2365,7 +2206,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 0.7759514451026917"
+   "by": "circuit fields[257]: kernel 0.4566241204738617 gpu 0.48200613260269165"
   },
   {
    "line": 334,
@@ -2405,7 +2246,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 0.658006489276886"
+   "by": "circuit fields[257]: kernel 0.4566241204738617 gpu 0.364061176776886"
   },
   {
    "line": 334,
@@ -2413,7 +2254,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 0.6915969252586365"
+   "by": "circuit fields[257]: kernel 0.4566241204738617 gpu 0.3976516127586365"
   },
   {
    "line": 334,
@@ -2421,7 +2262,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 0.6915969252586365"
+   "by": "circuit fields[257]: kernel 0.4566241204738617 gpu 0.3976516127586365"
   },
   {
    "line": 336,
@@ -2437,7 +2278,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[5889]: kernel 0.5498698949813843 gpu 0.44986993074417114"
+   "by": "circuit fields[5892]: kernel 0.05091162770986557 gpu 0"
   },
   {
    "line": 341,
@@ -2525,8 +2366,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "the hand: dig, food, rock hard[1372]: kernel 0.47784483432769775 gpu 3.477844715118408",
-   "alone": true
+   "by": "the hand: dig, food, rock hard[1372]: kernel 0.47784483432769775 gpu 3.477844715118408"
   },
   {
    "line": 367,
@@ -2534,8 +2374,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "the hand: dig, food, rock soil[2086]: kernel 0 gpu 1",
-   "alone": true
+   "by": "the hand: dig, food, rock soil[2086]: kernel 0 gpu 1"
   },
   {
    "line": 369,
@@ -2631,7 +2470,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit soil[2328]: kernel 0.08651382476091385 gpu 0.2692110538482666"
+   "by": "circuit: a buffer of 16 bytes where 2816 hold everything"
   },
   {
    "line": 411,
@@ -2711,8 +2550,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit round trip drop[340]: kernel 1 gpu 0",
-   "alone": true
+   "by": "circuit round trip drop[340]: kernel 1 gpu 0"
   },
   {
    "line": 414,
@@ -3048,7 +2886,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.5434511303901672"
+   "by": "circuit: ant 0 read back differs at [20]: 0.519737958908081 and 0.519737958908081 against 0.5434511303901672"
   },
   {
    "line": 495,
@@ -3072,7 +2910,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own home[0]: kernel 0.4967038929462433 gpu 0.49747347831726074"
+   "by": "circuit: ant 0 read back differs at [36]: 0.4967038929462433 and 0.4967038929462433 against 0.49747347831726074"
   },
   {
    "line": 495,
@@ -3096,7 +2934,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own goal[0]: kernel 0.4468448758125305 gpu 0"
+   "by": "circuit two frames: ant 0 read back differs at [52]: 0.4468448758125305 and 0.4468448758125305 against 0"
   },
   {
    "line": 495,
@@ -3120,7 +2958,7 @@
    "mutation": "+ → -",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own coordinator[1]: kernel 0.8928855061531067 gpu 0.893267035484314"
+   "by": "circuit: ant 0 read back differs at [69]: 0.8928855061531067 and 0.8928855061531067 against 0.893267035484314"
   },
   {
    "line": 495,
@@ -3232,7 +3070,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[2581]: kernel 0.5917361974716187 gpu 1.7050174474716187"
+   "by": "circuit grain[2581]: kernel 1 gpu 0"
   },
   {
    "line": 58,
@@ -3240,7 +3078,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.3875957727432251"
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.099346876144409"
   },
   {
    "line": 61,
@@ -3248,7 +3086,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.8858627676963806"
+   "by": "circuit own body[158]: kernel 3 gpu 4"
   },
   {
    "line": 63,
@@ -3256,7 +3094,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.5134090185165405"
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.099297046661377"
   },
   {
    "line": 64,
@@ -3264,7 +3102,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[1]: kernel 0.3798512816429138 gpu 0.38796210289001465"
+   "by": "circuit own body[182]: kernel -0.2533574402332306 gpu -0.248393252491951"
   },
   {
    "line": 65,
@@ -3272,7 +3110,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 1.3349146842956543"
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.095268726348877"
   },
   {
    "line": 74,
@@ -3280,7 +3118,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[142]: kernel -0.5951005816459656 gpu -0.5971155166625977"
+   "by": "circuit own body[180]: kernel 26.5263671875 gpu 26.53175926208496"
   },
   {
    "line": 74,
@@ -3288,7 +3126,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[142]: kernel -0.5951005816459656 gpu -0.597096860408783"
+   "by": "circuit own body[180]: kernel 26.5263671875 gpu 26.53175926208496"
   },
   {
    "line": 75,
@@ -3296,7 +3134,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[142]: kernel -0.5951005816459656 gpu -0.5970971584320068"
+   "by": "circuit own body[180]: kernel 26.5263671875 gpu 26.53175926208496"
   },
   {
    "line": 78,
@@ -3304,7 +3142,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[60]: kernel 22.41270637512207 gpu 22.36698341369629"
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.041592836380005"
   },
   {
    "line": 109,
@@ -3336,7 +3174,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own coordinator[1]: kernel 0.8928855061531067 gpu 0.8888168931007385"
+   "by": "circuit own body[181]: kernel 25.863712310791016 gpu 25.873882293701172"
   },
   {
    "line": 125,
@@ -3344,7 +3182,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[135]: kernel 1 gpu 0"
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.1244161128997803"
   },
   {
    "line": 131,
@@ -3400,7 +3238,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames soil[2750]: kernel 0.8191534876823425 gpu 0.6383069753646851"
+   "by": "rival own body[142]: kernel -0.741797149181366 gpu -0.8133313655853271"
   },
   {
    "line": 147,
@@ -3408,8 +3246,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[102]: kernel 0.889223039150238 gpu 0.9853982329368591",
-   "alone": true
+   "by": "scripted own body[102]: kernel 0.8022662401199341 gpu 0.8853982090950012"
   },
   {
    "line": 152,
@@ -3417,8 +3254,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "scripted fields[1451]: kernel 0.8759413361549377 gpu 1.6122695207595825",
-   "alone": true
+   "by": "scripted grain[1689]: kernel 1 gpu 0"
   },
   {
    "line": 175,
@@ -3438,7 +3274,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames home-vector error: kernel 4.703125 gpu 218.48046875"
+   "by": "circuit two frames home-vector error: kernel 6.17578125 gpu 277.11328125"
   },
   {
    "line": 176,
@@ -3446,7 +3282,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames home-vector error: kernel 4.703125 gpu 111.5234375"
+   "by": "circuit two frames home-vector error: kernel 6.17578125 gpu 138.2421875"
   },
   {
    "line": 177,
@@ -3454,7 +3290,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames home-vector error: kernel 4.703125 gpu 81.14453125"
+   "by": "circuit two frames home-vector error: kernel 6.17578125 gpu 93.71484375"
   },
   {
    "line": 177,
@@ -3462,7 +3298,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames home-vector error: kernel 4.703125 gpu 42.90625"
+   "by": "circuit two frames home-vector error: kernel 6.17578125 gpu 60.62109375"
   },
   {
    "line": 183,
@@ -3518,7 +3354,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "rival grain[1836]: kernel 1 gpu 0"
+   "by": "rival grain[1558]: kernel 2 gpu 1"
   },
   {
    "line": 196,
@@ -3526,7 +3362,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "rival grain[1836]: kernel 1 gpu 0"
+   "by": "rival grain[1558]: kernel 2 gpu 1"
   },
   {
    "line": 233,
@@ -3534,7 +3370,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own home[0]: kernel 0.4967038929462433 gpu 0.4990042746067047"
+   "by": "circuit own body[129]: kernel 0.04438755288720131 gpu 0.044666506350040436"
   },
   {
    "line": 239,
@@ -3542,7 +3378,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[118]: kernel 138 gpu 137"
+   "by": "circuit own body[138]: kernel 200 gpu 199"
   },
   {
    "line": 245,
@@ -3550,8 +3386,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit soil[1918]: kernel 0.2569998800754547 gpu 0.4055998921394348",
-   "alone": true
+   "by": "circuit soil[1918]: kernel 0.10839984565973282 gpu 0.2569998800754547"
   },
   {
    "line": 250,
@@ -3583,7 +3418,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames soil[2750]: kernel 0.8191534876823425 gpu 0.6383069753646851"
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu 3.041592836380005"
   },
   {
    "line": 264,
@@ -3671,7 +3506,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 0.7378784418106079"
+   "by": "circuit fields[257]: kernel 0.4566241204738617 gpu 0.4439331293106079"
   },
   {
    "line": 326,
@@ -3679,7 +3514,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 0.7378784418106079"
+   "by": "circuit fields[257]: kernel 0.4566241204738617 gpu 0.4439331293106079"
   },
   {
    "line": 328,
@@ -3687,7 +3522,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 0.7506866455078125"
+   "by": "circuit fields[257]: kernel 0.4566241204738617 gpu 0.4567413628101349"
   },
   {
    "line": 328,
@@ -3703,7 +3538,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[5889]: kernel 0.5498698949813843 gpu 0.5518733859062195"
+   "by": "circuit fields[5889]: kernel 0.4998698830604553 gpu 0.5018733739852905"
   },
   {
    "line": 328,
@@ -3767,7 +3602,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 0.7759514451026917"
+   "by": "circuit fields[257]: kernel 0.4566241204738617 gpu 0.48200613260269165"
   },
   {
    "line": 334,
@@ -3791,7 +3626,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 0.7759514451026917"
+   "by": "circuit fields[257]: kernel 0.4566241204738617 gpu 0.48200613260269165"
   },
   {
    "line": 338,
@@ -3799,7 +3634,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields: 18 cells hold something on one side and nothing on the other, first at [586]: kernel 0 gpu 9.318731599705643e-7"
+   "by": "circuit fields: 19 cells hold something on one side and nothing on the other, first at [586]: kernel 0 gpu 9.318731599705643e-7"
   },
   {
    "line": 339,
@@ -3903,8 +3738,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "rain and water water[257]: kernel 0.6847193837165833 gpu 0.3649371564388275",
-   "alone": true
+   "by": "rain and water water[257]: kernel 0.6847193837165833 gpu 0.3649371564388275"
   },
   {
    "line": 346,
@@ -3912,8 +3746,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "rain and water water[257]: kernel 0.6847193837165833 gpu 0.5535122752189636",
-   "alone": true
+   "by": "rain and water water[257]: kernel 0.6847193837165833 gpu 0.5535122752189636"
   },
   {
    "line": 346,
@@ -3985,7 +3818,8 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "the hand: dig, food, rock soil[1128]: kernel 0 gpu 1"
+   "by": "the hand: dig, food, rock soil[1128]: kernel 0 gpu 1",
+   "again": true
   },
   {
    "line": 369,
@@ -3993,7 +3827,8 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "the hand: dig, food, rock fields[1432]: kernel 0.4664161205291748 gpu 0.4540659189224243"
+   "by": "the hand: dig, food, rock fields[1432]: kernel 0.4664161205291748 gpu 0.4540659189224243",
+   "again": true
   },
   {
    "line": 369,
@@ -4001,7 +3836,8 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "the hand: dig, food, rock fields[1432]: kernel 0.4664161205291748 gpu 0.4540659189224243"
+   "by": "the hand: dig, food, rock fields[1432]: kernel 0.4664161205291748 gpu 0.4540659189224243",
+   "again": true
   },
   {
    "line": 370,
@@ -4027,8 +3863,9 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "alone on a browser of its own it brings the GPU down: Failed to execute 'createBindGroup' on 'GPUDevice': Failed to read the",
-   "alone": true
+   "by": "alone it ends in an error and not in numbers (Failed to execute 'createBindGroup' on 'GPUDevic); the kernel as written, run alone straight a",
+   "alone": true,
+   "control": "held"
   },
   {
    "line": 436,
@@ -4036,7 +3873,7 @@
    "mutation": "- → +",
    "killed": true,
    "pass": "gpu",
-   "by": "rival fields[7317]: kernel 0.8447737693786621 gpu 0.744773805141449"
+   "by": "rival grain[1558]: kernel 2 gpu 1"
   },
   {
    "line": 467,
@@ -4076,7 +3913,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[1]: kernel 0.3798512816429138 gpu 0.38677963614463806"
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.098115921020508"
   },
   {
    "line": 53,
@@ -4084,7 +3921,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.47600358724594116"
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.098115921020508"
   },
   {
    "line": 58,
@@ -4092,7 +3929,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.49329787492752075"
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.0960726737976074"
   },
   {
    "line": 58,
@@ -4100,7 +3937,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.8858627676963806"
+   "by": "circuit own body[129]: kernel 0.04438755288720131 gpu 0.04413492977619171"
   },
   {
    "line": 59,
@@ -4116,7 +3953,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.7346907258033752"
+   "by": "circuit own body[129]: kernel 0.04438755288720131 gpu 0.04473702982068062"
   },
   {
    "line": 62,
@@ -4124,7 +3961,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[1]: kernel 0.3798512816429138 gpu 0.41959965229034424"
+   "by": "circuit own body[129]: kernel 0.04438755288720131 gpu 0.04461679607629776"
   },
   {
    "line": 62,
@@ -4132,7 +3969,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[140]: kernel 62.92287063598633 gpu 62.97590637207031"
+   "by": "circuit own body[180]: kernel 26.5263671875 gpu 26.53175926208496"
   },
   {
    "line": 63,
@@ -4140,7 +3977,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.5705225467681885"
+   "by": "circuit own body[158]: kernel 3 gpu 4"
   },
   {
    "line": 63,
@@ -4148,7 +3985,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.577752947807312"
+   "by": "circuit own body[158]: kernel 3 gpu 4"
   },
   {
    "line": 63,
@@ -4156,8 +3993,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.8858627676963806",
-   "alone": true
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.0993919372558594"
   },
   {
    "line": 64,
@@ -4165,7 +4001,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[140]: kernel 62.92287063598633 gpu 62.97373962402344"
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.1031694412231445"
   },
   {
    "line": 65,
@@ -4173,8 +4009,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[1886]: kernel 1.294527530670166 gpu 1.588472843170166",
-   "alone": true
+   "by": "circuit fields[1886]: kernel 1.294527530670166 gpu 1.588472843170166"
   },
   {
    "line": 74,
@@ -4182,7 +4017,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[380]: kernel 15.651644706726074 gpu 15.595357894897461"
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.0783157348632812"
   },
   {
    "line": 78,
@@ -4190,7 +4025,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[180]: kernel 26.561735153198242 gpu 26.52859878540039"
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu 3.041592836380005"
   },
   {
    "line": 87,
@@ -4206,7 +4041,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[180]: kernel 26.561735153198242 gpu 26.52859878540039"
+   "by": "circuit own body[182]: kernel -0.2533574402332306 gpu -0.2569892406463623"
   },
   {
    "line": 97,
@@ -4238,7 +4073,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own coordinator[1]: kernel 0.8928855061531067 gpu 0.8916310667991638"
+   "by": "circuit own body[180]: kernel 26.5263671875 gpu 26.507230758666992"
   },
   {
    "line": 109,
@@ -4254,7 +4089,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[81]: kernel 25.83200454711914 gpu 25.723472595214844"
+   "by": "circuit: ant 0 read back differs at [72]: NaN and NaN against NaN"
   },
   {
    "line": 119,
@@ -4262,7 +4097,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own coordinator[1]: kernel 0.8928855061531067 gpu 0.8888006806373596"
+   "by": "circuit own body[180]: kernel 26.5263671875 gpu 26.53175926208496"
   },
   {
    "line": 126,
@@ -4286,7 +4121,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[135]: kernel 1 gpu 0"
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.1244161128997803"
   },
   {
    "line": 132,
@@ -4342,8 +4177,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[361]: kernel 26.95994758605957 gpu 28.818241119384766",
-   "alone": true
+   "by": "circuit own body[361]: kernel 26.95994758605957 gpu 28.818241119384766"
   },
   {
    "line": 139,
@@ -4351,8 +4185,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[361]: kernel 26.95994758605957 gpu 25.086307525634766",
-   "alone": true
+   "by": "circuit own body[361]: kernel 26.95994758605957 gpu 25.086307525634766"
   },
   {
    "line": 141,
@@ -4416,7 +4249,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "scripted fields[1451]: kernel 0.8759413361549377 gpu 1.6122695207595825"
+   "by": "scripted grain[1689]: kernel 1 gpu 0"
   },
   {
    "line": 152,
@@ -4448,7 +4281,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit soil[1918]: kernel 0.2569998800754547 gpu 0.4055998921394348"
+   "by": "circuit soil[1918]: kernel 0.10839984565973282 gpu 0.4055998921394348"
   },
   {
    "line": 160,
@@ -4464,7 +4297,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames fields[1622]: kernel 1.5574522018432617 gpu 0.3777647614479065"
+   "by": "circuit two frames fields[925]: kernel 6.7817463874816895 gpu 5.6020588874816895"
   },
   {
    "line": 175,
@@ -4472,7 +4305,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames home-vector error: kernel 4.703125 gpu 16777214"
+   "by": "circuit two frames home-vector error: kernel 6.17578125 gpu 16777213"
   },
   {
    "line": 175,
@@ -4480,7 +4313,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames home-vector error: kernel 4.703125 gpu 16777213"
+   "by": "circuit two frames home-vector error: kernel 6.17578125 gpu 16777212"
   },
   {
    "line": 176,
@@ -4488,8 +4321,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames home-vector error: kernel 4.703125 gpu 43.69921875",
-   "alone": true
+   "by": "circuit two frames home-vector error: kernel 6.17578125 gpu 53.828125"
   },
   {
    "line": 176,
@@ -4497,8 +4329,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames home-vector error: kernel 4.703125 gpu 55.8828125",
-   "alone": true
+   "by": "circuit two frames home-vector error: kernel 6.17578125 gpu 69.6953125"
   },
   {
    "line": 177,
@@ -4506,7 +4337,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames home-vector error: kernel 4.703125 gpu 0"
+   "by": "circuit two frames home-vector error: kernel 6.17578125 gpu 0"
   },
   {
    "line": 177,
@@ -4514,7 +4345,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames home-vector distance: kernel 43.69921875 gpu 0"
+   "by": "circuit two frames home-vector distance: kernel 53.828125 gpu 0"
   },
   {
    "line": 183,
@@ -4522,7 +4353,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit grain[257]: kernel 0 gpu 1"
+   "by": "circuit grain[1950]: kernel 0 gpu 1"
   },
   {
    "line": 183,
@@ -4538,7 +4369,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit K 8 night own body[384]: kernel 1 gpu 1206"
+   "by": "circuit K 8 night own body[384]: kernel 1 gpu 41"
   },
   {
    "line": 189,
@@ -4586,7 +4417,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[200]: kernel 21.096776962280273 gpu 21.177959442138672"
+   "by": "circuit own body[180]: kernel 26.5263671875 gpu 26.53175926208496"
   },
   {
    "line": 210,
@@ -4594,7 +4425,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[380]: kernel 15.651644706726074 gpu 15.572840690612793"
+   "by": "circuit own body[180]: kernel 26.5263671875 gpu 26.49862289428711"
   },
   {
    "line": 210,
@@ -4602,7 +4433,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[380]: kernel 15.651644706726074 gpu 15.572840690612793"
+   "by": "circuit own body[180]: kernel 26.5263671875 gpu 26.49862289428711"
   },
   {
    "line": 210,
@@ -4610,8 +4441,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[81]: kernel 25.83200454711914 gpu 25.723472595214844",
-   "alone": true
+   "by": "circuit own body[81]: kernel 25.83200454711914 gpu 25.723472595214844"
   },
   {
    "line": 213,
@@ -4619,8 +4449,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[102]: kernel 0.889223039150238 gpu 0.9299919605255127",
-   "alone": true
+   "by": "circuit two frames own body[362]: kernel -0.6189107894897461 gpu -0.5167485475540161"
   },
   {
    "line": 213,
@@ -4628,7 +4457,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[140]: kernel 22.60573959350586 gpu 22.515178680419922"
+   "by": "circuit own body[180]: kernel 26.5263671875 gpu 26.506267547607422"
   },
   {
    "line": 213,
@@ -4636,7 +4465,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames soil[2750]: kernel 0.8191534876823425 gpu 0.6383069753646851"
+   "by": "circuit two frames own body[402]: kernel -0.6531162858009338 gpu -0.6953786015510559"
   },
   {
    "line": 213,
@@ -4644,7 +4473,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames grain[1370]: kernel 0 gpu 1"
+   "by": "circuit own body[180]: kernel 26.5263671875 gpu 26.53175926208496"
   },
   {
    "line": 218,
@@ -4660,7 +4489,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "scripted own body[80]: kernel 31.42685890197754 gpu 31.377981185913086"
+   "by": "scripted grain[1689]: kernel 1 gpu 0"
   },
   {
    "line": 220,
@@ -4668,7 +4497,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit soil[1918]: kernel 0.2569998800754547 gpu 0.4055998921394348"
+   "by": "circuit presPrev[1622]: kernel 2 gpu 1"
   },
   {
    "line": 220,
@@ -4700,7 +4529,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.5254393815994263"
+   "by": "circuit own body[129]: kernel 0.04438755288720131 gpu 0.04473552852869034"
   },
   {
    "line": 229,
@@ -4708,7 +4537,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.5160161852836609"
+   "by": "circuit own body[129]: kernel 0.04438755288720131 gpu 0.04376993328332901"
   },
   {
    "line": 229,
@@ -4716,7 +4545,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.5433907508850098"
+   "by": "circuit own body[129]: kernel 0.04438755288720131 gpu 0.04403529316186905"
   },
   {
    "line": 229,
@@ -4724,7 +4553,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.47600358724594116"
+   "by": "circuit own body[182]: kernel -0.2533574402332306 gpu -0.24774333834648132"
   },
   {
    "line": 233,
@@ -4732,7 +4561,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[118]: kernel 138 gpu 137"
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.0985844135284424"
   },
   {
    "line": 233,
@@ -4740,7 +4569,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own home[0]: kernel 0.4967038929462433 gpu 0.49728524684906006"
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.0841007232666016"
   },
   {
    "line": 244,
@@ -4748,7 +4577,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "no coordinator own body[122]: kernel -3.041592597961426 gpu 3.041592836380005"
+   "by": "no coordinator own body[122]: kernel 3.1082494258880615 gpu 3.041592836380005"
   },
   {
    "line": 245,
@@ -4756,7 +4585,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[102]: kernel 0.889223039150238 gpu 0.9853982329368591"
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.041592836380005"
   },
   {
    "line": 245,
@@ -4764,8 +4593,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[102]: kernel 0.889223039150238 gpu 0.8885424137115479",
-   "alone": true
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.1051290035247803"
   },
   {
    "line": 245,
@@ -4773,8 +4601,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[200]: kernel 21.096776962280273 gpu 21.177959442138672",
-   "alone": true
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.041592836380005"
   },
   {
    "line": 247,
@@ -4902,7 +4729,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit presPrev[2328]: kernel 1 gpu 0"
+   "by": "circuit fields[1918]: kernel 0.755772590637207 gpu 0.017491359263658524"
   },
   {
    "line": 264,
@@ -4910,8 +4737,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "held ant, hunger, other doses soil[843]: kernel 0.42049482464790344 gpu 0.6136631965637207",
-   "alone": true
+   "by": "held ant, hunger, other doses soil[843]: kernel 0.42049482464790344 gpu 0.6136631965637207"
   },
   {
    "line": 264,
@@ -4919,8 +4745,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "rain and water soil[2710]: kernel 1 gpu 0.7823320031166077",
-   "alone": true
+   "by": "rain and water soil[2710]: kernel 1 gpu 0.7823320031166077"
   },
   {
    "line": 264,
@@ -4976,7 +4801,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[702]: kernel 2.136028528213501 gpu 1.4006770849227905"
+   "by": "circuit presPrev[702]: kernel 1 gpu 0"
   },
   {
    "line": 269,
@@ -5044,7 +4869,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 0.6675616502761841"
+   "by": "circuit fields[1153]: kernel 1.1936696767807007 gpu 0.9866384267807007"
   },
   {
    "line": 275,
@@ -5052,7 +4877,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit grain[4]: kernel 0 gpu -1"
+   "by": "circuit fields[1153]: kernel 1.1936696767807007 gpu 0.45734158158302307"
   },
   {
    "line": 275,
@@ -5060,8 +4885,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "rival fields[1021]: kernel 0.03911915048956871 gpu 0.6631425619125366",
-   "alone": true
+   "by": "rival fields[1021]: kernel 0.03911915048956871 gpu 0.6631425619125366"
   },
   {
    "line": 275,
@@ -5069,8 +4893,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit grain[13]: kernel 0 gpu -1",
-   "alone": true
+   "by": "circuit grain[11]: kernel 0 gpu 1"
   },
   {
    "line": 276,
@@ -5078,7 +4901,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "scripted grain[7]: kernel 0 gpu -1"
+   "by": "scripted grain[1]: kernel 0 gpu -1"
   },
   {
    "line": 276,
@@ -5166,7 +4989,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames dug: kernel 1.1379085767924835 gpu 0"
+   "by": "circuit two frames dug: kernel 1.3386256702923447 gpu 0"
   },
   {
    "line": 301,
@@ -5278,7 +5101,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 0"
+   "by": "circuit fields[257]: kernel 0.4566241204738617 gpu 0"
   },
   {
    "line": 321,
@@ -5322,7 +5145,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 0.591791033744812"
+   "by": "circuit fields[257]: kernel 0.4566241204738617 gpu 0.36002805829048157"
   },
   {
    "line": 333,
@@ -5330,7 +5153,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 0.6465355157852173"
+   "by": "circuit fields[257]: kernel 0.4566241204738617 gpu 0.6465355157852173"
   },
   {
    "line": 334,
@@ -5362,8 +5185,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[64]: kernel 0 gpu NaN",
-   "alone": true
+   "by": "circuit fields[64]: kernel 0 gpu NaN"
   },
   {
    "line": 334,
@@ -5371,8 +5193,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[64]: kernel 0 gpu NaN",
-   "alone": true
+   "by": "circuit fields[64]: kernel 0 gpu NaN"
   },
   {
    "line": 334,
@@ -5380,7 +5201,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 0.7506866455078125"
+   "by": "circuit fields[257]: kernel 0.4566241204738617 gpu 0.4567413628101349"
   },
   {
    "line": 336,
@@ -5564,7 +5385,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 0"
+   "by": "circuit fields[257]: kernel 0.4566241204738617 gpu 0"
   },
   {
    "line": 348,
@@ -5596,8 +5417,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "the hand: dig, food, rock soil[1128]: kernel 0 gpu 1",
-   "alone": true
+   "by": "the hand: dig, food, rock soil[1128]: kernel 0 gpu 1"
   },
   {
    "line": 364,
@@ -5605,8 +5425,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "the hand: dig, food, rock soil[360]: kernel 1 gpu 0",
-   "alone": true
+   "by": "the hand: dig, food, rock soil[360]: kernel 1 gpu 0"
   },
   {
    "line": 365,
@@ -5662,7 +5481,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit round trip soil[322]: kernel 0.4787142276763916 gpu 0"
+   "by": "circuit: a buffer of 2816 bytes where 45056 hold everything"
   },
   {
    "line": 401,
@@ -5670,7 +5489,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit round trip soil[322]: kernel 0.4787142276763916 gpu 0"
+   "by": "circuit: a buffer of 176 bytes where 45056 hold everything"
   },
   {
    "line": 403,
@@ -5678,7 +5497,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit round trip own body[0]: kernel 23.80876922607422 gpu 0"
+   "by": "circuit: a buffer of 16 bytes where 10240 hold everything"
   },
   {
    "line": 403,
@@ -5686,7 +5505,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit round trip own el[1]: kernel 2.163132667541504 gpu 0"
+   "by": "circuit: a buffer of 1648 bytes where 40960 hold everything"
   },
   {
    "line": 403,
@@ -5694,7 +5513,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit round trip own el[1]: kernel 2.163132667541504 gpu 0"
+   "by": "circuit: a buffer of 16 bytes where 40960 hold everything"
   },
   {
    "line": 403,
@@ -5702,7 +5521,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit soil[2328]: kernel 0.08651382476091385 gpu 0.2692110538482666"
+   "by": "circuit: a buffer of 1808 bytes where 2816 hold everything"
   },
   {
    "line": 403,
@@ -5710,7 +5529,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit soil[2328]: kernel 0.08651382476091385 gpu 0.2692110538482666"
+   "by": "circuit: a buffer of 1072 bytes where 2816 hold everything"
   },
   {
    "line": 405,
@@ -5718,7 +5537,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit round trip soil[322]: kernel 0.4787142276763916 gpu 0"
+   "by": "circuit: a buffer of 2816 bytes where 45056 hold everything"
   },
   {
    "line": 405,
@@ -5726,7 +5545,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit round trip f[257]: kernel 0.4230879545211792 gpu 0"
+   "by": "circuit: a buffer of 1408 bytes where 90112 hold everything"
   },
   {
    "line": 405,
@@ -5734,7 +5553,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 0"
+   "by": "circuit: a buffer of 1408 bytes where 90112 hold everything"
   },
   {
    "line": 405,
@@ -5742,7 +5561,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit round trip winner[0]: kernel 2147483647 gpu 0"
+   "by": "circuit: a buffer of 3760 bytes where 33792 hold everything"
   },
   {
    "line": 405,
@@ -5750,7 +5569,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit round trip dep[260]: kernel 0.6103515625 gpu 0"
+   "by": "circuit: a buffer of 944 bytes where 135168 hold everything"
   },
   {
    "line": 406,
@@ -5758,7 +5577,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own tally delivered: kernel 5 gpu 0"
+   "by": "circuit: a buffer of 16 bytes where 256 hold everything"
   },
   {
    "line": 407,
@@ -6022,8 +5841,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit round trip own el[64]: kernel 0 gpu 0.48041149973869324",
-   "alone": true
+   "by": "circuit round trip own el[64]: kernel 0 gpu 0.48041149973869324"
   },
   {
    "line": 416,
@@ -6031,8 +5849,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit round trip own w[0]: kernel 0.47161784768104553 gpu 0.49410727620124817",
-   "alone": true
+   "by": "circuit round trip own w[0]: kernel 0.47161784768104553 gpu 0.49410727620124817"
   },
   {
    "line": 416,
@@ -6088,7 +5905,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[380]: kernel 15.651644706726074 gpu 15.572840690612793"
+   "by": "circuit own body[180]: kernel 26.5263671875 gpu 26.53175926208496"
   },
   {
    "line": 417,
@@ -6120,7 +5937,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own tally kcFired: kernel 166 gpu 0"
+   "by": "circuit own tally kcFired: kernel 165 gpu 0"
   },
   {
    "line": 482,
@@ -6256,7 +6073,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 0.4230879545211792"
+   "by": "circuit fields[257]: kernel 0.4566241204738617 gpu 0.4230879545211792"
   },
   {
    "line": 490,
@@ -6584,7 +6401,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit: ant 16 read back differs at [0]: 24.205211639404297 and 21.113683700561523 against 21.113683700561523"
+   "by": "circuit: ant 37 is not an ant and must read as ant 31"
   },
   {
    "line": 515,
@@ -6592,7 +6409,7 @@
    "mutation": "* → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit: ant 16 read back differs at [0]: 24.4374942779541 and 21.113683700561523 against 21.113683700561523"
+   "by": "circuit: ant 37 is not an ant and must read as ant 31"
   },
   {
    "line": 515,
@@ -6624,7 +6441,7 @@
    "mutation": "/ → *",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit soil[1918]: kernel 0.2569998800754547 gpu 0.4055998921394348"
+   "by": "circuit soil[1918]: kernel 0.10839984565973282 gpu 0.2569998800754547"
   },
   {
    "line": 53,
@@ -6632,7 +6449,7 @@
    "mutation": "/ → *",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[1]: kernel 0.3798512816429138 gpu 0.38723573088645935"
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.098115921020508"
   },
   {
    "line": 87,
@@ -6672,7 +6489,7 @@
    "mutation": "/ → *",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own coordinator[1]: kernel 0.8928855061531067 gpu 0.8888006806373596"
+   "by": "circuit own body[180]: kernel 26.5263671875 gpu 26.53175926208496"
   },
   {
    "line": 124,
@@ -6680,7 +6497,7 @@
    "mutation": "/ → *",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[135]: kernel 1 gpu 0"
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.1244161128997803"
   },
   {
    "line": 124,
@@ -6696,7 +6513,7 @@
    "mutation": "/ → *",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[135]: kernel 1 gpu 0"
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.1244161128997803"
   },
   {
    "line": 131,
@@ -6728,7 +6545,7 @@
    "mutation": "/ → *",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames home-vector error: kernel 4.703125 gpu 31.69140625"
+   "by": "circuit two frames home-vector error: kernel 6.17578125 gpu 38.9375"
   },
   {
    "line": 177,
@@ -6736,7 +6553,7 @@
    "mutation": "/ → *",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames home-vector error: kernel 4.703125 gpu 38.640625"
+   "by": "circuit two frames home-vector error: kernel 6.17578125 gpu 44.8125"
   },
   {
    "line": 177,
@@ -6744,7 +6561,7 @@
    "mutation": "/ → *",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames home-vector error: kernel 4.703125 gpu 20.87890625"
+   "by": "circuit two frames home-vector error: kernel 6.17578125 gpu 29.046875"
   },
   {
    "line": 232,
@@ -6752,7 +6569,7 @@
    "mutation": "/ → *",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own home[0]: kernel 0.4967038929462433 gpu 0.49784958362579346"
+   "by": "circuit own body[182]: kernel -0.2533574402332306 gpu -0.2527672052383423"
   },
   {
    "line": 233,
@@ -6760,8 +6577,7 @@
    "mutation": "/ → *",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own home[0]: kernel 0.4967038929462433 gpu 0.49782007932662964",
-   "alone": true
+   "by": "circuit own body[182]: kernel -0.2533574402332306 gpu -0.25289255380630493"
   },
   {
    "line": 274,
@@ -6769,8 +6585,7 @@
    "mutation": "/ → *",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 5.1900224685668945",
-   "alone": true
+   "by": "circuit fields[1153]: kernel 1.1936696767807007 gpu 2.3479666709899902"
   },
   {
    "line": 274,
@@ -6778,7 +6593,7 @@
    "mutation": "/ → *",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 0.4566241502761841"
+   "by": "circuit fields[1153]: kernel 1.1936696767807007 gpu 0.45734158158302307"
   },
   {
    "line": 317,
@@ -6802,7 +6617,7 @@
    "mutation": "/ → *",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 308224.46875"
+   "by": "circuit fields[260]: kernel 0.6595790386199951 gpu 640000.0625"
   },
   {
    "line": 359,
@@ -6902,7 +6717,7 @@
    "mutation": "+= → -=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.8858627676963806"
+   "by": "circuit own body[180]: kernel 26.5263671875 gpu 26.53175926208496"
   },
   {
    "line": 62,
@@ -6910,7 +6725,7 @@
    "mutation": "+= → -=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.13586276769638062"
+   "by": "circuit own body[180]: kernel 26.5263671875 gpu 26.53175926208496"
   },
   {
    "line": 63,
@@ -6918,8 +6733,7 @@
    "mutation": "+= → -=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.16235095262527466",
-   "alone": true
+   "by": "circuit own body[180]: kernel 26.5263671875 gpu 26.53175926208496"
   },
   {
    "line": 64,
@@ -6927,8 +6741,7 @@
    "mutation": "+= → -=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.4322691857814789",
-   "alone": true
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.0960237979888916"
   },
   {
    "line": 75,
@@ -6944,7 +6757,7 @@
    "mutation": "+= → -=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[60]: kernel 22.41270637512207 gpu 22.36698341369629"
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.041592836380005"
   },
   {
    "line": 85,
@@ -6980,7 +6793,7 @@
    "mutation": "+= → -=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own coordinator[1]: kernel 0.8928855061531067 gpu 0.8916311264038086"
+   "by": "circuit own body[180]: kernel 26.5263671875 gpu 26.49862289428711"
   },
   {
    "line": 102,
@@ -6988,7 +6801,7 @@
    "mutation": "+= → -=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own coordinator[1]: kernel 0.8928855061531067 gpu 0.8911266326904297"
+   "by": "circuit own body[180]: kernel 26.5263671875 gpu 26.49862289428711"
   },
   {
    "line": 109,
@@ -7012,7 +6825,7 @@
    "mutation": "+= → -=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own tally kcFired: kernel 166 gpu 4294967130"
+   "by": "circuit own tally kcFired: kernel 165 gpu 4294967131"
   },
   {
    "line": 118,
@@ -7020,7 +6833,7 @@
    "mutation": "+= → -=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit soil[1918]: kernel 0.2569998800754547 gpu 0.4055998921394348"
+   "by": "circuit soil[1918]: kernel 0.10839984565973282 gpu 0.2569998800754547"
   },
   {
    "line": 175,
@@ -7028,7 +6841,7 @@
    "mutation": "+= → -=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames home-vector error: kernel 4.703125 gpu 81.14453125"
+   "by": "circuit two frames home-vector error: kernel 6.17578125 gpu 93.71484375"
   },
   {
    "line": 175,
@@ -7036,7 +6849,7 @@
    "mutation": "+= → -=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames home-vector error: kernel 4.703125 gpu 42.90625"
+   "by": "circuit two frames home-vector error: kernel 6.17578125 gpu 60.62109375"
   },
   {
    "line": 184,
@@ -7068,8 +6881,7 @@
    "mutation": "+= → -=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[19]: kernel 1 gpu -1",
-   "alone": true
+   "by": "circuit two frames own body[19]: kernel 1 gpu -1"
   },
   {
    "line": 224,
@@ -7077,8 +6889,7 @@
    "mutation": "+= → -=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own tally kcFired: kernel 166 gpu 4",
-   "alone": true
+   "by": "circuit own tally kcFired: kernel 165 gpu 11"
   },
   {
    "line": 224,
@@ -7086,7 +6897,7 @@
    "mutation": "+= → -=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own tally kcCells: kernel 2176 gpu 128"
+   "by": "circuit own tally kcCells: kernel 2240 gpu 192"
   },
   {
    "line": 225,
@@ -7094,7 +6905,7 @@
    "mutation": "+= → -=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own tally kcFired: kernel 166 gpu 4294967292"
+   "by": "circuit own tally kcFired: kernel 165 gpu 4294967285"
   },
   {
    "line": 225,
@@ -7102,7 +6913,7 @@
    "mutation": "+= → -=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own tally kcCells: kernel 2176 gpu 4294967168"
+   "by": "circuit own tally kcCells: kernel 2240 gpu 4294967104"
   },
   {
    "line": 252,
@@ -7118,7 +6929,7 @@
    "mutation": "+= → -=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[118]: kernel 138 gpu 136"
+   "by": "circuit own body[138]: kernel 200 gpu 198"
   },
   {
    "line": 262,
@@ -7126,7 +6937,7 @@
    "mutation": "+= → -=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit soil[1918]: kernel 0.2569998800754547 gpu 0.4055998921394348"
+   "by": "circuit soil[1918]: kernel 0.10839984565973282 gpu 0.2569998800754547"
   },
   {
    "line": 263,
@@ -7142,7 +6953,7 @@
    "mutation": "+= → -=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[1612]: kernel 6.058042049407959 gpu 7.079526424407959"
+   "by": "circuit fields[1612]: kernel 6.058042049407959 gpu 6.352963924407959"
   },
   {
    "line": 270,
@@ -7182,7 +6993,7 @@
    "mutation": "+= → -=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 0.16267883777618408"
+   "by": "circuit fields[260]: kernel 0.6595790386199951 gpu 0"
   },
   {
    "line": 336,
@@ -7190,7 +7001,7 @@
    "mutation": "+= → -=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[5889]: kernel 0.5498698949813843 gpu 0.44986993074417114"
+   "by": "circuit fields[5892]: kernel 0.05091162770986557 gpu 0"
   },
   {
    "line": 339,
@@ -7222,7 +7033,7 @@
    "mutation": "+= → -=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[102]: kernel 0.889223039150238 gpu 0.8783481121063232"
+   "by": "circuit two frames own body[362]: kernel -0.6189107894897461 gpu -0.6209478974342346"
   },
   {
    "line": 490,
@@ -7238,8 +7049,7 @@
    "mutation": "-= → +=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own coordinator[1]: kernel 0.8928855061531067 gpu 0.8911266326904297",
-   "alone": true
+   "by": "circuit own body[180]: kernel 26.5263671875 gpu 26.49862289428711"
   },
   {
    "line": 126,
@@ -7247,7 +7057,7 @@
    "mutation": "-= → +=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[135]: kernel 1 gpu 0"
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.1244161128997803"
   },
   {
    "line": 127,
@@ -7255,7 +7065,7 @@
    "mutation": "-= → +=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[135]: kernel 1 gpu 0"
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.1244161128997803"
   },
   {
    "line": 163,
@@ -7327,7 +7137,7 @@
    "mutation": "Math.max( → Math.min(",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit round trip soil[322]: kernel 0.4787142276763916 gpu 0"
+   "by": "circuit: a buffer of 16 bytes where 45056 hold everything"
   },
   {
    "line": 441,
@@ -7335,7 +7145,7 @@
    "mutation": "Math.max( → Math.min(",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.47600358724594116"
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.098115921020508"
   },
   {
    "line": 446,
@@ -7367,7 +7177,7 @@
    "mutation": "Math.min( → Math.max(",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit K 8 night own ring[0]: kernel 0.04957025498151779 gpu 0.05130773410201073"
+   "by": "circuit K 8 night own body[122]: kernel -3.1215364933013916 gpu -3.1243510246276855"
   },
   {
    "line": 443,
@@ -7375,7 +7185,7 @@
    "mutation": "Math.min( → Math.max(",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit soil[1918]: kernel 0.2569998800754547 gpu 0.5541999340057373"
+   "by": "circuit soil[1918]: kernel 0.10839984565973282 gpu 0.5541999340057373"
   },
   {
    "line": 446,
@@ -7399,7 +7209,7 @@
    "mutation": "Math.min( → Math.max(",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit: ant 0 read back differs at [0]: 22.962188720703125 and 24.205211639404297 against 24.205211639404297"
+   "by": "circuit: ant -3 is not an ant and must read as ant 0"
   },
   {
    "line": 84,
@@ -7441,13 +7251,9 @@
    "line": 315,
    "col": 91,
    "mutation": ">= → >",
-   "killed": false,
-   "pass": null,
-   "by": null,
-   "bits": {
-    "gpu": "same",
-    "swiftshader": "same"
-   }
+   "killed": true,
+   "pass": "gpu",
+   "by": "exactly on the line water[257]: kernel 0 gpu 0.08501067012548447"
   },
   {
    "line": 320,
@@ -7479,7 +7285,7 @@
    "mutation": ">= → >",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 0.4566241502761841"
+   "by": "circuit fields[260]: kernel 0.6595790386199951 gpu 0.04922746121883392"
   },
   {
    "line": 358,
@@ -7535,8 +7341,7 @@
    "mutation": "<= → <",
    "killed": true,
    "pass": "gpu",
-   "by": "the hand: dig, food, rock grain[1699]: kernel 3 gpu 1",
-   "alone": true
+   "by": "the hand: dig, food, rock grain[1699]: kernel 3 gpu 1"
   },
   {
    "line": 367,
@@ -7544,8 +7349,7 @@
    "mutation": "<= → <",
    "killed": true,
    "pass": "gpu",
-   "by": "the hand: dig, food, rock soil[1841]: kernel 0 gpu 0.05169159546494484",
-   "alone": true
+   "by": "the hand: dig, food, rock soil[1841]: kernel 0 gpu 0.05169159546494484"
   },
   {
    "line": 374,
@@ -7561,7 +7365,7 @@
    "mutation": "> → >=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own tally kcCells: kernel 2176 gpu 3328"
+   "by": "circuit own tally kcCells: kernel 2240 gpu 3456"
   },
   {
    "line": 113,
@@ -7625,7 +7429,7 @@
    "mutation": "> → >=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit grain[257]: kernel 0 gpu 1"
+   "by": "circuit grain[1622]: kernel 0 gpu 1"
   },
   {
    "line": 195,
@@ -7653,7 +7457,7 @@
    "mutation": "> → >=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own tally kcCells: kernel 2176 gpu 2816"
+   "by": "circuit own tally kcCells: kernel 2240 gpu 2944"
   },
   {
    "line": 225,
@@ -7661,7 +7465,7 @@
    "mutation": "> → >=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own tally kcCells: kernel 2176 gpu 2688"
+   "by": "circuit own tally kcCells: kernel 2240 gpu 2752"
   },
   {
    "line": 241,
@@ -7669,7 +7473,7 @@
    "mutation": "> → >=",
    "killed": true,
    "pass": "gpu",
-   "by": "rival own body[81]: kernel 42.34182357788086 gpu 42.29851150512695"
+   "by": "exactly on the line soil[2615]: kernel 1 gpu 0.883405864238739"
   },
   {
    "line": 250,
@@ -7757,7 +7561,7 @@
    "mutation": "> → >=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit grain[446]: kernel 0 gpu -1"
+   "by": "circuit grain[257]: kernel 0 gpu -1"
   },
   {
    "line": 339,
@@ -7825,7 +7629,7 @@
    "mutation": "< → <=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.4712044894695282"
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.099841833114624"
   },
   {
    "line": 60,
@@ -7833,7 +7637,7 @@
    "mutation": "< → <=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[118]: kernel 138 gpu 137"
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.041592836380005"
   },
   {
    "line": 62,
@@ -7841,7 +7645,7 @@
    "mutation": "< → <=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.5272301435470581"
+   "by": "circuit own body[182]: kernel -0.2533574402332306 gpu -0.25764721632003784"
   },
   {
    "line": 72,
@@ -7897,7 +7701,7 @@
    "mutation": "< → <=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own coordinator[13]: kernel 0.9270183444023132 gpu 0.927086353302002"
+   "by": "circuit own body[180]: kernel 26.5263671875 gpu 26.49862289428711"
   },
   {
    "line": 100,
@@ -7913,7 +7717,7 @@
    "mutation": "< → <=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own coordinator[1]: kernel 0.8928855061531067 gpu 0.8936277031898499"
+   "by": "circuit own body[180]: kernel 26.5263671875 gpu 26.519287109375"
   },
   {
    "line": 104,
@@ -7921,7 +7725,7 @@
    "mutation": "< → <=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own coordinator[1]: kernel 0.8928855061531067 gpu 0.8925596475601196"
+   "by": "circuit own body[181]: kernel 25.863712310791016 gpu 25.872621536254883"
   },
   {
    "line": 107,
@@ -7941,8 +7745,7 @@
    "mutation": "< → <=",
    "killed": true,
    "pass": "gpu",
-   "by": "no compass own coordinator[58]: kernel 0.9873892664909363 gpu 0.9866818189620972",
-   "alone": true
+   "by": "circuit two frames own coordinator[58]: kernel 0.8260025978088379 gpu 0.8259371519088745"
   },
   {
    "line": 113,
@@ -8002,7 +7805,7 @@
    "mutation": "< → <=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames home-vector error: kernel 4.703125 gpu 67.2265625"
+   "by": "circuit two frames home-vector error: kernel 6.17578125 gpu 68.7265625"
   },
   {
    "line": 186,
@@ -8050,8 +7853,7 @@
    "mutation": "< → <=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own goal[0]: kernel 0.4905284643173218 gpu 0.4898098409175873",
-   "alone": true
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.0946614742279053"
   },
   {
    "line": 239,
@@ -8059,7 +7861,7 @@
    "mutation": "< → <=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[118]: kernel 138 gpu 137"
+   "by": "circuit own body[138]: kernel 200 gpu 199"
   },
   {
    "line": 240,
@@ -8287,8 +8089,7 @@
    "mutation": "< → <=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit round trip dep[2816]: kernel 0 gpu NaN",
-   "alone": true
+   "by": "circuit round trip dep[2816]: kernel 0 gpu NaN"
   },
   {
    "line": 491,
@@ -8328,7 +8129,7 @@
    "mutation": "=== → !==",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit K 8 night own ring[0]: kernel 0.04957025498151779 gpu 0.05130773410201073"
+   "by": "circuit K 8 night own body[122]: kernel -3.1215364933013916 gpu -3.1243510246276855"
   },
   {
    "line": 443,
@@ -8424,8 +8225,7 @@
    "mutation": "== → !=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[1886]: kernel 1.294527530670166 gpu 1.588472843170166",
-   "alone": true
+   "by": "circuit fields[1886]: kernel 1.294527530670166 gpu 1.588472843170166"
   },
   {
    "line": 210,
@@ -8433,8 +8233,7 @@
    "mutation": "== → !=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[380]: kernel 15.651644706726074 gpu 15.572840690612793",
-   "alone": true
+   "by": "circuit own body[180]: kernel 26.5263671875 gpu 26.49862289428711"
   },
   {
    "line": 210,
@@ -8450,7 +8249,7 @@
    "mutation": "== → !=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[118]: kernel 138 gpu 137"
+   "by": "circuit own body[118]: kernel 137 gpu 138"
   },
   {
    "line": 243,
@@ -8458,7 +8257,7 @@
    "mutation": "== → !=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[102]: kernel 0.889223039150238 gpu 0.8952335119247437"
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.1244161128997803"
   },
   {
    "line": 248,
@@ -8522,7 +8321,7 @@
    "mutation": "== → !=",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 0.800569474697113"
+   "by": "circuit fields[260]: kernel 0.6595790386199951 gpu 0.7095790505409241"
   },
   {
    "line": 339,
@@ -8570,8 +8369,7 @@
    "mutation": "== → !=",
    "killed": true,
    "pass": "gpu",
-   "by": "the hand: dig, food, rock soil[1128]: kernel 0 gpu 1",
-   "alone": true
+   "by": "the hand: dig, food, rock soil[1128]: kernel 0 gpu 1"
   },
   {
    "line": 364,
@@ -8579,8 +8377,7 @@
    "mutation": "== → !=",
    "killed": true,
    "pass": "gpu",
-   "by": "the hand: dig, food, rock soil[1128]: kernel 0 gpu 1",
-   "alone": true
+   "by": "the hand: dig, food, rock soil[1128]: kernel 0 gpu 1"
   },
   {
    "line": 365,
@@ -8716,8 +8513,7 @@
    "mutation": "|| → &&",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit: the edit shader did not compile: mixing '&&' and '||' requires parenthesis (line 28)",
-   "alone": true
+   "by": "circuit: the edit shader did not compile: mixing '&&' and '||' requires parenthesis (line 28)"
   },
   {
    "line": 360,
@@ -8741,7 +8537,7 @@
    "mutation": "|| → &&",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit K 8 night own ring[0]: kernel 0.04957025498151779 gpu 0.05130773410201073"
+   "by": "circuit K 8 night own body[122]: kernel -3.1215364933013916 gpu -3.1243510246276855"
   },
   {
    "line": 444,
@@ -8773,7 +8569,7 @@
    "mutation": "+ 1 → - 1",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.5676517486572266"
+   "by": "circuit own body[129]: kernel 0.04438755288720131 gpu 0.04394320398569107"
   },
   {
    "line": 129,
@@ -8797,7 +8593,7 @@
    "mutation": "+ 1 → - 1",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[118]: kernel 138 gpu 137"
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu 3.041592836380005"
   },
   {
    "line": 140,
@@ -8837,7 +8633,7 @@
    "mutation": "+ 1 → - 1",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames home-vector error: kernel 4.703125 gpu 64.3203125"
+   "by": "circuit two frames home-vector error: kernel 6.17578125 gpu 86.4296875"
   },
   {
    "line": 176,
@@ -8845,7 +8641,7 @@
    "mutation": "+ 1 → - 1",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames home-vector error: kernel 4.703125 gpu 77.7890625"
+   "by": "circuit two frames home-vector error: kernel 6.17578125 gpu 100.8828125"
   },
   {
    "line": 183,
@@ -8877,8 +8673,7 @@
    "mutation": "+ 1 → - 1",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[73]: kernel 21.406003952026367 gpu 20.361398696899414",
-   "alone": true
+   "by": "circuit own body[73]: kernel 21.406003952026367 gpu 20.361398696899414"
   },
   {
    "line": 193,
@@ -8886,8 +8681,7 @@
    "mutation": "+ 1 → - 1",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[74]: kernel 26.084672927856445 gpu 29.07245635986328",
-   "alone": true
+   "by": "circuit own body[74]: kernel 26.084672927856445 gpu 29.07245635986328"
   },
   {
    "line": 203,
@@ -8919,7 +8713,7 @@
    "mutation": "+ 1 → - 1",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own goal[266]: kernel 0.49470189213752747 gpu 0"
+   "by": "circuit two frames own body[298]: kernel 165 gpu 164"
   },
   {
    "line": 205,
@@ -8935,7 +8729,7 @@
    "mutation": "+ 1 → - 1",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own home[0]: kernel 0.4967038929462433 gpu 0.49747347831726074"
+   "by": "circuit own body[182]: kernel -0.2533574402332306 gpu -0.25195205211639404"
   },
   {
    "line": 237,
@@ -8943,7 +8737,7 @@
    "mutation": "+ 1 → - 1",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[118]: kernel 138 gpu 137"
+   "by": "circuit own body[138]: kernel 200 gpu 199"
   },
   {
    "line": 254,
@@ -8967,7 +8761,7 @@
    "mutation": "+ 1 → - 1",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[118]: kernel 138 gpu 137"
+   "by": "circuit own body[138]: kernel 200 gpu 199"
   },
   {
    "line": 256,
@@ -8975,7 +8769,7 @@
    "mutation": "+ 1 → - 1",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[182]: kernel -1.1947511434555054 gpu -1.188183069229126"
+   "by": "circuit two frames own body[137]: kernel 0 gpu 1"
   },
   {
    "line": 256,
@@ -8983,7 +8777,7 @@
    "mutation": "+ 1 → - 1",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[178]: kernel 87 gpu 86"
+   "by": "circuit two frames own body[137]: kernel 0 gpu 1"
   },
   {
    "line": 259,
@@ -8991,7 +8785,7 @@
    "mutation": "+ 1 → - 1",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[2581]: kernel 0.5917361974716187 gpu 1.7050174474716187"
+   "by": "circuit grain[2581]: kernel 1 gpu 0"
   },
   {
    "line": 273,
@@ -9007,7 +8801,7 @@
    "mutation": "+ 1 → - 1",
    "killed": true,
    "pass": "gpu",
-   "by": "scripted fields[3935]: kernel 2.7921342849731445 gpu 1.7599077224731445"
+   "by": "scripted fields[3073]: kernel 9.952062606811523 gpu 8.879796981811523"
   },
   {
    "line": 282,
@@ -9071,8 +8865,7 @@
    "mutation": "+ 1 → - 1",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[3076]: kernel 2.1865234375 gpu 0",
-   "alone": true
+   "by": "circuit fields[3076]: kernel 2.1865234375 gpu 0"
   },
   {
    "line": 326,
@@ -9080,8 +8873,7 @@
    "mutation": "+ 1 → - 1",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 0.7632604837417603",
-   "alone": true
+   "by": "circuit fields[257]: kernel 0.4566241204738617 gpu 0.46931514143943787"
   },
   {
    "line": 334,
@@ -9233,7 +9025,7 @@
    "mutation": "- 1 → + 1",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.5134090185165405"
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.099297046661377"
   },
   {
    "line": 137,
@@ -9257,7 +9049,7 @@
    "mutation": "- 1 → + 1",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames soil[2750]: kernel 0.8191534876823425 gpu 0.6383069753646851"
+   "by": "rival own body[142]: kernel -0.741797149181366 gpu -0.8133313655853271"
   },
   {
    "line": 147,
@@ -9265,7 +9057,7 @@
    "mutation": "- 1 → + 1",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[102]: kernel 0.889223039150238 gpu 0.9853982329368591"
+   "by": "scripted own body[102]: kernel 0.8022662401199341 gpu 0.8853982090950012"
   },
   {
    "line": 317,
@@ -9281,7 +9073,7 @@
    "mutation": "- 1 → + 1",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[257]: kernel 0.7505694627761841 gpu 0.7378784418106079"
+   "by": "circuit fields[257]: kernel 0.4566241204738617 gpu 0.4439331293106079"
   },
   {
    "line": 334,
@@ -9289,8 +9081,7 @@
    "mutation": "- 1 → + 1",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit fields[258]: kernel 0.0619184710085392 gpu 0.09845492243766785",
-   "alone": true
+   "by": "circuit fields[258]: kernel 0.0619184710085392 gpu 0.09845492243766785"
   },
   {
    "line": 343,
@@ -9354,7 +9145,7 @@
    "mutation": "sqrt( → inverseSqrt(",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[135]: kernel 1 gpu 0"
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.1244161128997803"
   },
   {
    "line": 126,
@@ -9378,7 +9169,7 @@
    "mutation": "log( → log2(",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own body[135]: kernel 1 gpu 0"
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu -3.1244161128997803"
   },
   {
    "line": 63,
@@ -9386,7 +9177,7 @@
    "mutation": "% → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.518978476524353"
+   "by": "circuit own body[182]: kernel -0.2533574402332306 gpu -0.25627070665359497"
   },
   {
    "line": 63,
@@ -9394,7 +9185,7 @@
    "mutation": "% → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit own ring[0]: kernel 0.5197380185127258 gpu 0.5619016885757446"
+   "by": "circuit own body[129]: kernel 0.04438755288720131 gpu 0.04413492977619171"
   },
   {
    "line": 75,
@@ -9402,7 +9193,7 @@
    "mutation": "% → /",
    "killed": true,
    "pass": "gpu",
-   "by": "circuit two frames own body[60]: kernel 22.41270637512207 gpu 22.36698341369629"
+   "by": "circuit own body[122]: kernel -3.0972049236297607 gpu 3.041592836380005"
   },
   {
    "line": 76,
@@ -9490,8 +9281,8 @@
   "workgroupBarrier(); → (removed)",
   "storageBarrier(); → (removed)"
  ],
- "seconds": 0,
- "killed": 1065,
+ "seconds": 4725,
+ "killed": 1066,
  "equivalent": 46,
  "equivalents": [
   {
@@ -10093,21 +9884,8 @@
    "reason": "No edit the page can make changes a frame cell even when the frame is not skipped: it is rock with no soil, grain is not laid on rock, rock stays rock, and the clearing round a nest stops one cell short of the frame."
   }
  ],
- "unreached": 9,
+ "unreached": 8,
  "unreachedList": [
-  {
-   "line": 315,
-   "col": 91,
-   "mutation": ">= → >",
-   "killed": false,
-   "pass": null,
-   "by": null,
-   "bits": {
-    "gpu": "same",
-    "swiftshader": "same"
-   },
-   "reason": "Differs only when a cell holds exactly half its soil, to the last bit."
-  },
   {
    "line": 133,
    "col": 28,

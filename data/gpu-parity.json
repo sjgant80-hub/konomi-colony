@@ -1,12 +1,13 @@
 {
  "v": "konomi-colony-gpu-parity/1",
- "when": "2026-12-28T04:45:44.600Z",
+ "when": "2026-12-28T14:21:34.730Z",
  "file": "page/sim-gpu.js",
  "sha256": "8930fcedd44c1092b9aaf5f8e738b424ee5f0ca851b0dc3e5eb935f958753a7f",
+ "battery": "2c2004a2cdc0a0288d66af58d10d9ffd218c37d5f82a9bebda3ebc8e926a03b0",
  "adapter": "intel gen-12lp",
  "ok": true,
- "scenes": 19,
- "checks": 2955694,
+ "scenes": 20,
+ "checks": 3116280,
  "worst": 0.000007830032874091868,
  "fails": [],
  "negatives": {
@@ -57,5 +58,5 @@
    }
   ]
  },
- "seconds": 55
+ "seconds": 36
 }

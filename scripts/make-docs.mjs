@@ -21,13 +21,16 @@ const NEXT = {
   'no-mushroom-body': 'The same fix: with RANDOM scored 1.0 where it never grasps, the spared ability can be ruled on.',
   'first-trail': 'Round 2 measures the trail to food that has MOVED, where only a vector helps.',
   'food-without-coordinator': 'Round 2 tests it where it should matter, a tank with decoy odours, or it is cut.',
-  'shader-gate': 'Round 2 plants a state at each of those equalities, as this round did for the six thresholds that are powers of two or whole numbers.',
+  'shader-gate': 'Round 2 plants a state at each equality that has one (a tie of two dice is found by search; a drive equal to its threshold is built). π and 0.002 are not numbers f32 holds, so there the shader\'s comparison is first made the kernel\'s own.',
 };
 
 function papers(R) {
   const F = facts(R), run = F.run, S = run ? run.summary : null, m = (arm, stat) => (S ? S[arm][stat].mean : NaN);
   const c512 = census(512), page = existsSync('index.html') ? statSync('index.html').size : 0;
-  const g = F.gates, par = F.parity, w = F.wgsl, walk = F.walk, sci = R.science ? R.science.figures : [];
+  const g = F.gates, par = F.parity, w = F.wgsl, walk = F.walk, lost = F.walk && F.walk.gpuLost && F.walk.gpuLost.same ? F.walk.gpuLost : null, gameJs = readFileSync('page/game.js', 'utf8'), safeS = +(/const SAFE_MS = (\d+)/.exec(gameJs) || [0, NaN])[1] / 1000, safeShare = +(/SAFE_SHARE = (\d+)/.exec(gameJs) || [0, NaN])[1], topCopy = lost && lost.copies ? lost.copies[lost.copies.length - 1] : null, sci = R.science ? R.science.figures : [];
+  // what the copy costs the player (scripts/copy-cost.mjs): the game's loop with it and without it, in turn
+  const cc = existsSync('data/copy-cost.json') ? JSON.parse(readFileSync('data/copy-cost.json', 'utf8')) : null, ccNone = !!cc && cc.sizes.every((z) => Math.max(...z.runsWith) >= Math.min(...z.runsWithout)), ccBig = cc ? cc.sizes[cc.sizes.length - 1] : null;
+  const ccLine = cc ? `- **What the copy costs the player:** ${cc.sizes.map((z) => `at ${n(z.brains)} brains ${(z.bytes / 1048576).toFixed(1)} MB (${z.fpsWith.toFixed(1)} pictures a second with it, ${z.fpsWithout.toFixed(1)} without${(z.gpuOthers || []).some((o) => o.after === null || o.before >= 5 || o.after >= 5) ? ', timed while another program was using the GPU' : ''})`).join('; ')}. At ${n(ccBig.brains)} the longest gap between two pictures is ${Math.round(ccBig.longestWith)} ms with it, ${Math.round(ccBig.longestWithout)} ms without.${ccNone ? ' At every size a run with the copy was as fast as a run without it.' : ''}\n` : '';
   const red = reds(F);
   const fpsRows = F.fps.length ? ['| brains | neurons | synapses | frames per second | the game\'s loop holds | sealed bar | ruling |', '| --- | --- | --- | --- | --- | --- | --- |', ...F.fps.map((l) => `| ${n(l.brains)} | ${n(l.neurons)} | ${n(l.synapses)} | **${f1(l.fps)}** | ${f1(l.loop)} | ${l.bar} | **${l.ruling}** |`)].join('\n') : '_Frame rates are being measured._';
   const machine = R.fps ? `an Intel Iris Xe laptop GPU (the browser reports it as "${R.fps.adapter}")` : '';
@@ -100,10 +103,10 @@ ${c512.parts.map((p) => `| ${p.name} | ${p.neurons ? n(p.neurons) : ''} | ${p.sy
 - **Four compute passes a frame**: the player's ants, the rival's ants, the tank (soil dug, grain taken, grain dropped), the fields (seven odours spread and fade, water falls and drains).
 - **Order never matters.** Everything an ant writes to the tank is an atomic whole-number add; marker is laid in 1,024ths; the dice are a counter hash, the same number on the CPU and the GPU.
 ${par ? `- **Held to the gated kernel value by value**: ${par.scenes} scenes, **${n(par.checks)} values**, worst relative gap ${Number(par.worst).toExponential(1)}, on ${par.adapter}. ${par.negatives ? `${par.negatives.caught} of ${par.negatives.total} deliberate shader errors caught.` : ''}` : '- Held to the gated kernel value by value: the record is being made.'}
-${w ? `- **The shader has its own mutation gate**: ${n(w.killed)} of ${n(w.total)} mutants of \`page/sim-gpu.js\` caught by that battery. ${w.equivalent} more change not one bit on either implementation, each with its reason written. ${w.unreached + w.survived} are not caught: each differs only at an exact equality no scene produces. On ${w.adapter}.` : ''}
+${w ? `- **The shader has its own mutation gate**: ${n(w.killed)} of ${n(w.total)} mutants of \`page/sim-gpu.js\` caught by that battery${w.battery ? `, every one on the same ${n(w.battery.checks)} checks (the record is bound to the battery's bytes)` : ''}. ${w.equivalent} more change not one bit on either implementation, each with its reason written. ${w.unreached} are not caught: each differs only at an exact equality no scene produces.${w.survived ? ` ${w.survived} more are not caught and not explained.` : ''} On ${w.adapter}.\n- **This gate's first record counted one catch too many.** It said 1,065 (commit 260e7c3). One mutant, \`age > BOUT\` to \`>=\`, changed no bit on any battery: that record had kept rulings from batteries edited while the gate ran. Now the record is bound to the battery's bytes, the gate runs whole on one battery, and a twentieth scene puts ants at exactly a bout's length, where that mutant changes a number.` : ''}
 - **On every start** the page runs the GPU step and the kernel side by side on the same 16 ants and refuses the GPU if they disagree.
 - **No WebGPU?** The gated kernel itself runs the colony on the CPU, up to 64 brains, and WebGL2 draws the same picture.
-
+${lost ? `- **GPU taken away mid-game?** (a driver reset, another program hanging it.) The colony is copied on the GPU at one instant and read back while the game goes on: no more often than every ${safeS} seconds, no less often than once a minute, and between the two for at most one part in ${safeShare} of the time${topCopy ? ` (the game times each copy: at ${n(topCopy.brains)} brains one is ${(topCopy.bytes / 1048576).toFixed(0)} MB and took ${n(topCopy.ms)} ms, so the next came ${topCopy.everySeconds} seconds later)` : ''}. When the device is lost the page takes a new one, holds it to the kernel and writes the copy back. In the walkthrough the colony was back in ${n(lost.ms)} ms, bit for bit the colony that never lost its device.${lost.midChange ? ' Lost in the middle of an EXPAND, what comes back is the colony before the change or the colony after it, whole.' : ''}\n${ccLine}` : ''}
 ${fpsRows}
 
 ${fpsWhere ? `- Measured on ${fpsWhere}, the rival colony in the tank. Frames per second: 120 frames, each one whole step of the simulation and one whole picture, handed to the GPU back to back and waited for until the last is finished; the middle of three timings. Beside it, what the game's own loop holds at one frame per display refresh.` : ''}
@@ -211,7 +214,7 @@ ${F.fps.map((l) => `| ${brains(l.brains)} | ${f1(l.fps)} frames a second (bar ${
 
 - **"Is it a real brain?"** Two real circuits, built from measured anatomy, with every figure sourced. No ant connectome exists, and the page says so.
 - **"Does the proof hold?"** ${F.tally.asPredicted} of ${F.tally.total} rulings as predicted. ${red.map((r) => `\`${r.id}\` ${r.ruling}`).join(', ')}: on the page, with causes.
-- **"Will it run on our machines?"** ${F.fps.length ? `On an integrated laptop GPU: ${F.fps.map((l) => `${brains(l.brains)} ${f0(l.fps)} fps`).join(', ')}.` : 'Measured per EXPAND level.'}
+${lost ? `- **"What if the GPU drops out mid-run?"** The colony is copied every ${safeS} seconds, less often at the largest sizes: the game times each copy and gives it at most one part in ${safeShare} of the time, a minute apart at the most. In the walkthrough a destroyed device was replaced and the colony was back in ${n(lost.ms)} ms, bit for bit.${ccBig ? ` At ${n(ccBig.brains)} brains the game shows ${ccBig.fpsWith.toFixed(1)} pictures a second with the copy, ${ccBig.fpsWithout.toFixed(1)} without.` : ''}\n` : ''}- **"Will it run on our machines?"** ${F.fps.length ? `On an integrated laptop GPU: ${F.fps.map((l) => `${brains(l.brains)} ${f0(l.fps)} fps`).join(', ')}.` : 'Measured per EXPAND level.'}
 
 ## The case for the board
 
@@ -303,6 +306,7 @@ ${credits}
 | the GPU equals the kernel | \`node scripts/gpu-parity.mjs\` |
 | the shader gate | \`node scripts/wgsl-gate.mjs\` |
 | frames per second | \`node scripts/fps.mjs\` |
+| what the copy costs | \`node scripts/copy-cost.mjs\` |
 | the walkthrough | \`node scripts/walk.mjs\` |
 | the page is this build | \`node scripts/make-page.mjs --check\` |
 
@@ -384,6 +388,7 @@ ${fpsWhere ? `Measured on ${fpsWhere}.` : ''}
 | the GPU equals the kernel | \`node scripts/gpu-parity.mjs\` |
 | the shader gate | \`node scripts/wgsl-gate.mjs\` |
 | frames per second | \`node scripts/fps.mjs\` |
+| what the copy costs | \`node scripts/copy-cost.mjs\` |
 | the walkthrough | \`node scripts/walk.mjs\` |
 
 ## Credits

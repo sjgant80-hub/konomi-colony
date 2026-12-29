@@ -1,10 +1,10 @@
 {
  "v": "konomi-colony-walkthrough/1",
  "ok": true,
- "passed": 53,
- "total": 53,
+ "passed": 56,
+ "total": 56,
  "url": "the built index.html, served on 127.0.0.1",
- "when": "2026-12-28T04:46:14.988Z",
+ "when": "2026-12-29T04:18:24.933Z",
  "adapter": "intel gen-12lp",
  "backend": "gpu",
  "rung": {
@@ -14,6 +14,28 @@
   "K": 512,
   "W": 320,
   "H": 180
+ },
+ "gpuLost": {
+  "ms": 779,
+  "bytes": 6896896,
+  "same": true,
+  "home": 5,
+  "secondsBack": 2.2,
+  "copies": [
+   {
+    "brains": 64,
+    "bytes": 6896896,
+    "ms": 35,
+    "everySeconds": 8
+   },
+   {
+    "brains": 4096,
+    "bytes": 49474816,
+    "ms": 195,
+    "everySeconds": 19.5
+   }
+  ],
+  "midChange": true
  },
  "checks": [
   {
@@ -34,7 +56,7 @@
   {
    "id": "alive-on-open",
    "pass": true,
-   "detail": "the colony is already running behind the title: frame 1 → 38"
+   "detail": "the colony is already running behind the title: frame 1 → 35"
   },
   {
    "id": "one-key-starts",
@@ -44,7 +66,7 @@
   {
    "id": "colony-forages",
    "pass": true,
-   "detail": "frame 957: 2 grains found, 1 home"
+   "detail": "frame 953: 2 grains found, 1 home"
   },
   {
    "id": "sparse-code-live",
@@ -99,7 +121,7 @@
   {
    "id": "ant-card",
    "pass": true,
-   "detail": "ant#0walking grains found0compass333° home88.6 BLsmell worth0.00"
+   "detail": "ant#0walking grains found0compass334° home86.1 BLsmell worth0.00"
   },
   {
    "id": "seize-steers",
@@ -124,12 +146,12 @@
   {
    "id": "rain-floods",
    "pass": true,
-   "detail": "after 260 frames of rain 762.6 cells of water stand in the tank"
+   "detail": "after 260 frames of rain 770.5 cells of water stand in the tank"
   },
   {
    "id": "pause",
    "pass": true,
-   "detail": "paused at frame 1766, running again to 1810"
+   "detail": "paused at frame 1774, running again to 1816"
   },
   {
    "id": "speed",
@@ -174,7 +196,7 @@
   {
    "id": "pdfs-are-pdfs",
    "pass": true,
-   "detail": "docs/white-paper.pdf 464 KB, docs/blueprint.pdf 243 KB, docs/brochure.pdf 211 KB"
+   "detail": "docs/white-paper.pdf 466 KB, docs/blueprint.pdf 243 KB, docs/brochure.pdf 212 KB"
   },
   {
    "id": "credits",
@@ -194,17 +216,17 @@
   {
    "id": "export-colony",
    "pass": true,
-   "detail": "CLAIMS.md-64-brains.colony: 152 KB at frame 216"
+   "detail": "CLAIMS.md-64-brains.colony: 155 KB at frame 232"
   },
   {
    "id": "load-is-the-identical-colony",
    "pass": true,
-   "detail": "loaded at frame 216: state hash 2071770785 = 2071770785 at export"
+   "detail": "loaded at frame 232: state hash 2520493210 = 2520493210 at export"
   },
   {
    "id": "load-has-the-identical-future",
    "pass": true,
-   "detail": "60 frames on from the load: hash 3345122350 = 3345122350 from the run that was saved"
+   "detail": "60 frames on from the load: hash 1794053773 = 1794053773 from the run that was saved"
   },
   {
    "id": "export-run-csv",
@@ -229,7 +251,7 @@
   {
    "id": "game-can-be-lost",
    "pass": true,
-   "detail": "The colony starved · score 0 · 0 grain home · 0 brood · seed 3 · frame 696"
+   "detail": "The colony starved · score 0 · 0 grain home · 0 brood · seed 3 · frame 688"
   },
   {
    "id": "keep-watching",
@@ -265,6 +287,21 @@
    "id": "cpu-path",
    "pass": true,
    "detail": "no WebGPU: the gated kernel runs 64 brains of 512 Kenyon cells and WebGL2 draws them; no errors"
+  },
+  {
+   "id": "gpu-lost-same-colony",
+   "pass": true,
+   "detail": "the device destroyed at frame 601, and again the moment the colony was back: a new one is held to the kernel each time and the colony is back in 779 ms from a copy of 6.6 MB, bit for bit the colony that never lost its device, still so 600 frames on, and with the identical score after 5 more grains came home"
+  },
+  {
+   "id": "gpu-lost-game-goes-on",
+   "pass": true,
+   "detail": "lost while running at frame 486: the colony carries on from frame 373, 2.2 s back, with its counts as they stood then, and runs on (frame 457 two seconds later); no errors"
+  },
+  {
+   "id": "gpu-lost-mid-change",
+   "pass": true,
+   "detail": "the device destroyed as EXPAND was asked for: the colony before it came back (64 brains); destroyed while the larger colony was being built: the colony after it (512 brains); destroyed as a new colony was asked for: that new colony, from frame 0. Each bit for bit, still so 120 frames on, with the same score; no errors"
   },
   {
    "id": "phone-sideways",

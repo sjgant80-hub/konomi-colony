@@ -58,7 +58,7 @@ Konomi Colony · round 1 · sealed 2026-12-27, digest `55cabc79bde48d26` · live
 - **`food-without-coordinator` VOID** (predicted VOID). 50.5 against 49.5 without it: ×1.02, 4 of 8 seeds. The coordinator adds nothing to foraging here. **Next:** Round 2 tests it where it should matter, a tank with decoy odours, or it is cut.
 - **`first-trail` VOID** (predicted VOID). 219 frames against the scripted rule's 225: ×1.03, 1 of 8 seeds. A rule that follows smell lays a first trail as fast. **Next:** Round 2 measures the trail to food that has MOVED, where only a vector helps.
 - **`no-mushroom-body` UNSPARING** (predicted HELD). Cutting it broke odour choice ×1.87. Its home vector (0.12) could not be ruled spared: the same missing RANDOM pair. **Next:** The same fix: with RANDOM scored 1.0 where it never grasps, the spared ability can be ruled on.
-- **`shader-gate` RED**. 1,065 of 1,120 shader mutants caught, 46 more change not one bit; 9 are not caught: each differs only at an exact equality no scene produces. **Next:** Round 2 plants a state at each of those equalities, as this round did for the six thresholds that are powers of two or whole numbers.
+- **`shader-gate` RED**. 1,066 of 1,120 shader mutants caught, 46 more change not one bit; 8 are not caught: each differs only at an exact equality no scene produces. **Next:** Round 2 plants a state at each equality that has one (a tie of two dice is found by search; a drive equal to its threshold is built). π and 0.002 are not numbers f32 holds, so there the shader's comparison is first made the kernel's own.
 
 ## The model
 
@@ -115,18 +115,20 @@ One brain, part by part (1,189 units, 20,832 connections; every one is computed 
 
 - **Four compute passes a frame**: the player's ants, the rival's ants, the tank (soil dug, grain taken, grain dropped), the fields (seven odours spread and fade, water falls and drains).
 - **Order never matters.** Everything an ant writes to the tank is an atomic whole-number add; marker is laid in 1,024ths; the dice are a counter hash, the same number on the CPU and the GPU.
-- **Held to the gated kernel value by value**: 19 scenes, **2,955,694 values**, worst relative gap 7.8e-6, on intel gen-12lp. 6 of 6 deliberate shader errors caught.
-- **The shader has its own mutation gate**: 1,065 of 1,120 mutants of `page/sim-gpu.js` caught by that battery. 46 more change not one bit on either implementation, each with its reason written. 9 are not caught: each differs only at an exact equality no scene produces. On intel gen-12lp + google swiftshader (software).
+- **Held to the gated kernel value by value**: 20 scenes, **3,116,280 values**, worst relative gap 7.8e-6, on intel gen-12lp. 6 of 6 deliberate shader errors caught.
+- **The shader has its own mutation gate**: 1,066 of 1,120 mutants of `page/sim-gpu.js` caught by that battery, every one on the same 3,116,280 checks (the record is bound to the battery's bytes). 46 more change not one bit on either implementation, each with its reason written. 8 are not caught: each differs only at an exact equality no scene produces. On intel gen-12lp + google swiftshader (software).
+- **This gate's first record counted one catch too many.** It said 1,065 (commit 260e7c3). One mutant, `age > BOUT` to `>=`, changed no bit on any battery: that record had kept rulings from batteries edited while the gate ran. Now the record is bound to the battery's bytes, the gate runs whole on one battery, and a twentieth scene puts ants at exactly a bout's length, where that mutant changes a number.
 - **On every start** the page runs the GPU step and the kernel side by side on the same 16 ants and refuses the GPU if they disagree.
 - **No WebGPU?** The gated kernel itself runs the colony on the CPU, up to 64 brains, and WebGL2 draws the same picture.
+- **GPU taken away mid-game?** (a driver reset, another program hanging it.) The colony is copied on the GPU at one instant and read back while the game goes on: no more often than every 8 seconds, no less often than once a minute, and between the two for at most one part in 100 of the time (the game times each copy: at 4,096 brains one is 47 MB and took 195 ms, so the next came 19.5 seconds later). When the device is lost the page takes a new one, holds it to the kernel and writes the copy back. In the walkthrough the colony was back in 779 ms, bit for bit the colony that never lost its device. Lost in the middle of an EXPAND, what comes back is the colony before the change or the colony after it, whole.
 
 | brains | neurons | synapses | frames per second | the game's loop holds | sealed bar | ruling |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 1,189 | 20,832 | **90.1** | 59.9 | 60 | **MET** |
-| 8 | 9,512 | 166,656 | **75.7** | 60.2 | 60 | **MET** |
-| 64 | 76,096 | 1,333,248 | **73.9** | 60.0 | 60 | **MET** |
-| 512 | 608,768 | 10,665,984 | **66.8** | 52.9 | 30 | **MET** |
-| 4,096 | 4,870,144 | 85,327,872 | **31.4** | 27.5 | 10 | **MET** |
+| 1 | 1,189 | 20,832 | **105.4** | 60.0 | 60 | **MET** |
+| 8 | 9,512 | 166,656 | **97.3** | 59.9 | 60 | **MET** |
+| 64 | 76,096 | 1,333,248 | **98.2** | 60.0 | 60 | **MET** |
+| 512 | 608,768 | 10,665,984 | **65.4** | 59.9 | 30 | **MET** |
+| 4,096 | 4,870,144 | 85,327,872 | **26.6** | 26.2 | 10 | **MET** |
 
 - Measured on an Intel Iris Xe laptop GPU (the browser reports it as "intel gen-12lp"), Chrome/159.0.0.0 headless, 1600 x 900, picture FULL, the rival colony in the tank. Frames per second: 120 frames, each one whole step of the simulation and one whole picture, handed to the GPU back to back and waited for until the last is finished; the middle of three timings. Beside it, what the game's own loop holds at one frame per display refresh.
 

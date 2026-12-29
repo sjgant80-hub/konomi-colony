@@ -1,13 +1,13 @@
 {
  "v": "konomi-colony-fps/1",
- "when": "2026-12-28T01:20:03.973Z",
+ "when": "2026-12-29T03:38:35.008Z",
  "adapter": "intel gen-12lp",
  "browser": "Chrome/159.0.0.0 headless",
  "viewport": "1600 x 900",
  "picture": "FULL",
  "tank": "320 x 180",
  "kenyonCellsPerCalyx": 512,
- "method": "fps: 120 frames, each one step of the simulation + one picture, handed to the GPU back to back and waited for until the last is finished; the middle of three timings, after 300 frames of warm-up, the rival in the tank. loop: what the game's own loop holds, one step and one picture per display refresh. serial: every frame waited for before the next is sent.",
+ "method": "fps: 120 frames, each one step of the simulation + one picture, handed to the GPU back to back and waited for until the last is finished; the middle of three timings, after 300 frames of warm-up, the rival in the tank. loop: what the game's own loop holds, one step and one picture per display refresh. serial: every frame waited for before the next is sent. Each level is timed only while other programs use under 5 % of the GPU by Windows' own counter, read before and after (gpuOthers); a timing with another program on the GPU is taken again, up to six times, and the whole run waits 30 minutes at most.",
  "levels": [
   {
    "level": 0,
@@ -15,17 +15,23 @@
    "rival": 4,
    "neurons": 1189,
    "synapses": 20832,
-   "fps": 90.06980410139973,
+   "fps": 105.3648257001946,
    "runs": [
-    87.36803785948307,
-    90.06980410139973,
-    93.64026531408506
+    95.79308692858005,
+    105.3648257001946,
+    111.32758141075634
    ],
-   "loop": 59.944850737036084,
-   "serial": 39.851222103513464,
-   "frame": 4311,
+   "loop": 59.997600095424,
+   "serial": 47.6871721488842,
+   "frame": 4310,
    "bar": 60,
-   "met": true
+   "met": true,
+   "gpuOthers": {
+    "before": 0,
+    "after": 1.2,
+    "waited": 6,
+    "timings": 1
+   }
   },
   {
    "level": 1,
@@ -33,17 +39,23 @@
    "rival": 4,
    "neurons": 9512,
    "synapses": 166656,
-   "fps": 75.68590350047303,
+   "fps": 97.33939000084177,
    "runs": [
-    74.850299404537,
-    75.68590350047303,
-    77.46933505487411
+    95.60991156809662,
+    97.33939000084177,
+    100.48568078647502
    ],
-   "loop": 60.16510423839417,
-   "serial": 36.83919690442891,
-   "frame": 5427,
+   "loop": 59.94125756786931,
+   "serial": 43.08797127468582,
+   "frame": 6234,
    "bar": 60,
-   "met": true
+   "met": true,
+   "gpuOthers": {
+    "before": 1.4,
+    "after": 0,
+    "waited": 7,
+    "timings": 1
+   }
   },
   {
    "level": 2,
@@ -51,17 +63,23 @@
    "rival": 32,
    "neurons": 76096,
    "synapses": 1333248,
-   "fps": 73.89162561576354,
+   "fps": 98.19163734363713,
    "runs": [
-    72.4375226356833,
-    73.89162561576354,
-    80.02133902246742
+    96.2000962019349,
+    98.19163734363713,
+    99.73404254923895
    ],
-   "loop": 59.9928008636103,
-   "serial": 38.28483920251049,
-   "frame": 6535,
+   "loop": 59.96162456113863,
+   "serial": 51.39626520577812,
+   "frame": 8093,
    "bar": 60,
-   "met": true
+   "met": true,
+   "gpuOthers": {
+    "before": 0,
+    "after": 0.1,
+    "waited": 6,
+    "timings": 1
+   }
   },
   {
    "level": 3,
@@ -69,17 +87,23 @@
    "rival": 256,
    "neurons": 608768,
    "synapses": 10665984,
-   "fps": 66.83002896322867,
+   "fps": 65.42361792862253,
    "runs": [
-    65.97394029444881,
-    66.83002896322867,
-    67.45362563237774
+    65.16780710413475,
+    65.42361792862253,
+    66.7482478602641
    ],
-   "loop": 52.94599508476108,
-   "serial": 32.70467676835292,
-   "frame": 7598,
+   "loop": 59.938862361534476,
+   "serial": 32.77613897040236,
+   "frame": 10104,
    "bar": 30,
-   "met": true
+   "met": true,
+   "gpuOthers": {
+    "before": 0,
+    "after": 0,
+    "waited": 9,
+    "timings": 1
+   }
   },
   {
    "level": 4,
@@ -87,18 +111,25 @@
    "rival": 512,
    "neurons": 4870144,
    "synapses": 85327872,
-   "fps": 31.449013287797627,
+   "fps": 26.612849570727086,
    "runs": [
-    29.22552362396493,
-    31.449013287797627,
-    31.666446760786382
+    26.394509942070496,
+    26.612849570727086,
+    31.402103941159965
    ],
-   "loop": 27.538863723060068,
-   "serial": 10.460433410450394,
-   "frame": 8497,
+   "loop": 26.1973802619738,
+   "serial": 11.20636521539247,
+   "frame": 11804,
    "bar": 10,
-   "met": true
+   "met": true,
+   "gpuOthers": {
+    "before": 0,
+    "after": 0,
+    "waited": 7,
+    "timings": 1
+   }
   }
  ],
- "errors": []
+ "errors": [],
+ "quiet": true
 }

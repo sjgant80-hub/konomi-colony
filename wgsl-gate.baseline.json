@@ -161,13 +161,6 @@
   "reason": "Every tank this page makes, and every tank in the battery, has a multiple of 64 cells (the workgroup size), so no invocation is ever numbered exactly the number of cells."
  },
  {
-  "line": 315,
-  "col": 91,
-  "mutation": ">= → >",
-  "kind": "unreached",
-  "reason": "Differs only when a cell holds exactly half its soil, to the last bit."
- },
- {
   "line": 320,
   "col": 42,
   "mutation": ">= → >",

@@ -64,17 +64,17 @@ Win: raise 10 brood. Lose: 6 missed meals in a row, or the nest overrun. A rival
 - **`food-without-coordinator` VOID** (predicted VOID). 50.5 against 49.5 without it: ×1.02, 4 of 8 seeds. The coordinator adds nothing to foraging here. **Next:** Round 2 tests it where it should matter, a tank with decoy odours, or it is cut.
 - **`first-trail` VOID** (predicted VOID). 219 frames against the scripted rule's 225: ×1.03, 1 of 8 seeds. A rule that follows smell lays a first trail as fast. **Next:** Round 2 measures the trail to food that has MOVED, where only a vector helps.
 - **`no-mushroom-body` UNSPARING** (predicted HELD). Cutting it broke odour choice ×1.87. Its home vector (0.12) could not be ruled spared: the same missing RANDOM pair. **Next:** The same fix: with RANDOM scored 1.0 where it never grasps, the spared ability can be ruled on.
-- **`shader-gate` RED**. 1,065 of 1,120 shader mutants caught, 46 more change not one bit; 9 are not caught: each differs only at an exact equality no scene produces. **Next:** Round 2 plants a state at each of those equalities, as this round did for the six thresholds that are powers of two or whole numbers.
+- **`shader-gate` RED**. 1,066 of 1,120 shader mutants caught, 46 more change not one bit; 8 are not caught: each differs only at an exact equality no scene produces. **Next:** Round 2 plants a state at each equality that has one (a tie of two dice is found by search; a drive equal to its threshold is built). π and 0.002 are not numbers f32 holds, so there the shader's comparison is first made the kernel's own.
 
 ## Frames per second
 
 | brains | neurons | synapses | frames per second | the game's loop holds | sealed bar | ruling |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 1,189 | 20,832 | **90.1** | 59.9 | 60 | **MET** |
-| 8 | 9,512 | 166,656 | **75.7** | 60.2 | 60 | **MET** |
-| 64 | 76,096 | 1,333,248 | **73.9** | 60.0 | 60 | **MET** |
-| 512 | 608,768 | 10,665,984 | **66.8** | 52.9 | 30 | **MET** |
-| 4,096 | 4,870,144 | 85,327,872 | **31.4** | 27.5 | 10 | **MET** |
+| 1 | 1,189 | 20,832 | **105.4** | 60.0 | 60 | **MET** |
+| 8 | 9,512 | 166,656 | **97.3** | 59.9 | 60 | **MET** |
+| 64 | 76,096 | 1,333,248 | **98.2** | 60.0 | 60 | **MET** |
+| 512 | 608,768 | 10,665,984 | **65.4** | 59.9 | 30 | **MET** |
+| 4,096 | 4,870,144 | 85,327,872 | **26.6** | 26.2 | 10 | **MET** |
 
 Measured on an Intel Iris Xe laptop GPU (the browser reports it as "intel gen-12lp"), Chrome/159.0.0.0 headless, 1600 x 900, picture FULL.
 
@@ -103,6 +103,7 @@ Measured on an Intel Iris Xe laptop GPU (the browser reports it as "intel gen-12
 | the GPU equals the kernel | `node scripts/gpu-parity.mjs` |
 | the shader gate | `node scripts/wgsl-gate.mjs` |
 | frames per second | `node scripts/fps.mjs` |
+| what the copy costs | `node scripts/copy-cost.mjs` |
 | the walkthrough | `node scripts/walk.mjs` |
 
 ## Credits

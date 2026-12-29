@@ -15,6 +15,9 @@ const RIVAL_AT = 3000, FOOD_EVERY = KN.score.FOOD_EVERY, CURVE_EVERY = 250;
 async function gpuBackend(device, canvas) {
   const render = await makeGpuRender(device, canvas, KERNELS);
   if (!render.ok) return { ok: false, why: render.why };
+  // the buffers that hold what changes from frame to frame, the running counts among them (the wiring is the genome's, and is
+  // laid again when a colony is built)
+  const held = (S) => [['cells', S.cells], ['field', S.fields[S.flip]], ['prev', S.prev], ['acc', S.acc], ['tally', S.tally], ...[['own', S.own], ['rival', S.rival]].flatMap(([k, s]) => (s ? [[k + '.ants', s.ants], [k + '.mem', s.mem]] : []))];
   let sim = null;
   return {
     ok: true, kind: 'gpu', render,
@@ -28,6 +31,15 @@ async function gpuBackend(device, canvas) {
       sim.edit([{ kind: 'unrock', x: n.x, y: n.y, rx: n.r + 1 }, { kind: 'carve', x: n.x, y: n.y, rx: n.r, ry: n.r }]);
     },
     draw: (v) => render.draw(v), quality: (q) => render.setQuality(q), idle: () => device.queue.onSubmittedWorkDone(),
+    // snapshot(): every number the simulation holds, copied on the GPU at one instant (one submit) and read back while the game
+    // goes on. restore(parts): those numbers written into a colony just built from the same tank and the same ants.
+    snapshot() {
+      const frame = sim.frame, list = held(sim.G), enc = device.createCommandEncoder();
+      const stage = list.map(([, b]) => device.createBuffer({ size: b.size, usage: GPUBufferUsage.MAP_READ | GPUBufferUsage.COPY_DST }));
+      list.forEach(([, b], i) => enc.copyBufferToBuffer(b, 0, stage[i], 0, b.size)); device.queue.submit([enc.finish()]);
+      return Promise.all(stage.map((r) => r.mapAsync(GPUMapMode.READ))).then(() => ({ frame, parts: list.map(([k], i) => { const a = stage[i].getMappedRange().slice(0); stage[i].unmap(); stage[i].destroy(); return [k, a]; }) }));
+    },
+    restore(parts) { const at = new Map(held(sim.G)); for (const [k, a] of parts) { const b = at.get(k); if (!b || b.size !== a.byteLength) throw new Error('the copy is of another colony'); device.queue.writeBuffer(b, 0, a); } },
   };
 }
 function cpuBackend(canvas) {
@@ -69,7 +81,7 @@ const G = {
   doses: { rPickup: 1, rDeliver: 1, rPunish: 1 }, rainUntil: -1,
   cam: { x: 0, y: 0, z: 4, tx: 0, ty: 0, tz: 4 }, brain: 1, brainTo: 1, orbit: { yaw: 0.6, pitch: -0.42, dist: 19, to: 19 },
   follow: 0, rec: null, seized: false, steer: 0, tool: 'look', keys: new Set(),
-  last: null, total: null, curve: [], log: [], replay: null, fps: 0, simFps: 0, sparse: 0, hv: 0, hvDist: 0, ended: false,
+  last: null, total: null, curve: [], log: [], replay: null, fps: 0, simFps: 0, sparse: 0, hv: 0, hvDist: 0, ended: false, safe: null, lost: false,
 };
 const audio = makeAudio();
 
@@ -107,9 +119,66 @@ function act(a, replaying) {
   else if (a.kind === 'expand') return resize(a.level);
   return null;
 }
-async function rebuild(change) {
+// during(run): a change to the colony that ends in a build, one at a time → true when it was made. If the GPU goes while it
+// runs, the failure it ends in is the device's and not the player's: recover() builds the colony that was asked for.
+function during(run) {
   G.busy = true;
-  try { await G.backend.sync(); await change(); await G.backend.build(G.world, G.own, G.rival, G.backend.frame); G.last = null; } finally { G.busy = false; }
+  const p = (async () => { try { await run(); return true; } catch (e) { await new Promise((r) => setTimeout(r, 80)); if (!G.lost) throw e; return false; } finally { G.busy = G.lost; } })();
+  G.op = p.then(() => {}, () => {}); return p;
+}
+// mark(): the game's own state as it stands (the counts, the hand, the sky, how long the log is). put(m): back to it.
+const mark = () => ({ game: structuredClone(G.game), hand: structuredClone(G.hand), rivalStore: G.rivalStore, rainUntil: G.rainUntil, doses: { ...G.doses }, substrate: G.substrate, nest: structuredClone(G.world.nest), curve: G.curve.length, log: G.log.length, replay: G.replay ? G.replay.slice() : null, ended: G.ended, last: structuredClone(G.last), total: structuredClone(G.total) });
+const put = (m, counts) => {
+  G.game = structuredClone(m.game); G.hand = structuredClone(m.hand); G.rivalStore = m.rivalStore; G.rainUntil = m.rainUntil; G.doses = { ...m.doses }; G.substrate = m.substrate; G.world.nest = structuredClone(m.nest);
+  G.curve.length = Math.min(G.curve.length, m.curve); G.log.length = Math.min(G.log.length, m.log); G.replay = m.replay ? m.replay.slice() : null; G.ended = m.ended; if (!m.ended) $('end').classList.remove('show');
+  G.last = counts ? structuredClone(m.last) : null; G.total = counts ? structuredClone(m.total) : null;
+};
+// want(frame): the colony about to be built, and the game's state as it goes in. Every build says so first, so the game
+// always knows which colony it last asked for.
+const want = (frame) => { G.want = { id: (G.want ? G.want.id : 0) + 1, frame, mark: mark() }; return frame; };
+function rebuild(change) { return during(async () => { await G.backend.sync(); await change(); await G.backend.build(G.world, G.own, G.rival, want(G.backend.frame)); G.last = null; }); }
+// ------------------------------------------------------------------------------------ a GPU can be taken away mid-game
+// (a driver reset, another program hanging it, some laptops on waking). Every SAFE_MS at the least the colony is copied on
+// the GPU at one instant and read back while the game goes on, with the game's own counts as they stood at that instant. The
+// game times each copy and waits SAFE_SHARE times as long before the next, so a copy takes at most one part in SAFE_SHARE
+// of the time on any machine at any size (and SAFE_MAX at the most apart: 47 MB at 4,096 brains is copied about twice a minute). When the device is
+// lost the game asks for a new one, holds it to the kernel like the first, builds the same colony on it and writes the copy
+// back, running counts and all: the colony carries on from its last copy, bit for bit as it stood then, and the
+// score goes on from the same counts, so nothing that happened before the copy is counted twice or lost. A copy is used only
+// when it is of the colony last asked for: if the device goes while another is being built, that one is built on the new device.
+const SAFE_MS = 8000, SAFE_SHARE = 100, SAFE_MAX = 60000;
+let lastSafe = 0, safing = false, safeEvery = SAFE_MS;
+const safeNow = () => !!(G.safe && G.want && G.safe.want === G.want.id);
+function checkpoint() {
+  if (safing || G.busy || G.lost || !G.backend || G.backend.kind !== 'gpu') return Promise.resolve(false);
+  safing = true; lastSafe = performance.now();
+  const of = G.want.id, m = mark(), t0 = performance.now();
+  return G.backend.snapshot().then((s) => { const ms = performance.now() - t0; safing = false; safeEvery = Math.min(SAFE_MAX, Math.max(SAFE_MS, SAFE_SHARE * ms)); if (G.lost || of !== G.want.id) return false; G.safe = { ...s, want: of, mark: m, ms, every: safeEvery }; return true; }, () => { safing = false; return false; });
+}
+async function recover() {
+  if (G.lost) return;
+  G.lost = true; G.busy = true; pendingTally = false; pendingAnt = false;
+  const say = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); };
+  say('the GPU was taken away · bringing the colony back');
+  for (let tries = 0; ; tries++) {
+    try {
+      const ad = await navigator.gpu.requestAdapter(), device = ad ? await ad.requestDevice() : null;
+      if (!device) throw new Error('no GPU yet');
+      const parity = await holdToKernel(device); if (!parity.ok) throw new Error(parity.why);
+      const backend = await gpuBackend(device, $('crystal')); if (!backend.ok) throw new Error(backend.why);
+      let w, s, frame;
+      do {
+        if (G.op) await Promise.race([G.op, new Promise((r) => setTimeout(r, 3000))]);   // a change that was under way ends first
+        w = G.want; s = G.safe && G.safe.want === w.id ? G.safe : null; frame = s ? s.frame : w.frame;
+        put(s ? s.mark : w.mark, !!s);
+        await backend.build(G.world, G.own, G.rival, frame); if (s) backend.restore(s.parts);
+      } while (G.want !== w);                                                              // another colony was asked for meanwhile: that one
+      backend.quality(G.quality); G.backend = backend; G.device = device; G.parity = parity; G.rec = null; lastSafe = 0;
+      device.lost.then(recover);
+      G.lost = false; G.busy = false; toast(`the GPU was taken away · the colony carries on from frame ${fmt(frame)}`);
+      return;
+    } catch (e) { if (tries === 5) say('the GPU has not come back · still trying'); await new Promise((r) => setTimeout(r, Math.min(4000, 400 + 400 * tries))); }
+  }
 }
 function resize(level) {
   if (level < 0 || level > G.rung.maxLevel || level === G.level || G.busy) return null;
@@ -222,10 +291,11 @@ const toWorld = (px, py) => ({ x: G.cam.x + (px - window.innerWidth / 2) / G.cam
 let lastNow = 0, lastHud = 0, lastLook = 0, ticks = 0, frames = 0, simSteps = 0, fpsAt = 0, pendingTally = false, pendingAnt = false;
 function tick(now) {
   const dt = Math.min(0.1, (now - lastNow) / 1000 || 0.016); lastNow = now;
-  if (!G.busy && !G.paused && G.backend) {
+  if (!G.busy && !G.paused && !G.lost && G.backend) {
     for (let s = 0; s < G.speed && !G.busy; s++) { stepOnce(); simSteps++; }
     if (!pendingTally && !G.busy && ticks % 6 === 0) { pendingTally = true; const f = G.backend.frame; G.backend.tally().then((v) => { pendingTally = false; if (!G.busy) settle(v, f); }, () => { pendingTally = false; }); }   // the counts are read back ten times a second, not sixty
   }
+  if (G.backend && G.backend.kind === 'gpu' && now - lastSafe > (safeNow() ? safeEvery : 250)) checkpoint();
   ticks++;
   if (G.backend && !pendingAnt && !G.busy && ticks % (G.following || G.seized || G.brain > 0.01 ? 2 : 12) === 0) { pendingAnt = true; G.backend.ant(G.follow).then((r) => { pendingAnt = false; G.rec = r; }, () => { pendingAnt = false; }); }
   // until the player picks an ant, the glass looks at one with something going on: carrying grain, or the most grains found
@@ -249,7 +319,7 @@ function tick(now) {
   o.dist += (o.to - o.dist) * (1 - Math.exp(-dt * 2.4));
   labels();
   if (G.seized) { const turn = Math.max(-1, Math.min(1, (K.has('KeyD') || K.has('ArrowRight') ? 1 : 0) - (K.has('KeyA') || K.has('ArrowLeft') ? 1 : 0) + G.touchSteer)) * MODEL.OMEGA_MAX; if (turn !== G.steer) act({ kind: 'steer', on: true, turn, ant: G.follow }); }
-  if (G.backend && G.world) G.backend.draw(view(now));
+  if (G.backend && G.world && !G.lost) G.backend.draw(view(now));
   frames++;
   if (now - fpsAt > 500) { G.fps = (frames * 1000) / (now - fpsAt); G.simFps = (simSteps * 1000) / (now - fpsAt); frames = 0; simSteps = 0; fpsAt = now; govern(); }
   if (now - lastHud > 200) { lastHud = now; hud(); }
@@ -330,11 +400,11 @@ function begin() {
   toast('you are the colony');
   setTimeout(() => { if (G.playing && G.game.status === 'alive') toast(`raise ${KN.score.TARGET} brood · K shows the keys`); }, 3600);
 }
-function restart(o) { $('end').classList.remove('show'); G.busy = true; freshRun(o); signature(); return G.backend.build(G.world, G.own, G.rival, 0).then(() => { G.busy = false; }); }
+function restart(o) { $('end').classList.remove('show'); return during(async () => { freshRun(o); signature(); await G.backend.build(G.world, G.own, G.rival, want(0)); }); }
 async function grow(bytes, name) { await restart({ seed: G.seed, bytes, name, level: G.level }); toast('the colony is grown from ' + name); panel('none'); }
 function download(name, parts, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(parts, { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
 async function saveColony() {
-  await rebuild(async () => {});
+  if (!(await rebuild(async () => {}))) return;                                  // the GPU went while the colony was being read: nothing half-read is exported
   const w = G.world, o = G.own, header = { what: 'konomi-colony', seed: G.seed, name: G.name, level: G.level, K: G.K, W: w.W, H: w.H, frame: G.backend.frame, nest: w.nest, rival: !!G.rival, game: G.game, rivalStore: G.rivalStore, pack: G.pack, hand: G.hand, doses: G.doses, substrate: G.substrate, digest: o.genome.digest };
   const blocks = { bytes: G.bytes, soil: w.soil, hard: w.hard, rock: w.rock, grain: w.grain, water: w.water, f: w.f, winner: w.winner, presPrev: w.presPrev, body: o.body, e: o.e, h: o.h, goal: o.goal, co: o.co, el: o.el, w: o.w, act: o.act };
   if (G.rival) blocks.rivalBody = G.rival.body;
@@ -350,14 +420,15 @@ async function loadColony(file) {
   if (!s || !s.header || s.header.what !== 'konomi-colony' || s.header.W !== G.rung.W || s.header.H !== G.rung.H || s.header.K !== G.K || s.header.level > G.rung.maxLevel) { toast('that file is not a colony this machine can run'); return; }
   const h = s.header, b = s.blocks;
   await restart({ seed: h.seed, bytes: b.bytes, name: h.name, level: h.level });
-  G.busy = true;
+  await during(async () => {
   const w = G.world, o = G.own;
   for (const k of ['soil', 'hard', 'rock', 'grain', 'water', 'f', 'winner', 'presPrev']) w[k].set(b[k]);
   w.nest = h.nest; w.rival = h.rival; let wet = 0; for (const x of w.water) wet += x; w.wet = wet;
   for (const k of ['body', 'e', 'h', 'goal', 'co', 'el', 'w', 'act']) o[k].set(b[k]);
   if (h.rival) { G.rival = KN.colony.makeColony({ N: b.rivalBody.length / B.SIZE, K: 8, bytes: enc.encode('the rival'), mode: 'scripted', side: 1, seed: h.seed + 1 }); G.rival.body.set(b.rivalBody); }
   G.game = h.game; G.rivalStore = h.rivalStore; G.doses = h.doses; G.substrate = h.substrate; G.pack = h.pack || 1; if (h.hand) G.hand = h.hand;
-  await G.backend.build(w, o, G.rival, h.frame); G.busy = false; G.last = null;
+  await G.backend.build(w, o, G.rival, want(h.frame)); G.last = null;
+  });
   toast(`colony loaded at frame ${fmt(h.frame)}`); panel('none');
 }
 function saveCsv() {
@@ -466,11 +537,11 @@ async function boot() {
   let backend = G.rung.backend === 'gpu' ? await gpuBackend(device, canvas) : cpuBackend(canvas);
   if (!backend.ok && G.rung.backend === 'gpu') { G.rung = KN.ladder.rungOf({ webgpu: false, cores: navigator.hardwareConcurrency || 1 }); G.K = G.rung.K; backend = cpuBackend(document.body.querySelector('#crystal')); }
   if (!backend.ok) { toast(backend.why); return; }
-  G.backend = backend;
+  G.backend = backend; if (backend.kind === 'gpu') device.lost.then(recover);
   G.startLevel = Math.min(G.rung.maxLevel, 2);                                  // 64 brains on every machine: EXPAND is the player's to turn
   const q = new URLSearchParams(location.search);
   freshRun({ seed: +q.get('seed') || 1, bytes: G.bytes, name: G.name, level: q.get('level') !== null ? Math.max(0, Math.min(G.rung.maxLevel, +q.get('level'))) : G.startLevel });
-  await backend.build(G.world, G.own, G.rival, 0);
+  await backend.build(G.world, G.own, G.rival, want(0));
   signature(); wire(canvas);
   $('parityV').textContent = backend.kind === 'gpu' ? `GPU = kernel on ${fmt(parity.checks)} values, worst gap ${parity.worst.toExponential(1)}` : `the gated kernel itself, on the CPU${device ? ' (' + parity.why + ')' : ''}`;
   for (const b of document.querySelectorAll('[data-q]')) b.classList.toggle('on', +b.dataset.q === G.quality);
@@ -483,6 +554,11 @@ G.ready = boot();
 window.__colony = {
   G, KN, ready: G.ready,
   setLevel: (l) => resize(l), begin, restart: (o) => restart(o),
+  // lose(): the GPU device is destroyed, as a driver reset leaves it → the frame the colony came back at. checkpoint(): one copy now
+  async lose() { const d = G.device; d.destroy(); await d.lost; while (G.lost || G.device === d) await new Promise((r) => setTimeout(r, 20)); return G.backend.frame; },
+  async checkpoint() { while (safing) await new Promise((r) => setTimeout(r, 5)); return checkpoint(); },
+  // tally(): the running counts read now and scored, as the loop does ten times a second → the game's own state
+  async tally() { const f = G.backend.frame; settle(await G.backend.tally(), f); return JSON.parse(JSON.stringify(G.game)); },
   // step(n): n frames with the loop paused, each one whole, waited for
   async step(n) { const to = G.backend.frame + n; while (G.backend.frame < to) { while (G.busy) await new Promise((r) => setTimeout(r, 10)); stepOnce(); } while (G.busy) await new Promise((r) => setTimeout(r, 10)); await G.backend.idle(); return G.backend.frame; },
   // burst(frames): `frames` whole frames, each one step and one picture, handed to the GPU back to back and then waited for

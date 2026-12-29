@@ -273,6 +273,45 @@ export async function walk(opt = {}) {
     await shot(pc, '15-cpu-path');
     await pc.close();
 
+    // ----------------------------------------- the GPU taken away mid-game (a driver reset, another program hanging it)
+    // Once with the loop held, against a colony of the same seed that never lost its device: the two must be the same bit
+    // for bit at the copy and 600 frames on, and score the same, and the same again when the device is lost twice running.
+    // Once while it runs: it carries on from the last copy and keeps counting. And once in the middle of a change to the
+    // colony (EXPAND, a new colony): what comes back is the colony before the change or the colony after it, bit for bit.
+    if (boot.kind === 'gpu') {
+      const pl = await b.page(url);
+      const L = await pl.eval(`(async () => { const C = window.__colony, G = C.G; await C.ready; G.paused = true; const o = { seed: 77, bytes: G.bytes, name: G.name, level: 2 };
+        await C.restart(o); await C.step(601); const a = await C.hash(), ga = await C.tally(); await C.step(600); const a2 = await C.hash(), ga2 = await C.tally();
+        await C.restart(o); await C.step(601); await C.tally(); const took = await C.checkpoint(), bytes = G.safe ? G.safe.parts.reduce((s, x) => s + x[1].byteLength, 0) : 0, t0 = performance.now(), back = await C.lose(), ms = performance.now() - t0; const b = await C.hash();
+        const back2 = await C.lose(), b1 = await C.hash(); await C.step(600); const b2 = await C.hash(), gb2 = await C.tally();
+        await C.restart({ ...o, seed: 78 }); G.paused = false; await new Promise((r) => setTimeout(r, 10500));
+        const before = { frame: G.backend.frame, safe: G.safe ? G.safe.frame : null, rate: G.simFps }, at = await C.lose(); await new Promise((r) => setTimeout(r, 2000));
+        return { a, a2, b, b1, b2, took, bytes, back, back2, ms, before, at, home: ga2.delivered - ga.delivered, score: JSON.stringify(ga2) === JSON.stringify(gb2), later: G.backend.frame, tallies: !!G.total, toast: document.getElementById('toast').textContent, kind: G.backend.kind, held: G.parity.ok }; })()`, 240000);
+      out.gpuLost = { ms: Math.round(L.ms), bytes: L.bytes, same: L.a === L.b && L.a === L.b1 && L.a2 === L.b2 && L.score, home: L.home, secondsBack: L.before.safe === null ? null : +((L.before.frame - L.before.safe) / Math.max(1, L.before.rate)).toFixed(1) };
+      ok('gpu-lost-same-colony', L.took && L.back === 601 && L.back2 === 601 && out.gpuLost.same && L.home > 0 && L.held, `the device destroyed at frame 601, and again the moment the colony was back: a new one is held to the kernel each time and the colony is back in ${out.gpuLost.ms} ms from a copy of ${(L.bytes / 1048576).toFixed(1)} MB, ${out.gpuLost.same ? `bit for bit the colony that never lost its device, still so 600 frames on, and with the identical score after ${L.home} more grains came home` : 'and it is NOT the colony that never lost its device'}`);
+      ok('gpu-lost-game-goes-on', L.kind === 'gpu' && L.before.safe !== null && L.at >= L.before.safe && L.at <= L.before.safe + 5 && out.gpuLost.secondsBack <= 9.5 && L.later > L.at + 30 && L.tallies && /carries on/.test(L.toast) && errs(pl).length === 0, `lost while running at frame ${L.before.frame}: the colony carries on from frame ${L.before.safe}, ${out.gpuLost.secondsBack} s back, with its counts as they stood then, and runs on (frame ${L.later} two seconds later); ${errs(pl).join(' | ') || 'no errors'}`);
+      await shot(pl, '18-gpu-lost');
+      // in the middle of a change: the device goes (1) in the same breath as EXPAND is asked for, (2) once the larger colony is
+      // made and is being built, (3) in the same breath as a new colony is asked for
+      const M = await pl.eval(`(async () => { const C = window.__colony, G = C.G; G.paused = true; const o = { seed: 79, bytes: G.bytes, name: G.name, level: 2 }, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+        const end = async () => { const h = await C.hash(); await C.tally(); await C.step(120); const h2 = await C.hash(), g = JSON.stringify(await C.tally()); return { N: G.own.N, level: G.level, frame: G.backend.frame, ants: (await G.backend.bodies()).length / 80, h, h2, g, idle: !G.busy && !G.lost }; };
+        await C.restart(o); await C.step(300); const stay = await end();
+        await C.restart(o); await C.step(300); await C.setLevel(3); const grown = await end();
+        await C.restart({ ...o, seed: 80 }); const fresh = await end();
+        await C.restart(o); await C.step(300); await C.checkpoint(); const p1 = C.setLevel(3), back1 = await C.lose(), made1 = await p1, one = await end();
+        await C.restart(o); await C.step(300); await C.checkpoint(); const p2 = C.setLevel(3), t2 = performance.now(); while (G.own.N !== 512 && performance.now() - t2 < 20000) await wait(1); const back2 = await C.lose(), made2 = await p2, two = await end();
+        const p3 = C.restart({ ...o, seed: 80 }), back3 = await C.lose(), made3 = await p3, three = await end();
+        const copyAt = async (level) => { await C.restart({ ...o, seed: 81, level }); await C.step(40); await C.checkpoint(); await C.checkpoint(); return { brains: G.own.N, bytes: G.safe.parts.reduce((s, x) => s + x[1].byteLength, 0), ms: G.safe.ms, every: G.safe.every }; };
+        const copies = [await copyAt(2), await copyAt(G.rung.maxLevel)];
+        return { stay, grown, fresh, one, two, three, back1, back2, back3, made1, made2, made3, copies, toast: document.getElementById('toast').textContent }; })()`, 240000);
+      const same = (x, y) => x.N === y.N && x.level === y.level && x.frame === y.frame && x.h === y.h && x.h2 === y.h2 && x.g === y.g, whole = (x) => x.idle && x.ants === x.N;
+      const is1 = same(M.one, M.stay) ? 'the colony before it' : same(M.one, M.grown) ? 'the colony after it' : null, is2 = same(M.two, M.grown) ? 'the colony after it' : same(M.two, M.stay) ? 'the colony before it' : null, is3 = same(M.three, M.fresh);
+      out.gpuLost.copies = M.copies.map((c) => ({ brains: c.brains, bytes: c.bytes, ms: Math.round(c.ms), everySeconds: +(c.every / 1000).toFixed(1) }));
+      out.gpuLost.midChange = !!is1 && !!is2 && is3 && whole(M.one) && whole(M.two) && whole(M.three) && M.stay.h !== M.grown.h && !/still trying/.test(M.toast) && errs(pl).length === 0;
+      ok('gpu-lost-mid-change', out.gpuLost.midChange, `the device destroyed as EXPAND was asked for: ${is1 || 'NEITHER colony'} came back (${M.one.N} brains); destroyed while the larger colony was being built: ${is2 || 'NEITHER colony'} (${M.two.N} brains); destroyed as a new colony was asked for: ${is3 ? 'that new colony, from frame 0' : 'NOT that colony'}. Each bit for bit, still so 120 frames on, with the same score; ${errs(pl).join(' | ') || 'no errors'}`);
+      await pl.close();
+    } else for (const id of ['gpu-lost-same-colony', 'gpu-lost-game-goes-on', 'gpu-lost-mid-change']) ok(id, true, 'CPU path: there is no GPU device to lose');
+
     // ------------------------------------------------------- other screens: a phone held each way, a small laptop
     for (const [w, h, scale, touch, name] of [[844, 390, 2, true, 'phone-sideways'], [390, 844, 2, true, 'phone-upright'], [1366, 768, 1, false, 'small-laptop']]) {
       const pm = await b.page(url, { width: w, height: h, scale, mobile: touch, touch });

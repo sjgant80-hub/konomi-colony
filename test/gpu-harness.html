@@ -74,6 +74,18 @@ function scene(o) {
   if (o.grainAll) for (let i = 0; i < w.n; i++) if (w.rock[i] === 0 && w.soil[i] === 0 && uni(o.seed, i, 0, 97) < 0.3) w.grain[i] += 1;
   if (o.water) { for (let i = 0; i < w.n; i++) if (w.rock[i] === 0 && w.soil[i] < 0.5 && uni(o.seed, i, 0, 98) < 0.3) w.water[i] = uni(o.seed, i, 1, 98); }
   { let wet = 0; for (let i = 0; i < w.n; i++) wet += w.water[i]; w.wet = wet; }                  // the tank's count of its water is all of its water, rain from the warm-up included
+  // ON THE LINE (a scene of its own, so the other scenes stay exactly what they were): states that sit on a threshold and SHOW
+  // there. Cells that hold exactly half their soil, the least that still stops water, under the rain and beside standing water.
+  // And ants out exactly as long as a bout lasts (one in four a frame longer), free to turn: nothing has knocked, blocked,
+  // loaded or called them, and both antenna tips are in the clear and smell of nothing, so no reflex and no smell is turning them:
+  // the turn is the compass's own, and the kernel does not turn such an ant for home until one frame later.
+  if (o.line) {
+    for (let i = 0; i < w.n; i++) if (w.rock[i] === 0 && uni(o.seed, i, 0, 89) < 0.08) w.soil[i] = 0.5;
+    for (let a = 11; a < own.N; a++) {
+      const b = a * B.SIZE; own.body[b + B.AGE] = MODEL.BOUT + (a % 4 === 1 ? 1 : 0); own.body[b + B.KO] = 0; own.body[b + B.PEND] = -1; own.body[b + B.LADEN] = 0; own.body[b + B.GOAL] = 0; own.body[b + B.BLOCK] = 0;
+      for (const side of [1, -1]) { const i = tip(own.body[b + B.X], own.body[b + B.Y], own.body[b + B.TH], side, w.W, w.H); if (w.rock[i] === 0) w.soil[i] = 0; for (let k = 0; k < 7; k++) w.f[k * w.n + i] = 0; }
+    }
+  }
   return { w, own, rival, env, t0 };
 }
 const snap = (sc) => ({ soil: new Float32Array(sc.w.soil), hard: new Float32Array(sc.w.hard), rock: new Uint8Array(sc.w.rock), grain: new Float32Array(sc.w.grain), f: new Float32Array(sc.w.f), water: new Float32Array(sc.w.water), winner: new Int32Array(sc.w.winner), presPrev: new Float32Array(sc.w.presPrev),
@@ -177,6 +189,7 @@ window.__SCENES = [
   ['the hand: dig, food, rock', { seed: 25, warm: 150, N: 24, K: 64, odour: true, water: true, rival: true, edits: [{ kind: 'carve', x: 40, y: 20, rx: 6, ry: 3 }, { kind: 'grain', x: 30.5, y: 22.5, rx: 2.5, amount: 3.7 }, { kind: 'rock', x: 30, y: 22, rx: 1 }, { kind: 'rock', x: 35, y: 30, rx: 3 }, { kind: 'rock', x: 37, y: 30, rx: 3 }, { kind: 'rock', x: 24, y: 27, rx: 4 }, { kind: 'rock', x: 47, y: 28, rx: 2 }, { kind: 'rock', x: 16, y: 26, rx: 1 }, { kind: 'carve', x: 0, y: 26, rx: 5, ry: 5 }, { kind: 'grain', x: 35, y: 30, rx: 4, amount: 2 }] }],
   ['the hand: the queen moves', { seed: 26, warm: 150, N: 24, K: 64, odour: true, edits: [{ kind: 'rock', x: 48, y: 30, rx: 3 }, { kind: 'rock', x: 53, y: 30, rx: 1 }, { kind: 'nest', side: 0, x: 48, y: 30, rx: 4 }] }],
   ['the hand: a rival arrives in a corner', { seed: 27, warm: 100, N: 24, K: 64, odour: true, edits: [{ kind: 'nest', side: 1, x: 900, y: 900, rx: 3 }] }],
+  ['exactly on the line', { seed: 31, warm: 200, N: 32, K: 64, odour: true, grainAll: true, rain: 1, water: true, line: true }],
 ];
 // __battery(source, opt): the same scenes, with the GPU step built from that text in place of page/sim-gpu.js's (the shader gate hands it mutants)
 window.__battery = async (source, opt = {}) => {

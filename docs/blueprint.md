@@ -80,6 +80,7 @@ Konomi Colony · round 1 · sealed 2026-12-27, digest `55cabc79bde48d26` · live
 | the GPU equals the kernel | `node scripts/gpu-parity.mjs` |
 | the shader gate | `node scripts/wgsl-gate.mjs` |
 | frames per second | `node scripts/fps.mjs` |
+| what the copy costs | `node scripts/copy-cost.mjs` |
 | the walkthrough | `node scripts/walk.mjs` |
 | the page is this build | `node scripts/make-page.mjs --check` |
 

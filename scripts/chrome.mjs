@@ -5,27 +5,39 @@
 // a real key and a real pointer.   openChrome({ headless, args, width, height }) → { page(url), close() }
 import { spawn } from 'node:child_process';
 import { get } from 'node:http';
-import { mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync, rmSync, existsSync } from 'node:fs';
+import { rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { browserPath } from '../vendor/live-weights/browser.mjs';
 import { serveRepo } from './serve.mjs';
 export const serve = serveRepo;
 
+// A throwaway profile is deleted off the main thread (on a busy machine one delete can take half a minute). One that
+// something still holds when its browser is closed (a Chrome process on its way out, a virus scan) is tried again every two
+// seconds, and once more as this process ends, so none is left in the temporary folder.
+const held = new Set(), rid = async (d) => { try { await rm(d, { recursive: true, force: true }); } catch {} const gone = !existsSync(d); if (gone) held.delete(d); return gone; };
+let sweeping = false;
+setInterval(async () => { if (sweeping) return; sweeping = true; try { for (const d of [...held]) await rid(d); } finally { sweeping = false; } }, 2000).unref();
+process.on('exit', () => { for (const d of held) { try { rmSync(d, { recursive: true, force: true }); } catch {} } });
+
 export async function openChrome(opt = {}) {
   const exe = browserPath(); if (!exe) throw new Error('no Google Chrome on this machine');
   const dir = mkdtempSync(join(tmpdir(), 'kc-chrome-')), W = opt.width || 1600, H = opt.height || 900;
-  const args = [...(opt.headless === false ? [] : ['--headless=new']), `--user-data-dir=${dir}`, '--remote-debugging-port=0', '--enable-unsafe-webgpu', '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--disable-background-networking', '--disable-sync', '--mute-audio', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', `--window-size=${W},${H}`, '--hide-scrollbars', ...(process.env.KC_CHROME_ARGS ? process.env.KC_CHROME_ARGS.split(' ') : []), ...(opt.args || []), 'about:blank'];
+  const args = [...(opt.headless === false ? [] : ['--headless=new']), `--user-data-dir=${dir}`, '--remote-debugging-port=0', '--enable-unsafe-webgpu', '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--disable-background-networking', '--disable-sync', '--disable-component-update', '--disable-features=OptimizationGuideModelDownloading,OptimizationHintsFetching,OptimizationTargetPrediction,OptimizationHints', '--mute-audio', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', `--window-size=${W},${H}`, '--hide-scrollbars', ...(process.env.KC_CHROME_ARGS ? process.env.KC_CHROME_ARGS.split(' ') : []), ...(opt.args || []), 'about:blank'];
   const proc = spawn(exe, args, { stdio: 'ignore', windowsHide: true });
   let port = null;
   for (let i = 0; i < 600 && !port; i++) { await new Promise((r) => setTimeout(r, 100)); try { port = readFileSync(join(dir, 'DevToolsActivePort'), 'utf8').split('\n')[0]; } catch {} }
   const kill = () => { if (process.platform === 'win32') spawn('taskkill', ['/pid', String(proc.pid), '/T', '/F'], { stdio: 'ignore', windowsHide: true }).unref(); else { try { proc.kill('SIGKILL'); } catch {} } };
-  if (!port) { kill(); throw new Error('Chrome did not start'); }
+  if (!port) { kill(); held.add(dir); throw new Error('Chrome did not start'); }
   const ver = await new Promise((ok, no) => get({ host: '127.0.0.1', port: +port, path: '/json/version', agent: false }, (r) => { let d = ''; r.on('data', (c) => (d += c)); r.on('end', () => ok(JSON.parse(d))); }).on('error', no));
   const ws = new WebSocket(ver.webSocketDebuggerUrl); await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = no; });
   let id = 0; const wait = new Map(), listeners = new Map();
   ws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.id && wait.has(m.id)) { const w = wait.get(m.id); wait.delete(m.id); m.error ? w.no(new Error(m.error.message)) : w.ok(m.result); } else if (m.method && listeners.has(m.sessionId)) listeners.get(m.sessionId)(m); };
-  const send = (method, params = {}, sessionId) => new Promise((ok, no) => { const i = ++id; wait.set(i, { ok, no }); ws.send(JSON.stringify({ id: i, method, params, sessionId })); });
+  // a call still waiting when the browser goes is told so at once: it does not sit out its own time limit on a browser that is not there
+  let gone = false; const drop = () => { gone = true; for (const w of wait.values()) w.no(new Error('browser closed')); wait.clear(); };
+  ws.addEventListener('close', drop);
+  const send = (method, params = {}, sessionId) => { const p = new Promise((ok, no) => { if (gone) { no(new Error('browser closed')); return; } const i = ++id; wait.set(i, { ok, no }); try { ws.send(JSON.stringify({ id: i, method, params, sessionId })); } catch { wait.delete(i); no(new Error('browser closed')); } }); p.catch(() => {}); return p; };   // a caller that is not waiting is not brought down by it
   const page = async (url, o = {}) => {
     const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
     const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
@@ -61,6 +73,19 @@ export async function openChrome(opt = {}) {
     };
   };
   proc.unref();
-  const close = async () => { try { const done = new Promise((r) => { ws.onclose = r; setTimeout(r, 2000).unref(); }); ws.close(); await done; } catch {} kill(); await new Promise((r) => setTimeout(r, 900)); try { rmSync(dir, { recursive: true, force: true, maxRetries: 6, retryDelay: 400 }); } catch {} };   // the throwaway profile goes with the browser
-  return { page, close };
+  // close(): Chrome is asked to close by itself, and its throwaway profile goes with it. Killed from outside and deleted
+  // 900 ms later, as this driver did, the profile was still held and some 40 MB stayed in the temporary folder at every run
+  // (found by the alpha-sieve build; the wait-until-it-is-gone and the two flags that stop Chrome fetching parts for itself
+  // are lifted from its wrapper). A Chrome that has not gone in 2.5 seconds is ended; a profile still held after that is
+  // left to the sweeper above, so close() does not sit for a minute on a busy machine.
+  let exited = proc.exitCode !== null; proc.once('exit', () => { exited = true; });
+  const until = async (ms, test) => { for (const end = Date.now() + ms; ;) { if (test()) return true; if (Date.now() > end) return false; await new Promise((r) => setTimeout(r, 150)); } };
+  const close = async () => {
+    try { ws.send(JSON.stringify({ id: ++id, method: 'Browser.close' })); } catch {}
+    drop();                                                                       // every call still waiting ends now
+    if (!(await until(2500, () => exited))) { try { proc.kill(); } catch {} kill(); await until(4000, () => exited); }
+    try { ws.close(); } catch {}
+    held.add(dir); await Promise.race([rid(dir), new Promise((r) => setTimeout(r, 3000))]);   // gone now, or soon: the sweeper has it
+  };
+  return { page, close, home: dir, pid: proc.pid };
 }
