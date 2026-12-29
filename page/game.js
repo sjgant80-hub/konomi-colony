@@ -135,25 +135,31 @@ const put = (m, counts) => {
 };
 // want(frame): the colony about to be built, and the game's state as it goes in. Every build says so first, so the game
 // always knows which colony it last asked for.
-const want = (frame) => { G.want = { id: (G.want ? G.want.id : 0) + 1, frame, mark: mark() }; return frame; };
+const want = (frame) => { G.want = { id: (G.want ? G.want.id : 0) + 1, frame, mark: mark() }; safeEvery = SAFE_MS; return frame; };
 function rebuild(change) { return during(async () => { await G.backend.sync(); await change(); await G.backend.build(G.world, G.own, G.rival, want(G.backend.frame)); G.last = null; }); }
 // ------------------------------------------------------------------------------------ a GPU can be taken away mid-game
-// (a driver reset, another program hanging it, some laptops on waking). Every SAFE_MS at the least the colony is copied on
-// the GPU at one instant and read back while the game goes on, with the game's own counts as they stood at that instant. The
-// game times each copy and waits SAFE_SHARE times as long before the next, so a copy takes at most one part in SAFE_SHARE
-// of the time on any machine at any size (and SAFE_MAX at the most apart: 47 MB at 4,096 brains is copied about twice a minute). When the device is
+// (a driver reset, another program hanging it, some laptops on waking). Every SAFE_MS the colony is copied on the GPU at one
+// instant and read back while the game goes on, with the game's own counts as they stood at that instant; a large colony is
+// copied less often, SAFE_MS more for each further SAFE_PER bytes a copy holds (47 MB at 4,096 brains: every 24 seconds). The
+// wait goes by the size of the copy and by nothing else: it once went by how long the last copy took, and one slow copy (the
+// first after a page loads waits behind start-up work) left the colony a minute without one. When the device is
 // lost the game asks for a new one, holds it to the kernel like the first, builds the same colony on it and writes the copy
 // back, running counts and all: the colony carries on from its last copy, bit for bit as it stood then, and the
 // score goes on from the same counts, so nothing that happened before the copy is counted twice or lost. A copy is used only
 // when it is of the colony last asked for: if the device goes while another is being built, that one is built on the new device.
-const SAFE_MS = 8000, SAFE_SHARE = 100, SAFE_MAX = 60000;
+const SAFE_MS = 8000, SAFE_PER = 16 * 1048576;
 let lastSafe = 0, safing = false, safeEvery = SAFE_MS;
 const safeNow = () => !!(G.safe && G.want && G.safe.want === G.want.id);
 function checkpoint() {
   if (safing || G.busy || G.lost || !G.backend || G.backend.kind !== 'gpu') return Promise.resolve(false);
   safing = true; lastSafe = performance.now();
   const of = G.want.id, m = mark(), t0 = performance.now();
-  return G.backend.snapshot().then((s) => { const ms = performance.now() - t0; safing = false; safeEvery = Math.min(SAFE_MAX, Math.max(SAFE_MS, SAFE_SHARE * ms)); if (G.lost || of !== G.want.id) return false; G.safe = { ...s, want: of, mark: m, ms, every: safeEvery }; return true; }, () => { safing = false; return false; });
+  return G.backend.snapshot().then((s) => {
+    const ms = performance.now() - t0, bytes = s.parts.reduce((n, x) => n + x[1].byteLength, 0); safing = false;
+    if (G.lost || of !== G.want.id) return false;
+    safeEvery = SAFE_MS * Math.max(1, Math.ceil(bytes / SAFE_PER));
+    G.safe = { ...s, want: of, mark: m, ms, bytes, every: safeEvery }; return true;
+  }, () => { safing = false; return false; });
 }
 async function recover() {
   if (G.lost) return;

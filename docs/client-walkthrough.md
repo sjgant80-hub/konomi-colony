@@ -3,7 +3,7 @@
 **A prospective client opens the page cold. What each one tried, what was missing, and what was done about it.**
 
 Two parts. The mechanical part is `scripts/walk.mjs`: Chrome drives the page and checks every result against the
-simulation's own state (`data/walkthrough.json`: 56 checks on the build, 55 on the live URL). The part below is the
+simulation's own state (`data/walkthrough.json`: 57 checks on the build, 56 on the live URL). The part below is the
 read-through, role by role, on 2026-12-28, with every gap that was found and its fix. Read again on 2026-12-29: those entries say so.
 
 ## Player (opens it for fun)
@@ -19,9 +19,10 @@ read-through, role by role, on 2026-12-28, with every gap that was found and its
 - **Gap: 41 frames a second at 64 brains, where 60 was promised.** Cause found: backdrop blurs on the HUD over a canvas that redraws every frame. Removed: 60.
 - **Gap: frame rate fell on large screens.** Fix: the picture steps down one setting before the frame rate falls, unless the player chose a setting.
 - **Asked: is the GPU doing what the tested code does?** Answer: held to the gated kernel on 3,116,280 values, and re-checked on 16 ants at every start.
-- **Gap (29 Dec): a GPU taken away mid-game froze the farm for good** (a driver reset, another program hanging the card). Fix: the colony is copied every 8 seconds; when the device is lost the page takes a new one, holds it to the kernel and writes the copy back. Tested against a colony that never lost its device: the same bit for bit, the same score, back in 779 ms.
+- **Gap (29 Dec): a GPU taken away mid-game froze the farm for good** (a driver reset, another program hanging the card). Fix: the colony is copied every 8 seconds; when the device is lost the page takes a new one, holds it to the kernel and writes the copy back. Tested against a colony that never lost its device: the same bit for bit, the same score, back in 1,111 ms.
 - **Gap (29 Dec): the first fix hung if the GPU went in the middle of an EXPAND.** A 64-brain copy does not fit a 512-brain colony, and it tried for ever. Fix: a copy is only used for the colony last asked for, and an interrupted change is finished on the new device. Tested at three moments: what comes back is the colony before the change or the colony after it, whole.
-- **Asked (29 Dec): does that copy make the game stutter?** Answer, by how it is built: the game times every copy and waits a hundred times as long before the next, eight seconds at least, so a copy takes at most one part in a hundred of the time (a minute apart at the most). At 4,096 brains a copy is 47 MB and took 195 ms in the walkthrough, so the next came 19.5 seconds later.
+- **Gap (29 Dec, found by hand on the live page): one slow copy pushed the next a minute away.** The wait between copies went by how long the last one took, and the first copy after a page loads waits behind start-up work: a GPU lost ten seconds in sent the colony back to its first frame. Fix: the wait goes by the size of a copy and by nothing else, 8 seconds and 8 more for each further 16 MB (at 4,096 brains a copy is 47 MB and comes every 24 seconds). Tested with a copy slowed on purpose, as the first of a colony, among quick ones and three times running: the next comes 8, 8 and 8 seconds later.
+- **Asked (29 Dec): does that copy cost frames?** Not answered with a published number yet. Timed with the copy and without it, the readings disagreed while other programs were on the machine, so none is printed; it is on the build list as `copy-cost` and `node scripts/copy-cost.mjs` records it on a machine nothing else is using.
 - **Asked (29 Dec): are the frame rates what this GPU does, or what was left while other programs used it?** Answer: each level is timed only while Windows' own counter shows the GPU free of other programs, read before and after; the record carries the readings.
 
 ## CISO

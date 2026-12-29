@@ -301,16 +301,24 @@ export async function walk(opt = {}) {
         await C.restart(o); await C.step(300); await C.checkpoint(); const p1 = C.setLevel(3), back1 = await C.lose(), made1 = await p1, one = await end();
         await C.restart(o); await C.step(300); await C.checkpoint(); const p2 = C.setLevel(3), t2 = performance.now(); while (G.own.N !== 512 && performance.now() - t2 < 20000) await wait(1); const back2 = await C.lose(), made2 = await p2, two = await end();
         const p3 = C.restart({ ...o, seed: 80 }), back3 = await C.lose(), made3 = await p3, three = await end();
-        const copyAt = async (level) => { await C.restart({ ...o, seed: 81, level }); await C.step(40); await C.checkpoint(); await C.checkpoint(); return { brains: G.own.N, bytes: G.safe.parts.reduce((s, x) => s + x[1].byteLength, 0), ms: G.safe.ms, every: G.safe.every }; };
+        const copyAt = async (level) => { await C.restart({ ...o, seed: 81, level }); await C.step(40); for (let k = 0; k < 3; k++) await C.checkpoint(); return { brains: G.own.N, bytes: G.safe.bytes, ms: G.safe.ms, every: G.safe.every }; };
         const copies = [await copyAt(2), await copyAt(G.rung.maxLevel)];
-        return { stay, grown, fresh, one, two, three, back1, back2, back3, made1, made2, made3, copies, toast: document.getElementById('toast').textContent }; })()`, 240000);
+        // how long the game waits between copies goes by the size of a copy and by nothing else: a copy made slow on purpose (400 ms added) as the first of a colony, as one among quick ones, and three times running
+        const slow = async () => { const whole = G.backend.snapshot; G.backend.snapshot = (...a) => whole.apply(G.backend, a).then((s) => new Promise((r) => setTimeout(() => r(s), 400))); await C.checkpoint(); G.backend.snapshot = whole; return G.safe.every; };
+        await C.restart({ ...o, seed: 82 }); await C.step(20);
+        const rule = { first: await slow() }; await C.checkpoint(); await C.checkpoint(); rule.quick = G.safe.every; rule.one = await slow(); await slow(); rule.three = await slow(); await C.checkpoint(); rule.again = G.safe.every;
+        return { stay, grown, fresh, one, two, three, back1, back2, back3, made1, made2, made3, copies, rule, toast: document.getElementById('toast').textContent }; })()`, 240000);
       const same = (x, y) => x.N === y.N && x.level === y.level && x.frame === y.frame && x.h === y.h && x.h2 === y.h2 && x.g === y.g, whole = (x) => x.idle && x.ants === x.N;
       const is1 = same(M.one, M.stay) ? 'the colony before it' : same(M.one, M.grown) ? 'the colony after it' : null, is2 = same(M.two, M.grown) ? 'the colony after it' : same(M.two, M.stay) ? 'the colony before it' : null, is3 = same(M.three, M.fresh);
       out.gpuLost.copies = M.copies.map((c) => ({ brains: c.brains, bytes: c.bytes, ms: Math.round(c.ms), everySeconds: +(c.every / 1000).toFixed(1) }));
       out.gpuLost.midChange = !!is1 && !!is2 && is3 && whole(M.one) && whole(M.two) && whole(M.three) && M.stay.h !== M.grown.h && !/still trying/.test(M.toast) && errs(pl).length === 0;
       ok('gpu-lost-mid-change', out.gpuLost.midChange, `the device destroyed as EXPAND was asked for: ${is1 || 'NEITHER colony'} came back (${M.one.N} brains); destroyed while the larger colony was being built: ${is2 || 'NEITHER colony'} (${M.two.N} brains); destroyed as a new colony was asked for: ${is3 ? 'that new colony, from frame 0' : 'NOT that colony'}. Each bit for bit, still so 120 frames on, with the same score; ${errs(pl).join(' | ') || 'no errors'}`);
+      // the wait between copies goes by the size of a copy: 8 s, and 8 more for each further 16 MB. It once went by how long the last
+      // copy took, and on the live page on 2026-12-29 a loss 10 s in went back to frame 1: the first copy after a load had been slow
+      const R = M.rule, top = M.copies[M.copies.length - 1], small = M.copies[0], due = (c) => 8000 * Math.max(1, Math.ceil(c.bytes / (16 * 1048576))); out.gpuLost.rule = R;
+      ok('gpu-copy-interval', R.first === 8000 && R.quick === 8000 && R.one === 8000 && R.three === 8000 && R.again === 8000 && small.every === due(small) && top.every === due(top), `a copy slowed by 400 ms on purpose, as the first of a colony, as one among quick ones and three times running: the next comes ${R.first / 1000}, ${R.one / 1000} and ${R.three / 1000} s later, as it does after a quick one (${R.again / 1000} s). The wait goes by size alone: ${(small.bytes / 1048576).toFixed(1)} MB at ${small.brains} brains every ${small.every / 1000} s, ${(top.bytes / 1048576).toFixed(1)} MB at ${top.brains} brains every ${top.every / 1000} s`);
       await pl.close();
-    } else for (const id of ['gpu-lost-same-colony', 'gpu-lost-game-goes-on', 'gpu-lost-mid-change']) ok(id, true, 'CPU path: there is no GPU device to lose');
+    } else for (const id of ['gpu-lost-same-colony', 'gpu-lost-game-goes-on', 'gpu-lost-mid-change', 'gpu-copy-interval']) ok(id, true, 'CPU path: there is no GPU device to lose');
 
     // ------------------------------------------------------- other screens: a phone held each way, a small laptop
     for (const [w, h, scale, touch, name] of [[844, 390, 2, true, 'phone-sideways'], [390, 844, 2, true, 'phone-upright'], [1366, 768, 1, false, 'small-laptop']]) {

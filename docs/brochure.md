@@ -15,9 +15,9 @@ Konomi Colony · round 1 · sealed 2026-12-27, digest `55cabc79bde48d26` · live
 
 - **CEO.** A working picture of machine learning that needs no explanation: the colony gets better while you watch (38.6 → 56.5 grains per 1,000 frames).
 - **CFO.** Nothing to rent: no server, no seat, no usage meter. The compute is the graphics chip already in the laptop.
-- **COO.** Nothing to install or maintain: one web page, 266 KB, served from any static host or opened from a disk.
+- **COO.** Nothing to install or maintain: one web page, 267 KB, served from any static host or opened from a disk.
 - **CTO.** 85,327,872 simulated synapses at 27 frames a second on an Intel Iris Xe laptop GPU (the browser reports it as "intel gen-12lp"). WebGPU compute, held to a mutation-gated CPU kernel value by value.
-- **CISO.** The page was driven through 56 checks in Chrome: every request it makes goes to its own origin, none to anywhere else, and it runs with the network cut.
+- **CISO.** The page was driven through 57 checks in Chrome: every request it makes goes to its own origin, none to anywhere else, and it runs with the network cut.
 - **Research and teaching.** Cut the compass: the way home goes 1.86 → 15.80 BL, the smell memory stays (93 → 95 %). Cut the mushroom body: the smell memory goes 93 → 50 %, the way home stays (1.86 → 2.04 BL).
 
 ## What it replaces
@@ -67,7 +67,7 @@ Konomi Colony · round 1 · sealed 2026-12-27, digest `55cabc79bde48d26` · live
 
 - **"Is it a real brain?"** Two real circuits, built from measured anatomy, with every figure sourced. No ant connectome exists, and the page says so.
 - **"Does the proof hold?"** 11 of 13 rulings as predicted. `home-vector` VOID, `food-without-coordinator` VOID, `first-trail` VOID, `no-mushroom-body` UNSPARING, `shader-gate` RED: on the page, with causes.
-- **"What if the GPU drops out mid-run?"** The colony is copied every 8 seconds, less often at the largest sizes: the game times each copy and gives it at most one part in 100 of the time, a minute apart at the most. In the walkthrough a destroyed device was replaced and the colony was back in 779 ms, bit for bit.
+- **"What if the GPU drops out mid-run?"** The colony is copied every 8 seconds (every 24 at 4,096 brains, where a copy is 47 MB). In the walkthrough a destroyed device was replaced and the colony was back in 1,111 ms, bit for bit.
 - **"Will it run on our machines?"** On an integrated laptop GPU: 1 brain 105 fps, 8 brains 97 fps, 64 brains 98 fps, 512 brains 65 fps, 4,096 brains 27 fps.
 
 ## The case for the board

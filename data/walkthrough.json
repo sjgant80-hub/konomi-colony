@@ -1,10 +1,10 @@
 {
  "v": "konomi-colony-walkthrough/1",
  "ok": true,
- "passed": 56,
- "total": 56,
+ "passed": 57,
+ "total": 57,
  "url": "the built index.html, served on 127.0.0.1",
- "when": "2026-12-29T04:18:24.933Z",
+ "when": "2026-12-29T05:13:31.586Z",
  "adapter": "intel gen-12lp",
  "backend": "gpu",
  "rung": {
@@ -16,26 +16,33 @@
   "H": 180
  },
  "gpuLost": {
-  "ms": 779,
+  "ms": 1111,
   "bytes": 6896896,
   "same": true,
   "home": 5,
-  "secondsBack": 2.2,
+  "secondsBack": 2.7,
   "copies": [
    {
     "brains": 64,
     "bytes": 6896896,
-    "ms": 35,
+    "ms": 31,
     "everySeconds": 8
    },
    {
     "brains": 4096,
     "bytes": 49474816,
-    "ms": 195,
-    "everySeconds": 19.5
+    "ms": 78,
+    "everySeconds": 24
    }
   ],
-  "midChange": true
+  "midChange": true,
+  "rule": {
+   "first": 8000,
+   "quick": 8000,
+   "one": 8000,
+   "three": 8000,
+   "again": 8000
+  }
  },
  "checks": [
   {
@@ -56,7 +63,7 @@
   {
    "id": "alive-on-open",
    "pass": true,
-   "detail": "the colony is already running behind the title: frame 1 → 35"
+   "detail": "the colony is already running behind the title: frame 1 → 36"
   },
   {
    "id": "one-key-starts",
@@ -66,7 +73,7 @@
   {
    "id": "colony-forages",
    "pass": true,
-   "detail": "frame 953: 2 grains found, 1 home"
+   "detail": "frame 967: 2 grains found, 1 home"
   },
   {
    "id": "sparse-code-live",
@@ -121,7 +128,7 @@
   {
    "id": "ant-card",
    "pass": true,
-   "detail": "ant#0walking grains found0compass334° home86.1 BLsmell worth0.00"
+   "detail": "ant#0walking grains found0compass332° home88.7 BLsmell worth0.00"
   },
   {
    "id": "seize-steers",
@@ -146,12 +153,12 @@
   {
    "id": "rain-floods",
    "pass": true,
-   "detail": "after 260 frames of rain 770.5 cells of water stand in the tank"
+   "detail": "after 260 frames of rain 760.4 cells of water stand in the tank"
   },
   {
    "id": "pause",
    "pass": true,
-   "detail": "paused at frame 1774, running again to 1816"
+   "detail": "paused at frame 1799, running again to 1841"
   },
   {
    "id": "speed",
@@ -196,7 +203,7 @@
   {
    "id": "pdfs-are-pdfs",
    "pass": true,
-   "detail": "docs/white-paper.pdf 466 KB, docs/blueprint.pdf 243 KB, docs/brochure.pdf 212 KB"
+   "detail": "docs/white-paper.pdf 477 KB, docs/blueprint.pdf 245 KB, docs/brochure.pdf 215 KB"
   },
   {
    "id": "credits",
@@ -216,17 +223,17 @@
   {
    "id": "export-colony",
    "pass": true,
-   "detail": "CLAIMS.md-64-brains.colony: 155 KB at frame 232"
+   "detail": "CLAIMS.md-64-brains.colony: 154 KB at frame 221"
   },
   {
    "id": "load-is-the-identical-colony",
    "pass": true,
-   "detail": "loaded at frame 232: state hash 2520493210 = 2520493210 at export"
+   "detail": "loaded at frame 221: state hash 3774212788 = 3774212788 at export"
   },
   {
    "id": "load-has-the-identical-future",
    "pass": true,
-   "detail": "60 frames on from the load: hash 1794053773 = 1794053773 from the run that was saved"
+   "detail": "60 frames on from the load: hash 2042430413 = 2042430413 from the run that was saved"
   },
   {
    "id": "export-run-csv",
@@ -251,7 +258,7 @@
   {
    "id": "game-can-be-lost",
    "pass": true,
-   "detail": "The colony starved · score 0 · 0 grain home · 0 brood · seed 3 · frame 688"
+   "detail": "The colony starved · score 0 · 0 grain home · 0 brood · seed 3 · frame 656"
   },
   {
    "id": "keep-watching",
@@ -291,17 +298,22 @@
   {
    "id": "gpu-lost-same-colony",
    "pass": true,
-   "detail": "the device destroyed at frame 601, and again the moment the colony was back: a new one is held to the kernel each time and the colony is back in 779 ms from a copy of 6.6 MB, bit for bit the colony that never lost its device, still so 600 frames on, and with the identical score after 5 more grains came home"
+   "detail": "the device destroyed at frame 601, and again the moment the colony was back: a new one is held to the kernel each time and the colony is back in 1111 ms from a copy of 6.6 MB, bit for bit the colony that never lost its device, still so 600 frames on, and with the identical score after 5 more grains came home"
   },
   {
    "id": "gpu-lost-game-goes-on",
    "pass": true,
-   "detail": "lost while running at frame 486: the colony carries on from frame 373, 2.2 s back, with its counts as they stood then, and runs on (frame 457 two seconds later); no errors"
+   "detail": "lost while running at frame 407: the colony carries on from frame 317, 2.7 s back, with its counts as they stood then, and runs on (frame 390 two seconds later); no errors"
   },
   {
    "id": "gpu-lost-mid-change",
    "pass": true,
    "detail": "the device destroyed as EXPAND was asked for: the colony before it came back (64 brains); destroyed while the larger colony was being built: the colony after it (512 brains); destroyed as a new colony was asked for: that new colony, from frame 0. Each bit for bit, still so 120 frames on, with the same score; no errors"
+  },
+  {
+   "id": "gpu-copy-interval",
+   "pass": true,
+   "detail": "a copy slowed by 400 ms on purpose, as the first of a colony, as one among quick ones and three times running: the next comes 8, 8 and 8 s later, as it does after a quick one (8 s). The wait goes by size alone: 6.6 MB at 64 brains every 8 s, 47.2 MB at 4096 brains every 24 s"
   },
   {
    "id": "phone-sideways",
