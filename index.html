@@ -80,8 +80,10 @@ b{font-weight:600}
 /* the title: one name, three lines, one key */
 .title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 20px 13vh;gap:18px;text-align:center;pointer-events:none;transition:opacity .9s;background:radial-gradient(90% 70% at 50% 100%,rgba(2,7,12,.86),rgba(2,7,12,0) 70%)}
 .title>*{pointer-events:auto}
-.title h1{font:600 clamp(30px,6.4vw,82px)/1 var(--mono);letter-spacing:.2em;margin:0;text-shadow:0 0 40px rgba(73,232,200,.25)}
-.title h1 em{font-size:1.25em;letter-spacing:0}
+.title .name{font:600 clamp(12px,1.4vw,17px)/1 var(--mono);letter-spacing:.42em;margin:0;color:var(--soft)}
+.title .sub{margin:0;max-width:44ch;font-size:clamp(15px,1.7vw,20px);line-height:1.5}
+.title h1{font:600 clamp(28px,4.6vw,60px)/1.12 var(--mono);letter-spacing:.01em;margin:0;text-shadow:0 0 40px rgba(73,232,200,.25)}
+.title h1 em{font-family:inherit;font-style:normal;color:var(--cy,#49e8c8);display:block}
 .pitch{list-style:none;margin:0;padding:0;font:500 clamp(12px,1.5vw,15px)/1.75 var(--mono);color:var(--soft);letter-spacing:.03em}
 .go{font-size:12px;padding:13px 26px;letter-spacing:.34em;color:var(--cyan);border-color:var(--cyan);animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 26px -4px var(--cyan);color:#fff}}
@@ -245,12 +247,9 @@ footer{position:fixed;left:0;right:0;bottom:0;display:flex;gap:18px;justify-cont
 
 <!-- TITLE: the brain cube turning in the dark, and one key to press -->
 <section class="title" id="title">
-  <h1>KONOMI <em>COLONY</em></h1>
-  <ul class="pitch">
-    <li>A glass ant farm. Every ant steers with two insect brain circuits.</li>
-    <li>It runs on your graphics card. Nothing leaves your machine.</li>
-    <li>Drop in a file of your own: its bytes become the colony's brains.</li>
-  </ul>
+  <p class="name">KONOMI COLONY</p>
+  <h1>The ant farm where <em>every ant thinks.</em></h1>
+  <p class="sub">4,096 brains and 85 million connections, live on your own graphics card. Feed it, dig, take over an ant and steer.</p>
   <button class="b go" id="go">PRESS ANY KEY</button>
 </section>
 
